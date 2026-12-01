@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #FFFAF0;
+  --bg-secondary: #F5EFE3;
+  --bg-card: #FFFFFF;
+  --text-primary: #20201D;
+  --text-secondary: #69665F;
+  --accent-primary: #D97732;
+  --accent-hover: #A64B27;
+  --border-warm: #E8E0D4;
+  --bg-dark: #24231F;
+  --text-white: #FFFFFF;
+
+  --background: #FFFAF0;
+  --foreground: #20201D;
+  --card: #FFFFFF;
+  --card-foreground: #20201D;
+  --primary: #D97732;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F5EFE3;
+  --secondary-foreground: #20201D;
+  --muted: #F5EFE3;
+  --muted-foreground: #69665F;
+  --accent: #D97732;
+  --accent-foreground: #FFFFFF;
+  --border: #E8E0D4;
+  --input: #E8E0D4;
+  --ring: #D97732;
+  --radius: 0.25rem;
+}
+
+@theme inline {
+  --color-background: var(--bg-primary);
+  --color-foreground: var(--text-primary);
+  --color-warm-white: #FFFAF0;
+  --color-warm-beige: #F5EFE3;
+  --color-card-white: #FFFFFF;
+  --color-ink: #20201D;
+  --color-muted-ink: #69665F;
+  --color-terracotta: #D97732;
+  --color-terracotta-dark: #A64B27;
+  --color-warm-border: #E8E0D4;
+  --color-charcoal: #24231F;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-manrope), var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  background-color: #FFFAF0;
+  color: #20201D;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #FFFAF0;
+  color: #20201D;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-manrope), var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.editorial-h1 {
+  font-size: clamp(2.5rem, 5.4vw, 5.25rem);
+  line-height: 1.02;
+  font-weight: 700;
+}
+
+.editorial-h2 {
+  font-size: clamp(2rem, 3.6vw, 3.5rem);
+  line-height: 1.08;
+  font-weight: 600;
+}
+
+.editorial-h3 {
+  font-size: clamp(1.375rem, 2vw, 1.875rem);
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+.editorial-lead {
+  font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
+  line-height: 1.6;
+}
+
+::selection {
+  background-color: #D97732;
+  color: #FFFFFF;
+}
+
+/* Accessible focus outlines */
+:focus-visible {
+  outline: 2px solid #D97732;
+  outline-offset: 3px;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
