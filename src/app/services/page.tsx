@@ -1,245 +1,304 @@
 import type { Metadata } from "next";
-import { Check, Layers3 } from "lucide-react";
+import Link from "next/link";
+import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import { FadeUpReveal } from "@/components/motion/FadeUpReveal";
-import { StaggeredTextReveal } from "@/components/motion/StaggeredTextReveal";
-import { ImageReveal } from "@/components/motion/ImageReveal";
-import { StaggerGrid, StaggerItem } from "@/components/motion/StaggerGrid";
+import {
+  GsapImageReveal,
+  GsapTextReveal,
+} from "@/components/motion/GsapReveals";
+import { CapabilitiesProductTimeline } from "@/components/services/CapabilitiesProductTimeline";
+import { AtlTiltedGridStream } from "@/components/services/AtlTiltedGridStream";
+import { BtlCollectionSurfer } from "@/components/services/BtlCollectionSurfer";
 import { CtaLink } from "@/components/common/CtaButton";
-import { PROCESS_STEPS, SERVICES } from "@/lib/data";
-import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Our Services",
   description:
-    "Explore Aditya Outdoors' end-to-end capabilities across OOH & Transit Media, Experiential Pavilions, Architectural Signage, and Exhibition & Retail Environments.",
+    "End-to-end ATL outdoor advertising and BTL brand experiences across printing, fabrication, installation, and pan-India execution.",
 };
+
+const ATL_ITEMS = [
+  {
+    title: "Hoardings & Billboards",
+    description:
+      "High-visibility outdoor display structures across arterial roads and urban corridors.",
+    image: "/images/service-ooh.jpg",
+    imageAlt: "Illuminated outdoor hoarding and metropolitan boulevard billboard",
+  },
+  {
+    title: "Unipoles & Large Formats",
+    description:
+      "Elevated large-format steel structures built to command highway and skyline attention.",
+    image: "/images/hero-home.jpg",
+    imageAlt: "Large-format outdoor steel brand installation at golden hour",
+  },
+  {
+    title: "Transit Advertising",
+    description:
+      "Airport concourses, metro corridors, and transit branding reaching audiences on the move.",
+    image: "/images/work-transit.jpg",
+    imageAlt: "Airport terminal suspended transit media canopy",
+  },
+  {
+    title: "Building Wraps & Facades",
+    description:
+      "Architectural-scale exterior wraps and commercial facade branding across key districts.",
+    image: "/images/service-signage.jpg",
+    imageAlt: "Architectural facade cladding and exterior brand structure",
+  },
+  {
+    title: "Mall & Commercial Branding",
+    description:
+      "Atrium drops, glazing graphics, and commercial destination branding in high-footfall hubs.",
+    image: "/images/service-experiential.jpg",
+    imageAlt: "Commercial atrium brand environment inside contemporary glass space",
+  },
+  {
+    title: "Large-Format Printing",
+    description:
+      "Colour-accurate UV, solvent, and eco-solvent print output produced in-house at scale.",
+    image: "/images/infra-print-rigging.jpg",
+    imageAlt: "Large-format UV printing and finishing production floor",
+  },
+];
+
+const BTL_ITEMS = [
+  {
+    title: "Retail & In-Store Branding",
+    description:
+      "Storefront transformations, spatial graphics, and tactile retail brand environments.",
+    image: "/images/work-retail.jpg",
+    imageAlt: "Flagship retail interior branding and architectural stone displays",
+  },
+  {
+    title: "POS Displays & Standees",
+    description:
+      "Precision point-of-sale totems, counter units, and modular display standees.",
+    image: "/images/service-signage.jpg",
+    imageAlt: "Precision fabricated point-of-sale monolith and display standee",
+  },
+  {
+    title: "Mall Activations & Promotions",
+    description:
+      "Interactive atrium activations and on-ground pop-ups engineered for engagement.",
+    image: "/images/service-experiential.jpg",
+    imageAlt: "Experiential mall activation pavilion inside sunlit atrium",
+  },
+  {
+    title: "Exhibition & Event Branding",
+    description:
+      "Bespoke exhibition pavilions, stage production, and delegate environments.",
+    image: "/images/work-pavilion.jpg",
+    imageAlt: "Double-height custom exhibition stand and event pavilion",
+  },
+  {
+    title: "Custom Fabrication",
+    description:
+      "Bespoke metal, timber, acrylic, and composite builds crafted inside our workshop.",
+    image: "/images/infra-workshop.jpg",
+    imageAlt: "In-house custom metal and CNC fabrication workshop",
+  },
+  {
+    title: "Promotional Display Materials",
+    description:
+      "Campaign collateral, kiosk kits, and portable display systems for multi-city rollouts.",
+    image: "/images/about-studio.jpg",
+    imageAlt: "Tailored material swatches and promotional display kits",
+  },
+];
 
 export default function ServicesPage() {
   return (
     <>
-      {/* 1. EDITORIAL HERO (#FFFAF0) */}
-      <section className="bg-[#FFFAF0] pt-12 pb-16 lg:pt-18 lg:pb-24 border-b border-[#E8E0D4]">
+      {/* 1. SERVICES HERO SECTION (#FFFAF0) */}
+      <section className="bg-[#FFFAF0] pt-12 pb-20 lg:pt-18 lg:pb-28 border-b border-[#E8E0D4]">
         <div className="mx-auto max-w-[1380px] px-6 sm:px-10 lg:px-14">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end mb-12 lg:mb-16">
             <div className="lg:col-span-8">
-              <FadeUpReveal immediate>
-                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D97732] mb-4">
-                  Our Services & Capabilities
-                </p>
-              </FadeUpReveal>
-              <StaggeredTextReveal
-                as="h1"
+              <GsapTextReveal
+                as="p"
+                mode="chars"
+                waitForSplash
                 immediate
-                delay={0.08}
+                text="OUR SERVICES"
+                className="text-xl sm:text-2xl lg:text-3xl font-bold italic uppercase tracking-[0.16em] text-[#D97732] mb-4"
+              />
+              <GsapTextReveal
+                as="h1"
+                mode="chars"
+                waitForSplash
+                immediate
+                delay={0.06}
+                text="Brand Experiences Across Every Touchpoint."
+                lines={["Brand Experiences", "Across Every Touchpoint."]}
                 className="editorial-h1 text-[#20201D]"
-                lines={[
-                  "Turnkey Creative",
-                  "Production Across",
-                  "Four Disciplines.",
-                ]}
               />
             </div>
 
-            <div className="lg:col-span-4 space-y-5">
-              <FadeUpReveal immediate delay={0.2}>
-                <p className="editorial-lead text-[#69665F]">
-                  Every engagement is backed by stamped structural drawings,
-                  in-house CNC & metal fabrication, and certified on-site
-                  rigging crews.
+            <div className="lg:col-span-4 space-y-6">
+              <GsapTextReveal
+                as="p"
+                mode="words"
+                waitForSplash
+                immediate
+                delay={0.16}
+                text="End-to-end branding and advertising solutions that build visibility, create engagement and bring your brand closer to people."
+                className="editorial-lead text-[#69665F]"
+              />
+              <FadeUpReveal immediate delay={0.26}>
+                <CtaLink href="/work">Explore Our Work</CtaLink>
+              </FadeUpReveal>
+            </div>
+          </div>
+
+          <GsapImageReveal
+            src="/images/service-experiential.jpg"
+            alt="Experiential brand environment crafted by Aditya Outdoors"
+            direction="vertical"
+            aspectClassName="aspect-[16/9] lg:aspect-[21/9]"
+            sizes="(max-width: 768px) 100vw, 92vw"
+            priority
+            immediate
+            delay={0.14}
+            className="border border-[#E8E0D4]"
+          />
+        </div>
+      </section>
+
+      {/* 2. PRODUCT TIMELINE — FROM VISIBILITY TO EXPERIENCE (#F5EFE3) */}
+      <CapabilitiesProductTimeline />
+
+      {/* 3. ABOVE THE LINE — ATL (TILTED GRID STREAM WITH POPUP & MINUS) (#FFFAF0) */}
+      <section
+        id="atl"
+        className="relative bg-[#FFFAF0] py-20 lg:py-28 border-b border-[#E8E0D4] scroll-mt-20 overflow-hidden"
+      >
+        <span id="atl-btl" aria-hidden="true" className="absolute -top-20 left-0" />
+        <div className="mx-auto max-w-[1380px] px-6 sm:px-10 lg:px-14">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12 border-b border-[#E8E0D4] pb-10">
+            <div className="lg:col-span-7">
+              <FadeUpReveal>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D97732] mb-3">
+                  ABOVE THE LINE
                 </p>
               </FadeUpReveal>
-              <FadeUpReveal immediate delay={0.28}>
-                <CtaLink href="/contact">Request Production Estimate</CtaLink>
+              <GsapTextReveal
+                as="h2"
+                mode="lines"
+                text="Big Visibility. Bigger Impact."
+                lines={["Big Visibility.", "Bigger Impact."]}
+                className="editorial-h2 text-[#20201D]"
+              />
+            </div>
+
+            <div className="lg:col-span-5 space-y-5">
+              <FadeUpReveal delay={0.1}>
+                <p className="text-base text-[#69665F] leading-relaxed">
+                  We deliver large-scale outdoor advertising solutions that help
+                  brands reach wider audiences and command attention across
+                  high-visibility locations.
+                </p>
+              </FadeUpReveal>
+              <FadeUpReveal delay={0.16}>
+                <CtaLink
+                  href="/work?category=Signage+%26+Outdoor"
+                  variant="outline"
+                >
+                  Explore ATL Services
+                </CtaLink>
               </FadeUpReveal>
             </div>
           </div>
+
+          <AtlTiltedGridStream items={ATL_ITEMS} />
         </div>
       </section>
 
-      {/* 2. SEQUENTIAL SERVICE SHOWCASES (ALTERNATING #F5EFE3 & #FFFAF0) */}
-      {SERVICES.map((service, index) => {
-        const isWarmBeige = index % 2 === 0;
-        const isReversed = index % 2 === 1;
-
-        return (
-          <section
-            key={service.id}
-            id={service.slug}
-            className={cn(
-              "py-20 lg:py-28 border-b border-[#E8E0D4] scroll-mt-32",
-              isWarmBeige ? "bg-[#F5EFE3]" : "bg-[#FFFAF0]"
-            )}
-          >
-            <div className="mx-auto max-w-[1380px] px-6 sm:px-10 lg:px-14">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-                {/* Visual Column */}
-                <div
-                  className={cn(
-                    "lg:col-span-6",
-                    isReversed ? "lg:order-2" : "lg:order-1"
-                  )}
-                >
-                  <ImageReveal
-                    src={service.image}
-                    alt={service.imageAlt}
-                    aspectClassName="aspect-[4/3]"
-                    sizes="(max-width: 1024px) 100vw, 48vw"
-                    className="border border-[#E8E0D4]"
-                  />
-                </div>
-
-                {/* Editorial Details Column */}
-                <div
-                  className={cn(
-                    "lg:col-span-6 space-y-7",
-                    isReversed ? "lg:order-1" : "lg:order-2"
-                  )}
-                >
-                  <FadeUpReveal>
-                    <div className="flex items-center gap-3 mb-3">
-                      <span className="inline-flex h-8 w-8 items-center justify-center bg-[#D97732] text-xs font-bold text-[#FFFFFF]">
-                        {service.number}
-                      </span>
-                      <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#69665F]">
-                        {service.shortTitle}
-                      </span>
-                    </div>
-                    <h2 className="editorial-h2 text-[#20201D]">
-                      {service.title}
-                    </h2>
-                  </FadeUpReveal>
-
-                  <FadeUpReveal delay={0.08}>
-                    <p className="text-base text-[#20201D] font-medium leading-relaxed">
-                      {service.tagline}
-                    </p>
-                    <p className="mt-3 text-sm sm:text-base text-[#69665F] leading-relaxed">
-                      {service.description}
-                    </p>
-                  </FadeUpReveal>
-
-                  {/* Deliverables */}
-                  <FadeUpReveal delay={0.14}>
-                    <div className="border-t border-[#E8E0D4] pt-6">
-                      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#20201D] mb-4">
-                        Core Deliverables
-                      </p>
-                      <ul className="space-y-2.5">
-                        {service.deliverables.map((item) => (
-                          <li
-                            key={item}
-                            className="flex items-start gap-3 text-sm text-[#20201D]"
-                          >
-                            <Check className="h-4 w-4 text-[#D97732] shrink-0 mt-0.5" />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </FadeUpReveal>
-
-                  {/* Technical Specs Grid */}
-                  <FadeUpReveal delay={0.2}>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 border border-[#E8E0D4] bg-[#FFFFFF] p-5">
-                      {service.specs.map((spec) => (
-                        <div key={spec.label}>
-                          <span className="block text-[11px] uppercase tracking-[0.15em] text-[#69665F]">
-                            {spec.label}
-                          </span>
-                          <span className="mt-1 block text-sm font-semibold text-[#20201D]">
-                            {spec.value}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  </FadeUpReveal>
-
-                  <FadeUpReveal delay={0.24}>
-                    <CtaLink
-                      href={`/contact?service=${service.slug}`}
-                      variant="dark"
-                    >
-                      Inquire About {service.shortTitle}
-                    </CtaLink>
-                  </FadeUpReveal>
-                </div>
-              </div>
-            </div>
-          </section>
-        );
-      })}
-
-      {/* 3. ANIMATED EXECUTION PROCESS (#24231F) */}
-      <section className="bg-[#24231F] text-[#FFFFFF] py-20 lg:py-28">
+      {/* 4. BELOW THE LINE — BTL (COLLECTION SURFER) (#F5EFE3) */}
+      <section
+        id="btl"
+        className="bg-[#F5EFE3] py-20 lg:py-28 border-b border-[#E8E0D4] scroll-mt-20 overflow-hidden"
+      >
         <div className="mx-auto max-w-[1380px] px-6 sm:px-10 lg:px-14">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
-            <FadeUpReveal>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D97732] mb-3">
-                Execution Discipline
-              </p>
-              <h2 className="editorial-h2 text-[#FFFFFF] max-w-2xl">
-                How Every Commission Moves From Brief to Show-Ready Handover.
-              </h2>
-            </FadeUpReveal>
-            <FadeUpReveal delay={0.1} className="flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#FFFFFF]/65">
-              <Layers3 className="h-4 w-4 text-[#D97732]" />
-              <span>Single Project Director Throughout</span>
-            </FadeUpReveal>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12 border-b border-[#E8E0D4] pb-10">
+            <div className="lg:col-span-7">
+              <FadeUpReveal>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D97732] mb-3">
+                  BELOW THE LINE
+                </p>
+              </FadeUpReveal>
+              <GsapTextReveal
+                as="h2"
+                mode="lines"
+                text="Bring Your Brand Closer to People."
+                lines={["Bring Your Brand", "Closer to People."]}
+                className="editorial-h2 text-[#20201D]"
+              />
+            </div>
+
+            <div className="lg:col-span-5 space-y-5">
+              <FadeUpReveal delay={0.1}>
+                <p className="text-base text-[#69665F] leading-relaxed">
+                  We create meaningful brand interactions in the spaces where
+                  people shop, gather, discover and connect.
+                </p>
+              </FadeUpReveal>
+              <FadeUpReveal delay={0.16}>
+                <CtaLink href="/work?category=Retail" variant="outline">
+                  Explore BTL Services
+                </CtaLink>
+              </FadeUpReveal>
+            </div>
           </div>
 
-          <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {PROCESS_STEPS.map((step) => (
-              <StaggerItem
-                key={step.step}
-                className="border border-[#FFFFFF]/12 bg-[#2C2B26] p-7 flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-5">
-                    <span className="font-heading text-2xl font-bold text-[#D97732]">
-                      {step.step}
-                    </span>
-                    <span className="text-[11px] uppercase tracking-[0.16em] text-[#FFFFFF]/55">
-                      {step.duration}
-                    </span>
-                  </div>
-                  <h3 className="text-lg font-semibold text-[#FFFFFF] mb-2.5">
-                    {step.title}
-                  </h3>
-                  <p className="text-sm text-[#FFFFFF]/75 leading-relaxed">
-                    {step.description}
-                  </p>
-                </div>
-                <div className="mt-6 pt-4 border-t border-[#FFFFFF]/10 text-xs text-[#F5EFE3]">
-                  Output: {step.deliverable}
-                </div>
-              </StaggerItem>
-            ))}
-          </StaggerGrid>
+          <BtlCollectionSurfer items={BTL_ITEMS} />
         </div>
       </section>
 
-      {/* 4. CLOSING BRIEF CTA (#FFFAF0) */}
-      <section className="bg-[#FFFAF0] py-20 lg:py-24">
-        <div className="mx-auto max-w-[1380px] px-6 sm:px-10 lg:px-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-          <FadeUpReveal className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D97732] mb-3">
-              Ready to Build
-            </p>
-            <h2 className="editorial-h2 text-[#20201D]">
-              Have Elevation Drawings or a Rough Concept?
-            </h2>
-            <p className="mt-3 text-base text-[#69665F]">
-              Share your target city, footprint, and handover date for a
-              detailed engineering and production schedule within 48 hours.
-            </p>
-          </FadeUpReveal>
+      {/* 5. FINAL CALL TO ACTION (#FFFAF0 Warm Cream Band contrasting against #F5EFE3 & Dark Footer) */}
+      <section className="relative bg-[#FFFAF0] text-[#20201D] overflow-hidden py-24 lg:py-32">
+        <div className="absolute inset-0 opacity-12">
+          <Image
+            src="/images/work-pavilion.jpg"
+            alt="Aditya Outdoors architectural exhibition pavilion"
+            fill
+            sizes="100vw"
+            loading="lazy"
+            className="object-cover"
+          />
+        </div>
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#FFFAF0] via-[#FFFAF0]/92 to-[#FFFAF0]/78"
+        />
 
-          <FadeUpReveal delay={0.12} className="flex flex-wrap gap-4">
-            <CtaLink href="/contact">Submit a Project Brief</CtaLink>
-            <CtaLink href="/our-machinery" variant="outline">
-              Inspect Our Machinery
-            </CtaLink>
-          </FadeUpReveal>
+        <div className="relative z-10 mx-auto max-w-[1380px] px-6 sm:px-10 lg:px-14">
+          <div className="max-w-2xl space-y-6">
+            <GsapTextReveal
+              as="h2"
+              mode="lines"
+              text="Let's Build Your Next Brand Experience."
+              lines={["Let's Build Your Next", "Brand Experience."]}
+              className="editorial-h2 text-[#20201D]"
+            />
+            <FadeUpReveal delay={0.12}>
+              <p className="text-base sm:text-lg text-[#69665F] leading-relaxed">
+                From large-scale visibility to on-ground engagement, we bring
+                the ideas, capabilities and execution expertise to make your
+                brand stand out.
+              </p>
+            </FadeUpReveal>
+            <FadeUpReveal delay={0.2} className="pt-2">
+              <Link
+                href="/contact"
+                className="group inline-flex items-center gap-2.5 rounded-sm bg-[#D97732] px-7 py-3.5 text-sm font-semibold tracking-wide text-[#FFFFFF] transition-colors duration-300 hover:bg-[#A64B27]"
+              >
+                <span>Talk to Our Team</span>
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
+            </FadeUpReveal>
+          </div>
         </div>
       </section>
     </>

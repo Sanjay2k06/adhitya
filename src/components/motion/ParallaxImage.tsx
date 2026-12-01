@@ -35,25 +35,22 @@ export function ParallaxImage({
 
     const mm = gsap.matchMedia();
     const ctx = gsap.context(() => {
-      mm.add(
-        "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
-        () => {
-          gsap.fromTo(
-            inner,
-            { yPercent: -5 },
-            {
-              yPercent: 5,
-              ease: "none",
-              scrollTrigger: {
-                trigger: wrapper,
-                start: "top bottom",
-                end: "bottom top",
-                scrub: 0.6,
-              },
-            }
-          );
-        }
-      );
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.fromTo(
+          inner,
+          { yPercent: -5 },
+          {
+            yPercent: 5,
+            ease: "none",
+            scrollTrigger: {
+              trigger: wrapper,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.6,
+            },
+          }
+        );
+      });
     }, wrapper);
 
     return () => {

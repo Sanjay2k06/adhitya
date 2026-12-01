@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Manrope, Plus_Jakarta_Sans } from "next/font/google";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { PageTransition } from "@/components/motion/PageTransition";
+import { RouteSplashTransition } from "@/components/motion/RouteSplashTransition";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import "./globals.css";
@@ -34,6 +35,11 @@ export const metadata: Metadata = {
   },
   description:
     "Mumbai-headquartered creative production company crafting architectural OOH media, experiential pavilions, exhibition architecture, and campus wayfinding across India.",
+  icons: {
+    icon: "/images/aditya-outdoors-logo.png",
+    shortcut: "/images/aditya-outdoors-logo.png",
+    apple: "/images/aditya-outdoors-logo.png",
+  },
 };
 
 export default function RootLayout({
@@ -48,6 +54,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-[#FFFAF0] text-[#20201D]">
         <MotionProvider>
+          <RouteSplashTransition />
           <SiteHeader />
           <PageTransition>
             <main className="flex-1">{children}</main>

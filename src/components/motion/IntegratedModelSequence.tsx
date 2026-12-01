@@ -1,96 +1,108 @@
 "use client";
 
 import * as React from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { motion } from "framer-motion";
+import { Compass, Factory, Layers, Truck } from "lucide-react";
 import { INTEGRATED_MODEL } from "@/lib/data";
+import { cn } from "@/lib/utils";
 
-gsap.registerPlugin(ScrollTrigger);
+const STAGE_ICONS = [Compass, Layers, Factory, Truck] as const;
 
 export function IntegratedModelSequence() {
-  const rootRef = React.useRef<HTMLDivElement>(null);
-  const lineRef = React.useRef<HTMLDivElement>(null);
+  const [activeIdx, setActiveIdx] = React.useState(0);
+  const [paused, setPaused] = React.useState(false);
 
+  // Living chain-of-custody animation stepping smoothly across all 4 divisions
   React.useEffect(() => {
-    const root = rootRef.current;
-    const line = lineRef.current;
-    if (!root || !line) return;
+    if (paused) return;
 
-    const mm = gsap.matchMedia();
-    const ctx = gsap.context(() => {
-      mm.add(
-        "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
-        () => {
-          gsap.fromTo(
-            line,
-            { scaleX: 0 },
-            {
-              scaleX: 1,
-              ease: "power2.out",
-              scrollTrigger: {
-                trigger: root,
-                start: "top 75%",
-                end: "bottom 55%",
-                scrub: 0.7,
-              },
-            }
-          );
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReduced) return;
 
-          gsap.from("[data-model-node]", {
-            opacity: 0,
-            y: 28,
-            stagger: 0.12,
-            duration: 0.75,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: root,
-              start: "top 78%",
-              once: true,
-            },
-          });
-        }
-      );
-    }, root);
+    const timer = window.setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % INTEGRATED_MODEL.length);
+    }, 2400);
 
-    return () => {
-      mm.revert();
-      ctx.revert();
-    };
-  }, []);
+    return () => window.clearInterval(timer);
+  }, [paused]);
 
   return (
-    <div ref={rootRef} className="relative pt-4">
-      {/* Connecting Architectural Beam on Desktop */}
-      <div className="hidden lg:block absolute top-[38px] left-0 right-0 h-[1px] bg-[#E8E0D4]">
+    <div
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      className="relative pt-4"
+    >
+      {/* Synchronized Top Progress Beam */}
+      <div className="hidden lg:block mb-8 h-[2px] w-full bg-[#E8E0D4] overflow-hidden">
         <div
-          ref={lineRef}
-          className="h-full w-full origin-left bg-[#D97732]"
+          className="h-full w-full origin-left bg-[#D97732] transition-transform duration-700 ease-out"
+          style={{
+            transform: `scaleX(${(activeIdx + 1) / INTEGRATED_MODEL.length})`,
+          }}
         />
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative">
-        {INTEGRATED_MODEL.map((node) => (
-          <div
-            key={node.stage}
-            data-model-node
-            className="bg-[#FFFFFF] border border-[#E8E0D4] p-7 relative"
-          >
-            <div className="flex items-center justify-between mb-6">
-              <span className="inline-flex h-10 w-10 items-center justify-center bg-[#FFFAF0] border border-[#D97732]/40 text-xs font-bold text-[#D97732]">
-                {node.stage}
-              </span>
-              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#69665F]">
-                {node.owner}
-              </span>
-            </div>
-            <h3 className="text-lg font-semibold text-[#20201D] mb-2.5">
-              {node.title}
-            </h3>
-            <p className="text-sm text-[#69665F] leading-relaxed">
-              {node.summary}
-            </p>
-          </div>
-        ))}
+        {INTEGRATED_MODEL.map((node, idx) => {
+          const Icon = STAGE_ICONS[idx % STAGE_ICONS.length];
+          const isActive = idx === activeIdx;
+
+          return (
+            <motion.div
+              key={node.stage}
+              onMouseEnter={() => setActiveIdx(idx)}
+              initial={{ opacity: 1, y: 0 }}
+              animate={{
+                opacity: 1,
+                y: isActive ? -8 : 0,
+              }}
+              whileHover={{ y: -10, scale: 1.02 }}
+              transition={{ type: "spring", stiffness: 280, damping: 24 }}
+              className={cn(
+                "bg-[#FFFFFF] border p-7 relative transition-all duration-500 flex flex-col justify-between",
+                isActive
+                  ? "border-[#D97732] shadow-xl"
+                  : "border-[#E8E0D4] shadow-sm"
+              )}
+            >
+              <div>
+                <div className="flex items-center justify-between mb-6">
+                  <span
+                    className={cn(
+                      "inline-flex h-11 w-11 items-center justify-center border transition-colors duration-300",
+                      isActive
+                        ? "bg-[#D97732] border-[#D97732] text-[#FFFFFF]"
+                        : "bg-[#FFFAF0] border-[#D97732]/40 text-[#D97732]"
+                    )}
+                  >
+                    <Icon className="h-5 w-5" strokeWidth={1.75} />
+                  </span>
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#69665F]">
+                    {node.owner}
+                  </span>
+                </div>
+                <h3 className="text-lg font-semibold text-[#20201D] mb-2.5">
+                  {node.title}
+                </h3>
+                <p className="text-sm text-[#69665F] leading-relaxed">
+                  {node.summary}
+                </p>
+              </div>
+
+              {/* Animated Bottom Custody Bar */}
+              <div className="mt-6 h-[2px] w-full bg-[#E8E0D4] overflow-hidden">
+                <div
+                  className={cn(
+                    "h-full w-full origin-left bg-[#D97732] transition-transform duration-500",
+                    isActive ? "scale-x-100" : "scale-x-0"
+                  )}
+                />
+              </div>
+            </motion.div>
+          );
+        })}
       </div>
     </div>
   );

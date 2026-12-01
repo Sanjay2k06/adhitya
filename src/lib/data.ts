@@ -57,11 +57,11 @@ export interface MilestoneItem {
 
 export const SITE_INFO = {
   name: "Aditya Outdoors",
-  tagline: "Architectural Brand Environments & Creative Production",
-  email: "studio@adityaoutdoors.in",
-  phone: "+91 22 4890 3420",
-  hqAddress: "Level 4, Trade Tower B, Lower Parel, Mumbai 400013",
-  plantAddress: "Plot 18, Taloja MIDC Industrial Estate, Navi Mumbai 410208",
+  tagline: "Brands. Beyond Spaces.",
+  email: "hello@adityaoutdoors.com",
+  phone: "+91 96000 38138",
+  hqAddress: "Yeshwanthpur Suburb II Stage, Peenya 1st Stage, Bengaluru",
+  plantAddress: "Yeshwanthpur Suburb II Stage, Peenya 1st Stage, Bengaluru",
   hours: "Monday – Saturday, 09:30 – 19:00 IST",
 };
 

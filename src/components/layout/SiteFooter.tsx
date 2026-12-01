@@ -1,114 +1,100 @@
+"use client";
+
 import Link from "next/link";
-import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
-import { NAV_LINKS, SERVICES, SITE_INFO } from "@/lib/data";
+import { ArrowUp } from "lucide-react";
+import { SITE_INFO } from "@/lib/data";
+
+const FOOTER_NAV_LINKS = [
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/about" },
+  { label: "Our Services", href: "/services" },
+  { label: "Our Work", href: "/work" },
+  { label: "How We Work", href: "/process" },
+  { label: "Our Machinery", href: "/our-machinery" },
+  { label: "Our Reach", href: "/reach" },
+  { label: "Contact Us", href: "/contact" },
+  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Terms & Conditions", href: "/terms" },
+] as const;
 
 export function SiteFooter() {
-  return (
-    <footer className="bg-[#24231F] text-[#FFFFFF] border-t border-[#FFFFFF]/10">
-      <div className="mx-auto max-w-[1380px] px-6 sm:px-10 lg:px-14 py-16 lg:py-20">
-        {/* Top Editorial Row */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 border-b border-[#FFFFFF]/12 pb-14">
-          <div className="lg:col-span-6">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D97732] mb-4">
-              Aditya Outdoors
-            </p>
-            <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#FFFFFF] leading-tight max-w-xl">
-              Built in Steel, Timber & Light. Engineered to Stand in Public.
-            </h2>
-          </div>
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
-          <div className="lg:col-span-6 flex flex-col justify-end lg:items-end gap-5">
-            <p className="text-sm text-[#FFFFFF]/70 max-w-md lg:text-right leading-relaxed">
-              From flagship trade pavilions and airport media canopies to
-              campus-wide wayfinding systems—let us review your drawings or
-              spatial brief.
-            </p>
+  return (
+    <footer className="relative overflow-hidden bg-[#24231F] text-[#FFFAF0]">
+      {/* Giant Watermark Wordmark pushed subtly down near bottom */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute inset-x-0 -bottom-3 sm:-bottom-5 flex justify-center overflow-hidden"
+      >
+        <span className="font-heading text-[clamp(3.25rem,12vw,11rem)] font-extrabold uppercase tracking-tighter leading-[0.86] text-[#FFFAF0]/[0.045] whitespace-nowrap">
+          ADITYA OUTDOORS
+        </span>
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-[1380px] px-6 sm:px-10 lg:px-14 pt-20 pb-10 sm:pt-24 sm:pb-12">
+        {/* Centered Ready to begin? Hero Block */}
+        <div className="mx-auto max-w-2xl text-center">
+          <h2 className="font-heading text-4xl sm:text-5xl lg:text-[3.75rem] font-bold tracking-tight text-[#FFFAF0] leading-[1.05]">
+            Ready to begin?
+          </h2>
+
+          {/* Primary Borderless Pill CTAs */}
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/contact"
-              className="group inline-flex items-center gap-2.5 rounded-sm bg-[#D97732] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#FFFFFF] transition-colors duration-300 hover:bg-[#A64B27]"
+              className="inline-flex items-center justify-center rounded-full bg-[#D97732] px-7 py-3 text-sm font-semibold text-[#FFFFFF] transition-colors duration-300 hover:bg-[#A64B27] focus-visible:outline-2 focus-visible:outline-[#D97732]"
             >
-              <span>Schedule a Studio Consultation</span>
-              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              Start a Conversation
+            </Link>
+            <Link
+              href="/work"
+              className="inline-flex items-center justify-center rounded-full bg-[#2C2B26] px-7 py-3 text-sm font-semibold text-[#FFFAF0] transition-colors duration-300 hover:bg-[#383630] hover:text-[#D97732] focus-visible:outline-2 focus-visible:outline-[#D97732]"
+            >
+              Explore Our Work
             </Link>
           </div>
         </div>
 
-        {/* Multi-Column Links */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 py-14">
-          <div className="lg:col-span-4 space-y-4">
-            <span className="inline-flex h-10 w-10 items-center justify-center bg-[#D97732] text-xs font-bold tracking-widest text-[#FFFFFF]">
-              AO
-            </span>
-            <p className="text-sm text-[#FFFFFF]/70 leading-relaxed max-w-sm">
-              {SITE_INFO.tagline}. Design studio in Lower Parel and a 42,000 sq.
-              ft. integrated fabrication plant in Taloja MIDC serving 24 cities.
-            </p>
-          </div>
+        {/* Full-Width Split Navigation Row (Zero borders, spans entire container width) */}
+        <nav
+          aria-label="Footer navigation"
+          className="mt-14 w-full flex flex-wrap items-center justify-between gap-x-6 gap-y-3"
+        >
+          {FOOTER_NAV_LINKS.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="text-xs sm:text-sm font-medium text-[#FFFAF0]/75 transition-colors duration-300 hover:text-[#D97732]"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
 
-          <div className="lg:col-span-2">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#FFFFFF]/55 mb-4">
-              Navigation
-            </h3>
-            <ul className="space-y-2.5">
-              {NAV_LINKS.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="text-sm text-[#FFFFFF]/80 transition-colors hover:text-[#D97732]"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+        {/* Bottom Legal, Email & Back-to-Top Bar (Zero borders) */}
+        <div className="mt-14 flex flex-col sm:flex-row items-center justify-between gap-4 pt-4">
+          <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#FFFAF0]/55 text-center sm:text-left">
+            &copy; 2026 Aditya Outdoors. All rights reserved.
+          </p>
 
-          <div className="lg:col-span-3">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#FFFFFF]/55 mb-4">
-              Capabilities
-            </h3>
-            <ul className="space-y-2.5">
-              {SERVICES.map((service) => (
-                <li key={service.id}>
-                  <Link
-                    href={`/services#${service.slug}`}
-                    className="text-sm text-[#FFFFFF]/80 transition-colors hover:text-[#D97732]"
-                  >
-                    {service.shortTitle}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <a
+            href={`mailto:${SITE_INFO.email}`}
+            className="text-xs font-medium text-[#FFFAF0]/80 transition-colors duration-300 hover:text-[#D97732]"
+          >
+            {SITE_INFO.email}
+          </a>
 
-          <div className="lg:col-span-3 space-y-3.5">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#FFFFFF]/55 mb-4">
-              Studio & Plant
-            </h3>
-            <div className="flex items-start gap-2.5 text-sm text-[#FFFFFF]/75">
-              <MapPin className="h-4 w-4 text-[#D97732] shrink-0 mt-0.5" />
-              <div>
-                <p>{SITE_INFO.hqAddress}</p>
-                <p className="text-xs text-[#FFFFFF]/55 mt-1">
-                  Plant: {SITE_INFO.plantAddress}
-                </p>
-              </div>
-            </div>
-            <div className="flex items-center gap-2.5 text-sm text-[#FFFFFF]/75">
-              <Phone className="h-4 w-4 text-[#D97732] shrink-0" />
-              <span>{SITE_INFO.phone}</span>
-            </div>
-            <div className="flex items-center gap-2.5 text-sm text-[#FFFFFF]/75">
-              <Mail className="h-4 w-4 text-[#D97732] shrink-0" />
-              <span>{SITE_INFO.email}</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom Copyright Bar */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-t border-[#FFFFFF]/12 pt-8 text-xs text-[#FFFFFF]/50">
-          <p>© {new Date().getFullYear()} Aditya Outdoors Pvt. Ltd. All rights reserved.</p>
-          <p>Mumbai • New Delhi • Bengaluru • Pan-India Execution</p>
+          <button
+            type="button"
+            onClick={scrollToTop}
+            aria-label="Scroll back to top"
+            className="inline-flex h-9 w-9 items-center justify-center text-[#FFFAF0]/80 transition-colors duration-300 hover:text-[#D97732] cursor-pointer"
+          >
+            <ArrowUp className="h-4 w-4" />
+          </button>
         </div>
       </div>
     </footer>
