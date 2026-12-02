@@ -70,8 +70,8 @@ export function HeroScrollRevealImage() {
       >
         <Image
           ref={imgRef}
-          src="/images/hero-home.jpg"
-          alt="Architectural outdoor brand environment by Aditya Outdoors at golden hour"
+          src="/images/projects/3d-signages/tasva.png"
+          alt="Illuminated 3D architectural flagship signage for Tasva executed by Aditya Outdoors"
           fill
           sizes="100vw"
           priority

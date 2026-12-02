@@ -12,28 +12,28 @@ gsap.registerPlugin(ScrollTrigger);
 
 const STEP_IMAGES = [
   {
-    src: "/images/about-studio.jpg",
-    alt: "Discovery site audit and campaign objective alignment",
+    src: "/images/projects/3d-signages/swiggy-insta-mart.jpeg",
+    alt: "Discovery site audit and illuminated fascia objective alignment",
   },
   {
-    src: "/images/service-ooh.jpg",
+    src: "/images/projects/real-estate/whatsapp-image-2026-07-07-at-1-44-11-pm-1.jpeg",
     alt: "Strategy and structural media planning across urban corridors",
   },
   {
-    src: "/images/service-experiential.jpg",
-    alt: "Creative 3D spatial concepts and architectural elevations",
+    src: "/images/projects/dnd/dnd.png",
+    alt: "Creative spatial concepts and full-elevation architectural wraps",
   },
   {
-    src: "/images/infra-workshop.jpg",
+    src: "/images/projects/renault/renault-branding-1.jpeg",
     alt: "In-house printing, CNC routing and custom fabrication",
   },
   {
-    src: "/images/infra-print-rigging.jpg",
-    alt: "Disciplined logistics and on-ground rigging execution",
+    src: "/images/projects/3d-signages/ramaiah-hospital-1.jpeg",
+    alt: "Disciplined logistics and on-ground rooftop rigging execution",
   },
   {
-    src: "/images/work-pavilion.jpg",
-    alt: "Quality verification, lighting checks and final handover",
+    src: "/images/projects/3d-signages/tasva.png",
+    alt: "Quality verification, lighting checks and flagship handover",
   },
 ];
 

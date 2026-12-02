@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { FadeUpReveal } from "@/components/motion/FadeUpReveal";
 import { GsapTextReveal } from "@/components/motion/GsapReveals";
 import { WorkShowcaseClient } from "@/components/work/WorkShowcaseClient";
+import { WorkCompleteArchive } from "@/components/work/WorkCompleteArchive";
 import { CtaLink } from "@/components/common/CtaButton";
 
 export const metadata: Metadata = {
@@ -55,7 +56,10 @@ export default function WorkPage() {
         <WorkShowcaseClient />
       </section>
 
-      {/* 2. CLOSING STATEMENT (#F5EFE3) */}
+      {/* 2. COMPLETE 198-PHOTO PORTFOLIO ARCHIVE */}
+      <WorkCompleteArchive />
+
+      {/* 3. CLOSING STATEMENT (#F5EFE3) */}
       <section className="bg-[#F5EFE3] py-20 lg:py-24">
         <div className="mx-auto max-w-[1380px] px-6 sm:px-10 lg:px-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <FadeUpReveal className="max-w-2xl">

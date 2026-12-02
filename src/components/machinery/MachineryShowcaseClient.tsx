@@ -30,57 +30,57 @@ const GALLERY_MACHINES: MachineGalleryEntry[] = [
   {
     number: "01",
     name: "UV Flatbed Printing",
-    image: "/images/infra-print-rigging.jpg",
-    imageAlt: "Illustrative wide-format UV flatbed printing bay",
+    image: "/images/projects/renault/renault-branding-1.jpeg",
+    imageAlt: "Wide-format UV flatbed printed graphic installation",
   },
   {
     number: "02",
     name: "Eco-Solvent Printing",
-    image: "/images/service-ooh.jpg",
-    imageAlt: "Illustrative eco-solvent graphic output for indoor and outdoor media",
+    image: "/images/projects/renault/renault-branding-17.jpeg",
+    imageAlt: "Eco-solvent graphic output for indoor and retail environments",
   },
   {
     number: "03",
     name: "Solvent Printing",
-    image: "/images/hero-home.jpg",
-    imageAlt: "Illustrative large-format outdoor media print installation",
+    image: "/images/projects/real-estate/whatsapp-image-2026-07-07-at-1-44-11-pm-1.jpeg",
+    imageAlt: "Large-format outdoor hoarding media print installation",
   },
   {
     number: "04",
     name: "CNC Router",
-    image: "/images/infra-workshop.jpg",
-    imageAlt: "Illustrative CNC router gantry inside production floor",
+    image: "/images/projects/3d-signages/swiggy-insta-mart.jpeg",
+    imageAlt: "Precision CNC routed 3D dimensional letters",
   },
   {
     number: "05",
     name: "Laser Cutting Machine",
-    image: "/images/service-signage.jpg",
-    imageAlt: "Illustrative precision laser-cut architectural signage components",
+    image: "/images/projects/3d-signages/tasva.png",
+    imageAlt: "Precision laser-cut architectural storefront signage",
   },
   {
     number: "06",
     name: "Vinyl Cutting Plotter",
-    image: "/images/work-retail.jpg",
-    imageAlt: "Illustrative vinyl plotter finishing for retail display graphics",
+    image: "/images/projects/dnd/dnd.png",
+    imageAlt: "Vinyl plotter finishing for architectural glass facade graphics",
   },
   {
     number: "07",
     name: "Lamination Machine",
-    image: "/images/work-transit.jpg",
-    imageAlt: "Illustrative laminated tension-fabric and transit print finishes",
+    image: "/images/projects/vehicle-branding/renault-bus-4.jpeg",
+    imageAlt: "Laminated fleet transit vinyl finishes",
   },
   {
     number: "08",
     name: "Bending Machine",
-    image: "/images/work-pavilion.jpg",
-    imageAlt: "Illustrative structural bending and custom fabrication output",
+    image: "/images/projects/3d-signages/ramaiah-hospital-1.jpeg",
+    imageAlt: "Structural metal forming and signage framework",
     note: "Includes Custom Fabrication Equipment workflows",
   },
   {
     number: "09",
     name: "Eyelet Machine",
-    image: "/images/service-experiential.jpg",
-    imageAlt: "Illustrative banner finishing and fabric graphic preparation",
+    image: "/images/projects/euro-grip/eurogrip-stall-1.png",
+    imageAlt: "Tensioned banner finishing and exhibition preparation",
     note: "Alongside Fabric Printing Machine capabilities",
   },
 ];
@@ -92,8 +92,8 @@ const CAPABILITY_SHOWCASE: MachineCapabilityEntry[] = [
     name: "UV Flatbed Printing",
     summary:
       "Supports rigid and sheet-based brand graphics with consistent colour reproduction across indoor and outdoor applications.",
-    image: "/images/infra-print-rigging.jpg",
-    imageAlt: "UV Flatbed Printing production environment (illustrative)",
+    image: "/images/projects/renault/renault-branding-1.jpeg",
+    imageAlt: "UV Flatbed Printing production output",
   },
   {
     number: "02",
@@ -101,8 +101,8 @@ const CAPABILITY_SHOWCASE: MachineCapabilityEntry[] = [
     name: "CNC Router",
     summary:
       "Shapes structural panels, dimensional lettering, and custom exhibition components cleanly in-house.",
-    image: "/images/infra-workshop.jpg",
-    imageAlt: "CNC Router workshop gantry (illustrative)",
+    image: "/images/projects/3d-signages/swiggy-insta-mart.jpeg",
+    imageAlt: "CNC routed dimensional signage output",
   },
   {
     number: "03",
@@ -110,8 +110,8 @@ const CAPABILITY_SHOWCASE: MachineCapabilityEntry[] = [
     name: "Eco-Solvent Printing",
     summary:
       "Produces crisp, rich graphics suited for retail interiors, wall murals, standees, and close-viewing displays.",
-    image: "/images/work-retail.jpg",
-    imageAlt: "Eco-Solvent Printing retail graphics output (illustrative)",
+    image: "/images/projects/renault/renault-branding-17.jpeg",
+    imageAlt: "Eco-Solvent Printing retail graphics output",
   },
   {
     number: "04",
@@ -119,8 +119,8 @@ const CAPABILITY_SHOWCASE: MachineCapabilityEntry[] = [
     name: "Solvent Printing",
     summary:
       "Delivers durable wide-format output engineered for hoardings, transit branding, and high-exposure outdoor campaigns.",
-    image: "/images/service-ooh.jpg",
-    imageAlt: "Solvent Printing outdoor campaign graphics (illustrative)",
+    image: "/images/projects/real-estate/whatsapp-image-2026-07-07-at-1-44-11-pm-1.jpeg",
+    imageAlt: "Solvent Printing outdoor campaign graphics",
   },
   {
     number: "05",
@@ -128,8 +128,8 @@ const CAPABILITY_SHOWCASE: MachineCapabilityEntry[] = [
     name: "Laser Cutting Machine",
     summary:
       "Executes fine-edge profiles for illuminated signage, acrylic branding elements, and bespoke display trims.",
-    image: "/images/service-signage.jpg",
-    imageAlt: "Laser Cutting Machine signage fabrication (illustrative)",
+    image: "/images/projects/3d-signages/tasva.png",
+    imageAlt: "Laser Cutting Machine signage fabrication",
   },
   {
     number: "06",
@@ -137,8 +137,8 @@ const CAPABILITY_SHOWCASE: MachineCapabilityEntry[] = [
     name: "Vinyl Cutting Plotter",
     summary:
       "Cuts precision decals, directional markings, fleet graphics, and storefront window lettering.",
-    image: "/images/work-transit.jpg",
-    imageAlt: "Vinyl Cutting Plotter architectural application (illustrative)",
+    image: "/images/projects/dnd/dnd.png",
+    imageAlt: "Vinyl Cutting Plotter architectural application",
   },
   {
     number: "07",
@@ -146,8 +146,8 @@ const CAPABILITY_SHOWCASE: MachineCapabilityEntry[] = [
     name: "Lamination Machine",
     summary:
       "Applies protective matte and gloss laminations to extend surface life and safeguard printed campaign visuals.",
-    image: "/images/about-studio.jpg",
-    imageAlt: "Lamination Machine print finishing quality review (illustrative)",
+    image: "/images/projects/vehicle-branding/renault-bus-4.jpeg",
+    imageAlt: "Lamination Machine print finishing quality review",
   },
   {
     number: "08",
@@ -157,8 +157,8 @@ const CAPABILITY_SHOWCASE: MachineCapabilityEntry[] = [
       "Forms clean structural metal profiles and brackets required for signage housings and custom fabrication builds.",
     referenceNote:
       "Also encompasses Custom Fabrication Equipment workflows across our metal and display assembly line.",
-    image: "/images/work-pavilion.jpg",
-    imageAlt: "Bending Machine and custom structural fabrication (illustrative)",
+    image: "/images/projects/3d-signages/ramaiah-hospital-1.jpeg",
+    imageAlt: "Bending Machine and custom structural fabrication",
   },
   {
     number: "09",
@@ -168,8 +168,8 @@ const CAPABILITY_SHOWCASE: MachineCapabilityEntry[] = [
       "Secures uniform, tension-ready grommet finishing for large-scale outdoor banners, wraps, and frame installations.",
     referenceNote:
       "Operates alongside our Fabric Printing Machine line for soft-signage and tensioned textile deliverables.",
-    image: "/images/service-experiential.jpg",
-    imageAlt: "Eyelet Machine and fabric finishing output (illustrative)",
+    image: "/images/projects/euro-grip/eurogrip-stall-1.png",
+    imageAlt: "Eyelet Machine and fabric finishing output",
   },
 ];
 

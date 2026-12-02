@@ -50,8 +50,8 @@ export default function ProcessPage() {
           </div>
 
           <GsapImageReveal
-            src="/images/about-studio.jpg"
-            alt="Aditya Outdoors creative and structural planning workflow"
+            src="/images/projects/corporate-events/corporate-events-12.jpeg"
+            alt="Aditya Outdoors end-to-end event and brand environment execution"
             direction="vertical"
             aspectClassName="aspect-[16/9] lg:aspect-[21/9]"
             sizes="(max-width: 768px) 100vw, 92vw"

@@ -62,9 +62,9 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-7">
               <ImageReveal
-                src="/images/about-studio.jpg"
-                alt="Creative production directors and structural engineers reviewing CAD blueprints and material samples"
-                aspectClassName="aspect-[16/10]"
+                src="/images/projects/3d-signages/ramaiah-hospital-1.jpeg"
+                alt="Structural steel rigging and illuminated 3D signage installation by Aditya Outdoors"
+                aspectClassName="aspect-[4/3]"
                 sizes="(max-width: 1024px) 100vw, 56vw"
                 priority
                 immediate

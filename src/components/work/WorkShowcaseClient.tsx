@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { CtaLink } from "@/components/common/CtaButton";
+import { getFolderAssets } from "@/lib/project-images";
 import { cn } from "@/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -20,6 +21,7 @@ gsap.registerPlugin(ScrollTrigger);
 export interface WorkPortfolioItem {
   id: string;
   category: string;
+  folderSlug: string;
   title: string;
   description: string;
   image: string;
@@ -30,182 +32,202 @@ const WORK_ITEMS: WorkPortfolioItem[] = [
   {
     id: "renault-duster-launch",
     category: "Automotive",
+    folderSlug: "renault",
     title: "Renault Duster — Corporate Office Launch",
     description:
       "Large-format wall murals, reception branding and workstation graphics for the Duster relaunch.",
-    image: "/images/work-retail.jpg",
-    imageAlt: "Corporate office interior branding and wall graphics",
+    image: "/images/projects/renault/renault-branding-17.jpeg",
+    imageAlt: "Renault Duster corporate lounge wall graphic installation",
   },
   {
     id: "fleet-vehicle-branding",
     category: "Automotive",
+    folderSlug: "vehicle-branding",
     title: "Fleet & Vehicle Branding",
     description:
       "High-visibility vehicle wraps and mobile brand environments.",
-    image: "/images/service-ooh.jpg",
-    imageAlt: "High-visibility outdoor mobile fleet branding",
+    image: "/images/projects/vehicle-branding/renault-bus-4.jpeg",
+    imageAlt: "High-visibility Renault fleet transit bus wrap",
   },
   {
     id: "eurogrip-tyre-experience",
     category: "Automotive",
+    folderSlug: "euro-grip",
     title: "Eurogrip — Tyre Brand Experience",
     description:
       "In-office and in-shop brand environments for a leading two-wheeler tyre specialist.",
-    image: "/images/service-experiential.jpg",
-    imageAlt: "Custom automotive retail and in-office brand environment",
+    image: "/images/projects/euro-grip/eurogrip-in-shop.png",
+    imageAlt: "Custom Eurogrip in-shop tyre display and retail branding environment",
   },
   {
     id: "mercedes-benz-test-drive-1",
     category: "Automotive",
-    title: "Mercedes-Benz — Test Drive Experience I",
+    folderSlug: "euro-grip",
+    title: "Eurogrip Exhibition Stall & Pavilion",
     description:
-      "A branded off-road test-drive course, engineered and built to let customers feel the product.",
-    image: "/images/hero-home.jpg",
-    imageAlt: "Engineered outdoor automotive test-drive pavilion",
+      "Modular steel-and-graphic showcase fabricated in-house for trade and dealer summits.",
+    image: "/images/projects/euro-grip/eurogrip-stall-1.png",
+    imageAlt: "Engineered exhibition pavilion and brand showcase for Eurogrip",
   },
   {
     id: "mercedes-benz-test-drive-2",
     category: "Automotive",
-    title: "Mercedes-Benz — Test Drive Experience II",
+    folderSlug: "renault",
+    title: "Renault — Workbay & Canteen Takeover",
     description:
-      "Structured terrain, signage and staging built for a premium, hands-on product experience.",
-    image: "/images/service-signage.jpg",
-    imageAlt: "Structured automotive event signage and staging",
+      "Seamless wall-to-wall vinyl branding and visual merchandising across manufacturing hubs.",
+    image: "/images/projects/renault/renault-branding-1.jpeg",
+    imageAlt: "Wide-format interior wall branding executed across Renault facility",
   },
   {
     id: "maruti-suzuki-car-mela",
     category: "Automotive",
-    title: "Maruti Suzuki — Car Mela",
+    folderSlug: "car-mela",
+    title: "Maruti Suzuki — MSME Car Mela",
     description:
       "Dealership-led on-ground activation with entrance branding, customer lounges and display zones.",
-    image: "/images/work-pavilion.jpg",
-    imageAlt: "Dealership on-ground activation pavilion and display lounge",
+    image: "/images/projects/car-mela/car-mela-1.jpeg",
+    imageAlt: "Dealership on-ground MSME Car Mela pavilion and customer lounge",
   },
   {
     id: "maruti-suzuki-roadshow",
     category: "Automotive",
+    folderSlug: "car-mela",
     title: "Maruti Suzuki — Car Mela & Roadshow",
     description:
       "Red-carpet vehicle displays and branded booths driving footfall and test drives on-ground.",
-    image: "/images/service-experiential.jpg",
+    image: "/images/projects/car-mela/car-mela-10.jpeg",
     imageAlt: "On-ground automotive display booth and roadshow branding",
   },
   {
     id: "corporate-events-1",
     category: "Corporate Events",
+    folderSlug: "corporate-events",
     title: "Corporate Events & Conferences I",
     description:
       "Stage production, LED experiences and premium décor for large-scale corporate gatherings.",
-    image: "/images/work-pavilion.jpg",
-    imageAlt: "Large-scale corporate conference stage and lighting production",
+    image: "/images/projects/corporate-events/corporate-events-12.jpeg",
+    imageAlt: "Large-scale corporate conference corridor and cultural staging",
   },
   {
     id: "corporate-events-2",
     category: "Corporate Events",
+    folderSlug: "corporate-events",
     title: "Corporate Events & Conferences II",
     description:
       "Traditional and contemporary décor elements crafted for user-ready and delegate environments.",
-    image: "/images/about-studio.jpg",
-    imageAlt: "Bespoke delegate environment and event design planning",
+    image: "/images/projects/corporate-events/corporate-events-14.jpeg",
+    imageAlt: "Bespoke delegate environment and corporate summit fabrication",
   },
   {
     id: "retail-launch-1",
     category: "Retail",
-    title: "Retail Launch Activation I",
+    folderSlug: "3d-signages",
+    title: "Tasva — Flagship Storefront Signage",
     description:
-      "A complete store launch with décor, signage and an opening-day experience designed for footfall.",
-    image: "/images/work-retail.jpg",
-    imageAlt: "Store launch activation with architectural display plinths",
+      "Warm architectural facade cladding paired with precision-illuminated 3D channel lettering.",
+    image: "/images/projects/3d-signages/tasva.png",
+    imageAlt: "Flagship illuminated retail storefront elevation for Tasva",
   },
   {
     id: "retail-launch-2",
     category: "Retail",
-    title: "Retail Launch Activation II",
+    folderSlug: "subway",
+    title: "Subway — Quick-Service Retail Rollout",
     description:
-      "Staff branding, menu displays and finishing touches that complete the store experience.",
-    image: "/images/service-signage.jpg",
-    imageAlt: "Retail interior display branding and storefront details",
+      "Illuminated fascia, menu displays and finishing touches that complete the store experience.",
+    image: "/images/projects/subway/subway2.jpeg",
+    imageAlt: "Subway quick-service restaurant interior and illuminated fascia",
   },
   {
     id: "indusind-loan-utsav",
     category: "Retail & Activations",
-    title: "IndusInd Bank — Loan Utsav Promotion",
+    folderSlug: "neelkanth-gold-diamonds",
+    title: "Neelkanth Gold & Diamonds — BangleLure",
     description:
-      "Branch-level brand activation with collateral and roll-up standees.",
-    image: "/images/infra-print-rigging.jpg",
-    imageAlt: "Branch-level activation collateral and printed standee displays",
+      "Showroom entrance arch fabrication paired with standees and in-store festive collateral.",
+    image: "/images/projects/neelkanth-gold-diamonds/neelkanth-1.jpeg",
+    imageAlt: "Showroom entrance arch branding for Neelkanth Gold & Diamonds",
   },
   {
     id: "roadshows-mobile-1",
     category: "Roadshows",
+    folderSlug: "vehicle-branding",
     title: "Roadshows & Mobile Branding I",
     description:
-      "Branded mobile units and LED stage trucks that take the brand experience directly to consumers.",
-    image: "/images/service-ooh.jpg",
-    imageAlt: "Outdoor mobile branding unit along city corridor",
+      "Branded mobile units and fabricated vans that take the campaign directly to consumers.",
+    image: "/images/projects/vehicle-branding/whatsapp-image-2026-07-07-at-1-50-41-pm.jpeg",
+    imageAlt: "Outdoor mobile branding campaign van along city corridor",
   },
   {
     id: "roadshows-mobile-2",
     category: "Roadshows",
+    folderSlug: "vehicle-branding",
     title: "Roadshows & Mobile Branding II",
     description:
-      "Custom-fabricated display vehicles built for diverse categories, from FMCG to two-wheelers.",
-    image: "/images/infra-workshop.jpg",
-    imageAlt: "Custom fabricated mobile unit production in workshop",
+      "Custom-fabricated display vehicles built for multi-city rural and urban promotions.",
+    image: "/images/projects/vehicle-branding/whatsapp-image-2026-07-07-at-1-50-52-pm.jpeg",
+    imageAlt: "Custom fabricated mobile roadshow campaign unit",
   },
   {
     id: "mobile-fleet-allied-casagrand",
     category: "Automotive",
+    folderSlug: "vehicle-branding",
     title: "Mobile Fleet Branding",
     description:
-      "Allied and Casagrand vehicle campaigns with high-visibility mobile branding.",
-    image: "/images/work-transit.jpg",
+      "Full-elevation coach and shuttle bus wraps with high-visibility road corridor presence.",
+    image: "/images/projects/vehicle-branding/renault-bus-1.jpeg",
     imageAlt: "High-visibility mobile transit fleet campaign",
   },
   {
     id: "human-billboards-cycle",
-    category: "On-Ground Activations",
-    title: "Human Billboards & Cycle Activations",
+    category: "Glow Sign Boards",
+    folderSlug: "glow-sign-boards",
+    title: "Dealer Glow Sign Boards & Trade Branding",
     description:
-      "Street-level campaign formats that create direct brand visibility in busy local markets.",
-    image: "/images/service-experiential.jpg",
-    imageAlt: "Street-level on-ground campaign branding",
+      "Backlit dealer boards manufactured at volume for regional retail distribution networks.",
+    image: "/images/projects/glow-sign-boards/eurogrip-gsb-6.jpeg",
+    imageAlt: "Illuminated Eurogrip dealer glow sign board installation",
   },
   {
     id: "signage-solutions",
     category: "Signage & Outdoor",
-    title: "Signage Solutions",
+    folderSlug: "3d-signages",
+    title: "3D Illuminated Signage Solutions",
     description:
-      "Illuminated signage and storefront branding across retail, hospitality and B2B settings.",
-    image: "/images/service-signage.jpg",
-    imageAlt: "Illuminated architectural signage and storefront branding",
+      "Acrylic channel letters, halo lighting and exterior facades across healthcare and retail.",
+    image: "/images/projects/3d-signages/swiggy-insta-mart.jpeg",
+    imageAlt: "Illuminated 3D acrylic storefront signage for Swiggy Instamart",
   },
   {
     id: "outdoor-branding-fabrication",
     category: "Signage & Outdoor",
-    title: "Outdoor Branding & Large-Format Fabrication",
+    folderSlug: "dnd",
+    title: "DND — Full Facade & Architectural Wraps",
     description:
-      "Site hoardings, façade wraps and architectural-scale branding for real-estate and commercial projects.",
-    image: "/images/hero-home.jpg",
-    imageAlt: "Architectural-scale outdoor site hoarding and fabrication",
+      "Site hoardings, glass facade wraps and architectural branding for commercial districts.",
+    image: "/images/projects/dnd/dnd.png",
+    imageAlt: "Architectural-scale facade wrap for DivyaSree Neighbourhood District",
   },
   {
     id: "medplus-store-signage",
     category: "Signage & Outdoor",
-    title: "MedPlus — Store Signage",
+    folderSlug: "medplus-installation-pictures",
+    title: "MedPlus — Pan-India Store Signage",
     description:
-      "Illuminated 3D storefront signage designed for round-the-clock visibility.",
-    image: "/images/service-ooh.jpg",
-    imageAlt: "Illuminated 3D storefront signage",
+      "Illuminated 3D pharmacy storefront conversions engineered for round-the-clock visibility.",
+    image: "/images/projects/medplus-installation-pictures/04-project-completed.jpg",
+    imageAlt: "Completed illuminated storefront signage installation for MedPlus",
   },
   {
     id: "exhibition-fabrication-retail",
-    category: "Exhibitions & Retail",
-    title: "Exhibition, Fabrication & Retail Branding",
+    category: "Real Estate & Outdoor",
+    folderSlug: "real-estate",
+    title: "Real Estate Site Hoardings & Towers",
     description:
-      "Entrance structures and storefront branding for premium retail environments.",
-    image: "/images/work-pavilion.jpg",
-    imageAlt: "Custom entrance structure and exhibition fabrication",
+      "Large-format perimeter hoardings and project gateway structures across residential townships.",
+    image: "/images/projects/real-estate/whatsapp-image-2026-07-07-at-1-44-11-pm-1.jpeg",
+    imageAlt: "Large-format outdoor real estate site hoarding installation",
   },
 ];
 
@@ -217,6 +239,19 @@ export function WorkShowcaseClient() {
   const [activeIdx, setActiveIdx] = React.useState(0);
   const [activeProjectModal, setActiveProjectModal] =
     React.useState<WorkPortfolioItem | null>(null);
+  const [selectedModalSrc, setSelectedModalSrc] = React.useState<string | null>(
+    null
+  );
+
+  const openProjectModal = React.useCallback((item: WorkPortfolioItem) => {
+    setActiveProjectModal(item);
+    setSelectedModalSrc(item.image);
+  }, []);
+
+  const modalGalleryAssets = React.useMemo(() => {
+    if (!activeProjectModal) return [];
+    return getFolderAssets(activeProjectModal.folderSlug);
+  }, [activeProjectModal]);
 
   const totalItems = WORK_ITEMS.length;
 
@@ -385,11 +420,11 @@ export function WorkShowcaseClient() {
             role="button"
             tabIndex={0}
             aria-label={`Open ${spotlightProject.title}`}
-            onClick={() => setActiveProjectModal(spotlightProject)}
+            onClick={() => openProjectModal(spotlightProject)}
             onKeyDown={(e) => {
               if (e.key === "Enter" || e.key === " ") {
                 e.preventDefault();
-                setActiveProjectModal(spotlightProject);
+                openProjectModal(spotlightProject);
               }
             }}
             className="order-1 lg:order-2 lg:col-span-7 flex flex-col justify-between bg-[#FFFFFF] cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-[#D97732]"
@@ -450,16 +485,19 @@ export function WorkShowcaseClient() {
         </div>
       </div>
 
-      {/* Project Preview Modal */}
+      {/* Project Preview Modal with Multi-Photo Campaign Strip */}
       <Dialog
         open={Boolean(activeProjectModal)}
         onOpenChange={(open) => {
-          if (!open) setActiveProjectModal(null);
+          if (!open) {
+            setActiveProjectModal(null);
+            setSelectedModalSrc(null);
+          }
         }}
       >
-        <DialogContent>
+        <DialogContent className="max-w-4xl">
           {activeProjectModal && (
-            <div className="space-y-6">
+            <div className="space-y-5">
               <div className="pr-10">
                 <Badge variant="accent" className="mb-3">
                   {activeProjectModal.category}
@@ -467,24 +505,60 @@ export function WorkShowcaseClient() {
                 <DialogTitle className="editorial-h2 text-[#20201D]">
                   {activeProjectModal.title}
                 </DialogTitle>
-                <DialogDescription className="mt-3 text-base text-[#69665F] leading-relaxed">
+                <DialogDescription className="mt-2 text-sm sm:text-base text-[#69665F] leading-relaxed">
                   {activeProjectModal.description}
                 </DialogDescription>
               </div>
 
-              <div className="relative aspect-[16/9] w-full overflow-hidden border border-[#E8E0D4] bg-[#F5EFE3]">
+              <div className="relative h-[44vh] sm:h-[52vh] w-full overflow-hidden border border-[#E8E0D4] bg-[#24231F]">
                 <Image
-                  src={activeProjectModal.image}
+                  src={selectedModalSrc || activeProjectModal.image}
                   alt={activeProjectModal.imageAlt}
                   fill
-                  sizes="(max-width: 900px) 92vw, 820px"
-                  className="object-cover"
+                  sizes="(max-width: 900px) 92vw, 840px"
+                  className="object-contain"
                 />
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#E8E0D4] pt-5">
+              {modalGalleryAssets.length > 1 && (
+                <div className="space-y-2">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#69665F]">
+                    Campaign Photographs ({modalGalleryAssets.length})
+                  </p>
+                  <div className="flex gap-2 overflow-x-auto pb-1.5">
+                    {modalGalleryAssets.map((asset) => {
+                      const active =
+                        (selectedModalSrc || activeProjectModal.image) === asset.src;
+                      return (
+                        <button
+                          key={asset.src}
+                          type="button"
+                          onClick={() => setSelectedModalSrc(asset.src)}
+                          aria-label={`View ${asset.title}`}
+                          className={cn(
+                            "relative h-14 w-20 shrink-0 overflow-hidden border transition-all cursor-pointer bg-[#24231F]",
+                            active
+                              ? "border-[#D97732] ring-1 ring-[#D97732]"
+                              : "border-[#E8E0D4] opacity-70 hover:opacity-100"
+                          )}
+                        >
+                          <Image
+                            src={asset.src}
+                            alt={asset.title}
+                            fill
+                            sizes="80px"
+                            className="object-cover"
+                          />
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#E8E0D4] pt-4">
                 <p className="text-xs text-[#69665F]">
-                  Representative portfolio showcase • Aditya Outdoors
+                  Executed portfolio documentation • Aditya Outdoors
                 </p>
                 <CtaLink href="/contact" size="default">
                   Discuss a Similar Project

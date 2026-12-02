@@ -19,48 +19,48 @@ interface HoverRevealMachine {
 const MACHINES: HoverRevealMachine[] = [
   {
     name: "UV Flatbed Printing",
-    image: "/images/infra-print-rigging.jpg",
-    imageAlt: "Wide-format UV flatbed printing bay",
+    image: "/images/projects/renault/renault-branding-1.jpeg",
+    imageAlt: "Wide-format UV flatbed printed graphic installation",
   },
   {
     name: "Eco-Solvent Printing",
-    image: "/images/service-ooh.jpg",
-    imageAlt: "Eco-solvent graphic output for indoor and outdoor media",
+    image: "/images/projects/renault/renault-branding-17.jpeg",
+    imageAlt: "Eco-solvent wall mural graphic output for interior environments",
   },
   {
     name: "Solvent Printing",
-    image: "/images/hero-home.jpg",
-    imageAlt: "Large-format outdoor media print installation",
+    image: "/images/projects/real-estate/whatsapp-image-2026-07-07-at-1-44-11-pm-1.jpeg",
+    imageAlt: "Large-format outdoor hoarding media print installation",
   },
   {
     name: "CNC Router",
-    image: "/images/infra-workshop.jpg",
-    imageAlt: "CNC router gantry inside production floor",
+    image: "/images/projects/3d-signages/swiggy-insta-mart.jpeg",
+    imageAlt: "Precision CNC routed 3D dimensional letters",
   },
   {
     name: "Laser Cutting Machine",
-    image: "/images/service-signage.jpg",
-    imageAlt: "Precision laser-cut architectural signage components",
+    image: "/images/projects/3d-signages/tasva.png",
+    imageAlt: "Precision laser-cut illuminated storefront signage",
   },
   {
     name: "Vinyl Cutting Plotter",
-    image: "/images/work-retail.jpg",
-    imageAlt: "Vinyl plotter finishing for retail display graphics",
+    image: "/images/projects/dnd/dnd.png",
+    imageAlt: "Plotter-cut architectural glass facade graphics",
   },
   {
     name: "Lamination Machine",
-    image: "/images/work-transit.jpg",
-    imageAlt: "Laminated tension-fabric and transit print finishes",
+    image: "/images/projects/vehicle-branding/renault-bus-4.jpeg",
+    imageAlt: "Weather-resistant laminated fleet transit vinyl finishes",
   },
   {
     name: "Bending Machine",
-    image: "/images/work-pavilion.jpg",
-    imageAlt: "Structural bending and custom fabrication output",
+    image: "/images/projects/3d-signages/ramaiah-hospital-1.jpeg",
+    imageAlt: "Formed steel framework and custom rooftop signage fabrication",
   },
   {
     name: "Eyelet Machine",
-    image: "/images/service-experiential.jpg",
-    imageAlt: "Banner finishing and fabric graphic preparation",
+    image: "/images/projects/euro-grip/eurogrip-stall-1.png",
+    imageAlt: "Tension-ready exhibition banner and stall finishing",
   },
 ];
 

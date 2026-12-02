@@ -91,8 +91,8 @@ export const SERVICES: ServiceItem[] = [
     tagline: "High-visibility architectural landmarks engineered for urban skylines and concourses.",
     description:
       "We design, engineer, fabricate, and maintain monumental outdoor hoardings, airport concourse media takeovers, and sculptural street-level digital monoliths built to withstand extreme monsoon wind loads and continuous urban operation.",
-    image: "/images/service-ooh.jpg",
-    imageAlt: "Minimalist brushed bronze outdoor media monolith along a metropolitan boulevard at twilight",
+    image: "/images/projects/real-estate/whatsapp-image-2026-07-07-at-1-44-11-pm-1.jpeg",
+    imageAlt: "Large-format outdoor real estate site hoarding and perimeter branding structure",
     deliverables: [
       "Structural wind-load & municipal compliance engineering",
       "Custom steel unipoles, gantry facades & backlit tension-fabric frames",
@@ -114,8 +114,8 @@ export const SERVICES: ServiceItem[] = [
     tagline: "Sculptural temporary architecture that transforms public plazas and expo halls.",
     description:
       "From multi-sensory automotive launches to international trade pavilions, our architects and master fabricators build bespoke spatial experiences combining curved timber joinery, structural steel cantilevers, and theatrical lighting.",
-    image: "/images/service-experiential.jpg",
-    imageAlt: "Museum-grade pop-up experiential pavilion inside a sunlit limestone atrium",
+    image: "/images/projects/corporate-events/corporate-events-12.jpeg",
+    imageAlt: "Immersive corporate event gallery corridor with thematic columns and overhead lighting",
     deliverables: [
       "3D spatial conceptualization & structural CAD detailing",
       "Modular steel-and-timber subframes for rapid overnight assembly",
@@ -137,8 +137,8 @@ export const SERVICES: ServiceItem[] = [
     tagline: "Precision-milled identity monoliths crafted in bronze, travertine, and anodized aluminum.",
     description:
       "Permanent brand environments demand enduring materiality. We fabricate corporate campus wayfinding systems, facade illumination crowns, and custom metal identity installations with concealed fasteners and hairline shadow-gap joinery.",
-    image: "/images/service-signage.jpg",
-    imageAlt: "Anodized bronze and terracotta architectural wayfinding monolith on a sandstone campus",
+    image: "/images/projects/3d-signages/tasva.png",
+    imageAlt: "Illuminated 3D architectural storefront fascia and bronze signage for Tasva",
     deliverables: [
       "Wayfinding masterplans for corporate parks, hospitality & cultural districts",
       "5-axis CNC milled aluminum, Corten steel & brushed brass fabrication",
@@ -160,8 +160,8 @@ export const SERVICES: ServiceItem[] = [
     tagline: "Turnkey double-deck stands and luxury retail spatial takeovers.",
     description:
       "We bridge architectural design and millwork execution for global trade fairs and flagship retail rollouts—managing everything from pre-build workshop mockups to final white-glove merchandising handover.",
-    image: "/images/work-pavilion.jpg",
-    imageAlt: "Double-height bespoke exhibition pavilion with warm ash timber lattice and matte black steel",
+    image: "/images/projects/euro-grip/eurogrip-stall-1.png",
+    imageAlt: "Bespoke modular exhibition stall and spatial product display for Eurogrip",
     deliverables: [
       "Double-deck structural exhibition pavilions with certified load decks",
       "Flagship retail window installations, stone plinths & metal vitrines",
@@ -229,8 +229,8 @@ export const PROJECTS: ProjectItem[] = [
     execution:
       "Pre-assembled the entire primary steel portal frame at Taloja, numbered every CNC-milled ash louver, and executed overnight modular crane rigging on-site.",
     materials: ["Powder-coated MS Portal Trusses", "Steam-bent Ash Timber Fins", "Recessed 3000K Linear LED", "Honed Limestone Flooring"],
-    image: "/images/work-pavilion.jpg",
-    imageAlt: "Double-height bespoke exhibition pavilion with warm ash timber lattice",
+    image: "/images/projects/euro-grip/eurogrip-stall-1.png",
+    imageAlt: "Custom modular exhibition pavilion fabricated and assembled for Eurogrip",
     featured: true,
   },
   {
@@ -250,8 +250,8 @@ export const PROJECTS: ProjectItem[] = [
     execution:
       "Engineered lightweight aircraft-grade aluminum curvature ribs with Class-A FR tension membranes, installed exclusively between 01:00 and 04:30 IST.",
     materials: ["6061-T6 Aluminum Curved Ribs", "Class-A FR Acoustic Membrane", "2.6mm Pitch Curved LED", "Matte Champagne Anodized Trim"],
-    image: "/images/work-transit.jpg",
-    imageAlt: "Contemporary international airport concourse with curved suspended media canopy",
+    image: "/images/projects/vehicle-branding/renault-bus-4.jpeg",
+    imageAlt: "Full-body branded transit bus vinyl wrap engineered for Renault fleet deployment",
     featured: true,
   },
   {
@@ -271,8 +271,8 @@ export const PROJECTS: ProjectItem[] = [
     execution:
       "Designed recessed perimeter air-curtain thresholds integrated cleanly into custom terracotta aluminum soffits and travertine plinth bases.",
     materials: ["Terracotta Anodized Louvers", "Matte Charcoal Steel Canopy", "Low-Iron Anti-Reflective Glass", "Honed Sandstone Paving"],
-    image: "/images/hero-home.jpg",
-    imageAlt: "Monumental outdoor experiential brand pavilion at golden hour",
+    image: "/images/projects/dnd/dnd.png",
+    imageAlt: "Large-scale glass facade architectural wrap for DivyaSree Neighbourhood District",
     featured: true,
   },
   {
@@ -292,8 +292,8 @@ export const PROJECTS: ProjectItem[] = [
     execution:
       "Developed lightweight honeycomb-backed travertine cladding over CNC-routed aluminum cores, cutting plinth deadweight by 65%.",
     materials: ["Honeycomb-Backed Travertine", "Natural Lime Terracotta Plaster", "Brushed Architectural Bronze", "2700K Museum Spotlights"],
-    image: "/images/work-retail.jpg",
-    imageAlt: "Minimalist luxury retail installation with travertine plinths and terracotta plaster walls",
+    image: "/images/projects/3d-signages/tasva.png",
+    imageAlt: "Illuminated boutique flagship storefront signage and architectural fascia for Tasva",
   },
   {
     id: "marine-boulevard-ooh",
@@ -312,8 +312,8 @@ export const PROJECTS: ProjectItem[] = [
     execution:
       "Fabricated marine-grade 316 stainless subframes clad in PVD bronze panels with tool-free magnetic service access.",
     materials: ["316 Marine Stainless Core", "PVD Brushed Bronze Cladding", "Tempered Laminated Glass", "IP66 Edge-Lit LED Array"],
-    image: "/images/service-ooh.jpg",
-    imageAlt: "Brushed bronze outdoor media monolith along a tree-lined avenue at twilight",
+    image: "/images/projects/real-estate/whatsapp-image-2026-07-07-at-1-44-11-pm-1.jpeg",
+    imageAlt: "Large-format outdoor real estate site hoarding along urban highway corridor",
   },
   {
     id: "crest-campus-wayfinding",
@@ -332,8 +332,8 @@ export const PROJECTS: ProjectItem[] = [
     execution:
       "Specified architectural Class-1 anodizing and PVDF baked coatings with laser-aligned shadow-gap channels milled in-house.",
     materials: ["PVDF Terracotta Aluminum", "Class-1 Bronze Anodized Plate", "Sandstone Anchor Plinths", "Concealed Internal Stiffeners"],
-    image: "/images/service-signage.jpg",
-    imageAlt: "Bronze and burnt-terracotta architectural wayfinding monolith on sandstone campus",
+    image: "/images/projects/3d-signages/aativa-salon.jpeg",
+    imageAlt: "Precision 3D channel lettering and exterior architectural fascia for Aativa Salon",
   },
 ];
 
@@ -482,8 +482,8 @@ export const WORKSHOP_TO_VENUE_STAGES = [
     description:
       "At our 42,000 sq. ft. Taloja plant, laser-cut steel trusses and 5-axis CNC timber panels are fabricated simultaneously under strict tolerances.",
     metric: "14,000 sq. ft. Structural Steel & CNC Bays",
-    image: "/images/infra-workshop.jpg",
-    imageAlt: "Expansive modern architectural fabrication workshop with CNC gantry and steel trusses",
+    image: "/images/projects/3d-signages/ramaiah-hospital-1.jpeg",
+    imageAlt: "Structural steel rigging and 3D rooftop signage mounting for Ramaiah Hospital",
   },
   {
     stage: "STAGE 02 • PRINT, COAT & DRY-FIT",
@@ -491,8 +491,8 @@ export const WORKSHOP_TO_VENUE_STAGES = [
     description:
       "Every graphic panel is color-calibrated on our UV flatbeds while structural modules undergo full dry-fit rigging and lighting burn-in before crating.",
     metric: "100% Dry-Fit QA Sign-Off Before Dispatch",
-    image: "/images/infra-print-rigging.jpg",
-    imageAlt: "Wide-format UV flatbed printing and truss inspection bay",
+    image: "/images/projects/renault/renault-branding-1.jpeg",
+    imageAlt: "High-definition wide-format wall graphic production for Renault facility",
   },
   {
     stage: "STAGE 03 • DISPATCH & VENUE HANDOVER",
@@ -500,8 +500,8 @@ export const WORKSHOP_TO_VENUE_STAGES = [
     description:
       "Numbered flight crates move on our dedicated fleet directly to airports, expo halls, or civic plazas for quiet, disciplined show-ready installation.",
     metric: "24-City Certified Rigging Crews",
-    image: "/images/work-pavilion.jpg",
-    imageAlt: "Completed double-height architectural exhibition pavilion inside sunlit expo hall",
+    image: "/images/projects/medplus-installation-pictures/04-project-completed.jpg",
+    imageAlt: "Completed storefront signage installation verified on-site for MedPlus",
   },
 ];
 

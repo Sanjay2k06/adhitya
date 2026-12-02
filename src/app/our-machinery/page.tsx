@@ -68,8 +68,8 @@ export default function OurMachineryPage() {
           </div>
 
           <GsapImageReveal
-            src="/images/infra-workshop.jpg"
-            alt="In-house production floor with CNC router and printing bays"
+            src="/images/projects/renault/renault-branding-1.jpeg"
+            alt="Wide-format printed wall graphics and architectural finishing executed by Aditya Outdoors"
             direction="vertical"
             aspectClassName="aspect-[16/9] lg:aspect-[21/9]"
             sizes="(max-width: 768px) 100vw, 92vw"

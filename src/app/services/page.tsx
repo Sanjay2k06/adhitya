@@ -23,43 +23,43 @@ const ATL_ITEMS = [
     title: "Hoardings & Billboards",
     description:
       "High-visibility outdoor display structures across arterial roads and urban corridors.",
-    image: "/images/service-ooh.jpg",
-    imageAlt: "Illuminated outdoor hoarding and metropolitan boulevard billboard",
+    image: "/images/projects/real-estate/whatsapp-image-2026-07-07-at-1-44-11-pm-1.jpeg",
+    imageAlt: "Illuminated outdoor real estate hoarding along metropolitan corridor",
   },
   {
     title: "Unipoles & Large Formats",
     description:
       "Elevated large-format steel structures built to command highway and skyline attention.",
-    image: "/images/hero-home.jpg",
-    imageAlt: "Large-format outdoor steel brand installation at golden hour",
+    image: "/images/projects/3d-signages/ramaiah-hospital-1.jpeg",
+    imageAlt: "Elevated structural steel frame and 3D rooftop signage for Ramaiah Hospital",
   },
   {
     title: "Transit Advertising",
     description:
       "Airport concourses, metro corridors, and transit branding reaching audiences on the move.",
-    image: "/images/work-transit.jpg",
-    imageAlt: "Airport terminal suspended transit media canopy",
+    image: "/images/projects/vehicle-branding/renault-bus-4.jpeg",
+    imageAlt: "Full-body commercial fleet transit vinyl wrap for Renault",
   },
   {
     title: "Building Wraps & Facades",
     description:
       "Architectural-scale exterior wraps and commercial facade branding across key districts.",
-    image: "/images/service-signage.jpg",
-    imageAlt: "Architectural facade cladding and exterior brand structure",
+    image: "/images/projects/dnd/dnd.png",
+    imageAlt: "Architectural glass elevation building wrap for DivyaSree Neighbourhood District",
   },
   {
     title: "Mall & Commercial Branding",
     description:
       "Atrium drops, glazing graphics, and commercial destination branding in high-footfall hubs.",
-    image: "/images/service-experiential.jpg",
-    imageAlt: "Commercial atrium brand environment inside contemporary glass space",
+    image: "/images/projects/neelkanth-gold-diamonds/neelkanth-1.jpeg",
+    imageAlt: "Grand commercial entrance arch branding for Neelkanth Gold & Diamonds",
   },
   {
     title: "Large-Format Printing",
     description:
       "Colour-accurate UV, solvent, and eco-solvent print output produced in-house at scale.",
-    image: "/images/infra-print-rigging.jpg",
-    imageAlt: "Large-format UV printing and finishing production floor",
+    image: "/images/projects/renault/renault-branding-17.jpeg",
+    imageAlt: "Large-format wall graphic printing and environmental finishing",
   },
 ];
 
@@ -68,43 +68,43 @@ const BTL_ITEMS = [
     title: "Retail & In-Store Branding",
     description:
       "Storefront transformations, spatial graphics, and tactile retail brand environments.",
-    image: "/images/work-retail.jpg",
-    imageAlt: "Flagship retail interior branding and architectural stone displays",
+    image: "/images/projects/3d-signages/tasva.png",
+    imageAlt: "Flagship luxury retail storefront elevation and illuminated 3D signage for Tasva",
   },
   {
     title: "POS Displays & Standees",
     description:
       "Precision point-of-sale totems, counter units, and modular display standees.",
-    image: "/images/service-signage.jpg",
-    imageAlt: "Precision fabricated point-of-sale monolith and display standee",
+    image: "/images/projects/euro-grip/eurogrip-in-shop.png",
+    imageAlt: "Precision fabricated point-of-sale tyre rack and retail display for Eurogrip",
   },
   {
     title: "Mall Activations & Promotions",
     description:
       "Interactive atrium activations and on-ground pop-ups engineered for engagement.",
-    image: "/images/service-experiential.jpg",
-    imageAlt: "Experiential mall activation pavilion inside sunlit atrium",
+    image: "/images/projects/car-mela/car-mela-1.jpeg",
+    imageAlt: "On-ground automotive MSME Car Mela pavilion and customer activation lounge",
   },
   {
     title: "Exhibition & Event Branding",
     description:
       "Bespoke exhibition pavilions, stage production, and delegate environments.",
-    image: "/images/work-pavilion.jpg",
-    imageAlt: "Double-height custom exhibition stand and event pavilion",
+    image: "/images/projects/corporate-events/corporate-events-12.jpeg",
+    imageAlt: "Corporate convention corridor and thematic event staging installation",
   },
   {
     title: "Custom Fabrication",
     description:
       "Bespoke metal, timber, acrylic, and composite builds crafted inside our workshop.",
-    image: "/images/infra-workshop.jpg",
-    imageAlt: "In-house custom metal and CNC fabrication workshop",
+    image: "/images/projects/euro-grip/eurogrip-stall-1.png",
+    imageAlt: "Custom fabricated exhibition booth and illuminated structural finishing",
   },
   {
     title: "Promotional Display Materials",
     description:
       "Campaign collateral, kiosk kits, and portable display systems for multi-city rollouts.",
-    image: "/images/about-studio.jpg",
-    imageAlt: "Tailored material swatches and promotional display kits",
+    image: "/images/projects/glow-sign-boards/eurogrip-gsb-6.jpeg",
+    imageAlt: "Illuminated retail dealer glow sign board and outdoor promotional display",
   },
 ];
 
@@ -153,8 +153,8 @@ export default function ServicesPage() {
           </div>
 
           <GsapImageReveal
-            src="/images/service-experiential.jpg"
-            alt="Experiential brand environment crafted by Aditya Outdoors"
+            src="/images/projects/dnd/dnd.png"
+            alt="Large-scale architectural brand environment crafted by Aditya Outdoors"
             direction="vertical"
             aspectClassName="aspect-[16/9] lg:aspect-[21/9]"
             sizes="(max-width: 768px) 100vw, 92vw"
@@ -260,8 +260,8 @@ export default function ServicesPage() {
       <section className="relative bg-[#FFFAF0] text-[#20201D] overflow-hidden py-24 lg:py-32">
         <div className="absolute inset-0 opacity-12">
           <Image
-            src="/images/work-pavilion.jpg"
-            alt="Aditya Outdoors architectural exhibition pavilion"
+            src="/images/projects/3d-signages/tasva.png"
+            alt="Aditya Outdoors architectural illuminated retail execution"
             fill
             sizes="100vw"
             loading="lazy"

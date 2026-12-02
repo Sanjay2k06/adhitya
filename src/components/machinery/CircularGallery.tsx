@@ -22,72 +22,72 @@ const CAPABILITY_GALLERY: CircularItem[] = [
     name: "UV Flatbed Printing",
     summary:
       "Supports rigid and sheet-based brand graphics with consistent colour reproduction across indoor and outdoor applications.",
-    image: "/images/infra-print-rigging.jpg",
-    imageAlt: "UV Flatbed Printing production bay",
+    image: "/images/projects/renault/renault-branding-1.jpeg",
+    imageAlt: "UV Flatbed Printing production output for Renault",
   },
   {
     capabilityLabel: "Precision Cutting",
     name: "CNC Router",
     summary:
       "Shapes structural panels, dimensional lettering, and custom exhibition components cleanly in-house.",
-    image: "/images/infra-workshop.jpg",
-    imageAlt: "CNC Router workshop gantry",
+    image: "/images/projects/3d-signages/swiggy-insta-mart.jpeg",
+    imageAlt: "CNC routed 3D dimensional letters for Swiggy Instamart",
   },
   {
     capabilityLabel: "Large-Format Print",
     name: "Eco-Solvent Printing",
     summary:
       "Produces crisp, rich graphics suited for retail interiors, wall murals, standees, and close-viewing displays.",
-    image: "/images/work-retail.jpg",
-    imageAlt: "Eco-Solvent Printing retail graphics output",
+    image: "/images/projects/renault/renault-branding-17.jpeg",
+    imageAlt: "Eco-Solvent Printing retail interior wall mural",
   },
   {
     capabilityLabel: "Outdoor Graphics",
     name: "Solvent Printing",
     summary:
       "Delivers durable wide-format output engineered for hoardings, transit branding, and high-exposure outdoor campaigns.",
-    image: "/images/service-ooh.jpg",
-    imageAlt: "Solvent Printing outdoor campaign graphics",
+    image: "/images/projects/real-estate/whatsapp-image-2026-07-07-at-1-44-11-pm-1.jpeg",
+    imageAlt: "Solvent Printing outdoor hoarding campaign graphics",
   },
   {
     capabilityLabel: "Detailed Fabrication",
     name: "Laser Cutting Machine",
     summary:
       "Executes fine-edge profiles for illuminated signage, acrylic branding elements, and bespoke display trims.",
-    image: "/images/service-signage.jpg",
-    imageAlt: "Laser Cutting Machine signage fabrication",
+    image: "/images/projects/3d-signages/tasva.png",
+    imageAlt: "Laser cutting precision 3D storefront signage for Tasva",
   },
   {
     capabilityLabel: "Vinyl Finishing",
     name: "Vinyl Cutting Plotter",
     summary:
       "Cuts precision decals, directional markings, fleet graphics, and storefront window lettering.",
-    image: "/images/work-transit.jpg",
-    imageAlt: "Vinyl Cutting Plotter architectural application",
+    image: "/images/projects/vehicle-branding/renault-bus-4.jpeg",
+    imageAlt: "Vinyl Cutting Plotter fleet transit wrap finishing",
   },
   {
     capabilityLabel: "Print Finishing",
     name: "Lamination Machine",
     summary:
       "Applies protective matte and gloss laminations to extend surface life and safeguard printed campaign visuals.",
-    image: "/images/about-studio.jpg",
-    imageAlt: "Lamination Machine print finishing quality review",
+    image: "/images/projects/dnd/dnd.png",
+    imageAlt: "Weather-protected laminated architectural facade graphics",
   },
   {
     capabilityLabel: "Fabrication",
     name: "Bending Machine",
     summary:
       "Forms clean structural metal profiles and brackets required for signage housings and custom fabrication builds.",
-    image: "/images/work-pavilion.jpg",
-    imageAlt: "Bending Machine and custom structural fabrication",
+    image: "/images/projects/3d-signages/ramaiah-hospital-1.jpeg",
+    imageAlt: "Structural metal frame assembly for Ramaiah Hospital sky-sign",
   },
   {
     capabilityLabel: "Finishing",
     name: "Eyelet Machine",
     summary:
       "Secures uniform, tension-ready grommet finishing for large-scale outdoor banners, wraps, and frame installations.",
-    image: "/images/service-experiential.jpg",
-    imageAlt: "Eyelet Machine and fabric finishing output",
+    image: "/images/projects/euro-grip/eurogrip-stall-1.png",
+    imageAlt: "Tensioned exhibition booth graphics finished for Eurogrip",
   },
 ];
 

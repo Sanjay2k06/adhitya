@@ -10,43 +10,43 @@ import { cn } from "@/lib/utils";
 const SECTOR_SLIDES = [
   {
     sector: CLIENT_SECTORS[0],
-    image: "/images/hero-home.jpg",
-    imageAlt: "Automotive & EV Mobility outdoor and showroom installations",
+    image: "/images/projects/renault/renault-branding-17.jpeg",
+    imageAlt: "Automotive & EV Mobility outdoor and showroom installations for Renault",
   },
   {
     sector: CLIENT_SECTORS[1],
-    image: "/images/work-transit.jpg",
-    imageAlt: "Aviation & Transit Hubs suspended branding canopy",
+    image: "/images/projects/vehicle-branding/renault-bus-4.jpeg",
+    imageAlt: "Transit & Fleet Mobility full-body branded vehicle wraps",
   },
   {
     sector: CLIENT_SECTORS[2],
-    image: "/images/work-retail.jpg",
-    imageAlt: "Luxury Retail & Horology stone and glass brand displays",
+    image: "/images/projects/3d-signages/tasva.png",
+    imageAlt: "Luxury Retail & Flagship Fashion architectural storefront branding for Tasva",
   },
   {
     sector: CLIENT_SECTORS[3],
-    image: "/images/service-ooh.jpg",
-    imageAlt: "Real Estate & Civic Districts large-format site branding",
+    image: "/images/projects/real-estate/whatsapp-image-2026-07-07-at-1-44-11-pm-1.jpeg",
+    imageAlt: "Real Estate & Civic Districts large-format perimeter site branding",
   },
   {
     sector: CLIENT_SECTORS[4],
-    image: "/images/service-signage.jpg",
-    imageAlt: "Technology & Enterprise campus wayfinding monolith",
+    image: "/images/projects/dnd/dnd.png",
+    imageAlt: "Technology & Commercial District architectural facade wrap for DivyaSree DND",
   },
   {
     sector: CLIENT_SECTORS[5],
-    image: "/images/infra-print-rigging.jpg",
-    imageAlt: "Consumer Electronics multi-city retail displays",
+    image: "/images/projects/medplus-installation-pictures/04-project-completed.jpg",
+    imageAlt: "Healthcare & Pharmacy Pan-India multi-branch signage rollout for MedPlus",
   },
   {
     sector: CLIENT_SECTORS[6],
-    image: "/images/service-experiential.jpg",
-    imageAlt: "Hospitality & Cultural Venues atrium pavilion",
+    image: "/images/projects/corporate-events/corporate-events-12.jpeg",
+    imageAlt: "Corporate & Cultural Venues thematic event corridor staging",
   },
   {
     sector: CLIENT_SECTORS[7],
-    image: "/images/work-pavilion.jpg",
-    imageAlt: "Financial Institutions trade summit pavilion & branch network",
+    image: "/images/projects/car-mela/car-mela-1.jpeg",
+    imageAlt: "Banking, Financial & MSME Carnival experiential trade pavilion",
   },
 ];
 

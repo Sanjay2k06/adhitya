@@ -6,23 +6,23 @@ import { cn } from "@/lib/utils";
 
 const FLYING_POSTERS = [
   {
-    src: "/images/about-studio.jpg",
-    alt: "Aditya Outdoors creative directors and fabrication team reviewing blueprints",
+    src: "/images/projects/renault/renault-branding-17.jpeg",
+    alt: "Aditya Outdoors precision graphic printing and architectural interior finishing",
     label: "Studio & Strategy",
   },
   {
-    src: "/images/service-ooh.jpg",
-    alt: "Large-format outdoor media structure along metropolitan avenue",
+    src: "/images/projects/real-estate/whatsapp-image-2026-07-07-at-1-44-11-pm-1.jpeg",
+    alt: "Large-format outdoor hoarding structure along urban corridor",
     label: "Outdoor Media",
   },
   {
-    src: "/images/service-experiential.jpg",
-    alt: "Experiential brand activation pavilion inside modern atrium",
+    src: "/images/projects/corporate-events/corporate-events-12.jpeg",
+    alt: "Experiential corporate brand event production and spatial lighting",
     label: "Brand Activations",
   },
   {
-    src: "/images/work-pavilion.jpg",
-    alt: "Double-height exhibition pavilion crafted in timber and steel",
+    src: "/images/projects/euro-grip/eurogrip-stall-1.png",
+    alt: "Custom exhibition pavilion crafted in metal, timber, and illuminated vinyl",
     label: "Pan-India Execution",
   },
 ];

@@ -14,62 +14,62 @@ gsap.registerPlugin(ScrollTrigger);
 const ADVENTURE_PAIRS = [
   {
     left: {
-      src: "/images/about-studio.jpg",
-      alt: "Discovery brief alignment and creative production planning",
+      src: "/images/projects/3d-signages/swiggy-insta-mart.jpeg",
+      alt: "Discovery brief alignment and illuminated 3D signage prototyping",
     },
     right: {
-      src: "/images/service-ooh.jpg",
-      alt: "Urban outdoor advertising sightlines and site audit",
+      src: "/images/projects/real-estate/whatsapp-image-2026-07-07-at-1-44-11-pm-1.jpeg",
+      alt: "Outdoor advertising sightlines and highway hoarding site audit",
     },
   },
   {
     left: {
-      src: "/images/service-ooh.jpg",
-      alt: "Strategic media format engineering and planning",
+      src: "/images/projects/dnd/dnd.png",
+      alt: "Strategic building wrap engineering and architectural planning",
     },
     right: {
-      src: "/images/service-experiential.jpg",
-      alt: "3D spatial concepts and experiential environmental design",
+      src: "/images/projects/corporate-events/corporate-events-12.jpeg",
+      alt: "Spatial concepts and corporate experiential environment design",
     },
   },
   {
     left: {
-      src: "/images/service-experiential.jpg",
-      alt: "Spatial visualization and environmental lighting design",
+      src: "/images/projects/euro-grip/eurogrip-in-shop.png",
+      alt: "In-store visualization and precision retail merchandising design",
     },
     right: {
-      src: "/images/infra-workshop.jpg",
-      alt: "CNC routing and heavy metal fabrication bays",
+      src: "/images/projects/renault/renault-branding-1.jpeg",
+      alt: "Grand-format printing and architectural surface lamination",
     },
   },
   {
     left: {
-      src: "/images/infra-workshop.jpg",
-      alt: "In-house printing, cutting and custom structural builds",
+      src: "/images/projects/euro-grip/eurogrip-stall-1.png",
+      alt: "In-house fabrication, cutting, and custom pavilion assembly",
     },
     right: {
-      src: "/images/infra-print-rigging.jpg",
-      alt: "Grand-format UV print output and rigging preparation",
+      src: "/images/projects/3d-signages/ramaiah-hospital-1.jpeg",
+      alt: "On-site structural steel rigging and rooftop letter mounting",
     },
   },
   {
     left: {
-      src: "/images/infra-print-rigging.jpg",
-      alt: "Logistics dispatch and on-ground site execution",
+      src: "/images/projects/vehicle-branding/renault-bus-4.jpeg",
+      alt: "Fleet logistics deployment and transit wrap execution",
     },
     right: {
-      src: "/images/work-pavilion.jpg",
-      alt: "Custom exhibition pavilion and finished installation",
+      src: "/images/projects/neelkanth-gold-diamonds/neelkanth-1.jpeg",
+      alt: "Custom flagship entrance installation and finished staging",
     },
   },
   {
     left: {
-      src: "/images/work-pavilion.jpg",
-      alt: "Completed brand environment after final inspection",
+      src: "/images/projects/medplus-installation-pictures/04-project-completed.jpg",
+      alt: "Completed storefront fascia undergoing post-installation audit",
     },
     right: {
-      src: "/images/work-retail.jpg",
-      alt: "Flagship retail spatial quality verification handover",
+      src: "/images/projects/3d-signages/tasva.png",
+      alt: "Flagship illuminated retail environment after quality handover",
     },
   },
 ] as const;
