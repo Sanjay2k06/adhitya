@@ -498,21 +498,18 @@ export function WorkCompleteArchive() {
                     src={item.src}
                     alt={item.headline}
                     fill
-                    sizes="(max-width: 640px) 200px, (max-width: 1024px) 290px, 380px"
+                    priority={idx < 10}
+                    loading="eager"
+                    quality={75}
+                    sizes="(max-width: 640px) 180px, (max-width: 1024px) 260px, 340px"
                     draggable={false}
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
 
-                  <span className="pointer-events-none absolute top-2.5 left-2.5 bg-[#20201D]/85 backdrop-blur-xs border border-[#FFFFFF]/15 px-2.5 py-0.5 text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.14em] text-[#FFFAF0]">
-                    {item.discipline}
-                  </span>
-
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#20201D]/92 via-[#20201D]/55 to-transparent p-3 sm:p-4 text-left">
-                    <span className="block text-[10px] font-bold uppercase tracking-[0.14em] text-[#D97732] truncate">
+                  {/* Single necessary borderless tagline */}
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#20201D]/88 via-[#20201D]/40 to-transparent p-3 sm:p-4 text-left">
+                    <span className="block text-[11px] sm:text-xs font-semibold tracking-[0.06em] text-[#FFFAF0] truncate">
                       {item.tag}
-                    </span>
-                    <span className="block text-xs sm:text-sm font-medium text-[#FFFAF0] line-clamp-1">
-                      {item.headline}
                     </span>
                   </div>
                 </button>

@@ -237,6 +237,7 @@ export function WorkShowcaseClient() {
   const scrollTriggerRef = React.useRef<ScrollTrigger | null>(null);
   const isPinnedRef = React.useRef(false);
   const isHoveredRef = React.useRef(false);
+  const hasAutoPushedRef = React.useRef(false);
   const [activeIdx, setActiveIdx] = React.useState(0);
   const [activeProjectModal, setActiveProjectModal] =
     React.useState<WorkPortfolioItem | null>(null);
@@ -244,23 +245,41 @@ export function WorkShowcaseClient() {
     null
   );
 
-  // Automatic 2-second showcase advance for "Ideas made real. Work that gets noticed."
+  // Automatic 4-second slide advance; on the last slide, pushes smoothly to the next section (#project-archive)
   React.useEffect(() => {
-    const timer = window.setInterval(() => {
+    const timer = window.setTimeout(() => {
       if (isHoveredRef.current || activeProjectModal) return;
-      setActiveIdx((prev) => {
-        const next = (prev + 1) % WORK_ITEMS.length;
-        if (progressBarRef.current) {
-          progressBarRef.current.style.transform = `scaleX(${
-            (next + 1) / WORK_ITEMS.length
-          })`;
-        }
-        return next;
-      });
-    }, 2000);
 
-    return () => window.clearInterval(timer);
-  }, [activeProjectModal]);
+      const stageEl = stageRef.current;
+      if (!stageEl) return;
+      const rect = stageEl.getBoundingClientRect();
+      const stageVisible =
+        rect.bottom > 80 && rect.top < window.innerHeight - 80;
+      if (!stageVisible) return;
+
+      if (activeIdx >= WORK_ITEMS.length - 1) {
+        if (!hasAutoPushedRef.current) {
+          hasAutoPushedRef.current = true;
+          const nextSection = document.getElementById("project-archive");
+          if (nextSection) {
+            nextSection.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }
+        return;
+      }
+
+      hasAutoPushedRef.current = false;
+      const next = activeIdx + 1;
+      setActiveIdx(next);
+      if (progressBarRef.current) {
+        progressBarRef.current.style.transform = `scaleX(${
+          (next + 1) / WORK_ITEMS.length
+        })`;
+      }
+    }, 4000);
+
+    return () => window.clearTimeout(timer);
+  }, [activeIdx, activeProjectModal]);
 
   const openProjectModal = React.useCallback((item: WorkPortfolioItem) => {
     setActiveProjectModal(item);
@@ -440,7 +459,7 @@ export function WorkShowcaseClient() {
             </div>
           </div>
 
-          {/* RIGHT SPOTLIGHT STAGE: Clip-Path + Zoom Reveal Frame */}
+          {/* RIGHT SPOTLIGHT STAGE: Left-to-Right Sliding Image Stage (Scroll reveal removed) */}
           <div
             role="button"
             tabIndex={0}
@@ -455,22 +474,14 @@ export function WorkShowcaseClient() {
             className="order-1 lg:order-2 lg:col-span-7 flex flex-col justify-between bg-[#FFFFFF] cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-[#D97732]"
           >
             <div className="relative flex-1 min-h-[240px] sm:min-h-[340px] lg:min-h-[420px] w-full overflow-hidden bg-[#24231F]">
-              <AnimatePresence mode="wait">
+              <AnimatePresence initial={false} mode="popLayout">
                 <motion.div
                   key={spotlightProject.id}
-                  initial={{
-                    opacity: 0,
-                    clipPath: "inset(10% 0% 0% 0%)",
-                    scale: 1.07,
-                  }}
-                  animate={{
-                    opacity: 1,
-                    clipPath: "inset(0% 0% 0% 0%)",
-                    scale: 1,
-                  }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                  className="relative h-full w-full"
+                  initial={{ x: "-100%", opacity: 0.7 }}
+                  animate={{ x: "0%", opacity: 1 }}
+                  exit={{ x: "100%", opacity: 0.7 }}
+                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute inset-0 h-full w-full"
                 >
                   <Image
                     src={spotlightProject.image}
@@ -478,19 +489,33 @@ export function WorkShowcaseClient() {
                     fill
                     sizes="(max-width: 1024px) 100vw, 58vw"
                     loading="eager"
+                    priority
                     className="object-cover"
                   />
                 </motion.div>
               </AnimatePresence>
+              {/* Warm next-slide cache so 4s auto-slide and manual scroll slide instantaneously */}
+              {WORK_ITEMS[activeIdx + 1] && (
+                <div className="pointer-events-none sr-only" aria-hidden="true">
+                  <Image
+                    src={WORK_ITEMS[activeIdx + 1].image}
+                    alt=""
+                    width={64}
+                    height={40}
+                    sizes="(max-width: 1024px) 100vw, 58vw"
+                    loading="eager"
+                  />
+                </div>
+              )}
             </div>
 
-            <div className="hidden lg:block px-10 py-8">
-              <AnimatePresence mode="wait">
+            <div className="hidden lg:block px-10 py-8 overflow-hidden">
+              <AnimatePresence initial={false} mode="wait">
                 <motion.div
                   key={spotlightProject.id}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
+                  initial={{ opacity: 0, x: -28 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: 28 }}
                   transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                   className="space-y-2 max-w-2xl"
                 >
