@@ -48,7 +48,7 @@ export default function HomePage() {
                   mode="chars"
                   waitForSplash
                   immediate
-                  delay={0.08}
+                  delay={0.02}
                   text="Brands. Beyond Spaces."
                   lines={["Brands.", "Beyond Spaces."]}
                   className="editorial-h1 text-[#20201D]"
@@ -62,7 +62,7 @@ export default function HomePage() {
                     mode="words"
                     waitForSplash
                     immediate
-                    delay={0.18}
+                    delay={0.06}
                     text="Outdoor media, print, fabrication and brand experiences — brought together under one roof."
                     className="editorial-lead text-[#69665F]"
                   />

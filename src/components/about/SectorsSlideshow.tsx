@@ -50,6 +50,33 @@ const SECTOR_SLIDES = [
   },
 ];
 
+function SlideArrowSvg({ direction }: { direction: "left" | "right" }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      className="h-4 w-4"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {direction === "left" ? (
+        <>
+          <path d="M19 12H5" />
+          <path d="M12 19l-7-7 7-7" />
+        </>
+      ) : (
+        <>
+          <path d="M5 12h14" />
+          <path d="M12 5l7 7-7 7" />
+        </>
+      )}
+    </svg>
+  );
+}
+
 export function SectorsSlideshow() {
   const [activeIdx, setActiveIdx] = React.useState(0);
 
@@ -66,6 +93,12 @@ export function SectorsSlideshow() {
 
     return () => window.clearInterval(timer);
   }, []);
+
+  const stepSlide = (delta: number) => {
+    setActiveIdx(
+      (prev) => (prev + delta + SECTOR_SLIDES.length) % SECTOR_SLIDES.length
+    );
+  };
 
   return (
     <section className="bg-[#FFFAF0] py-20 lg:py-24">
@@ -89,7 +122,7 @@ export function SectorsSlideshow() {
             </div>
           </div>
 
-          {/* Right Continuous Horizontal Auto-Sliding Image Track */}
+          {/* Right Continuous Horizontal Auto-Sliding Image Track with Arrow SVG Controls */}
           <div className="lg:col-span-7">
             <div className="border border-[#E8E0D4] bg-[#FFFFFF] shadow-lg overflow-hidden">
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#24231F]">
@@ -116,22 +149,43 @@ export function SectorsSlideshow() {
                 </motion.div>
               </div>
 
-              {/* Clean Progress Indicators */}
-              <div className="flex items-center gap-2 bg-[#FFFFFF] px-6 py-4 border-t border-[#E8E0D4]">
-                {SECTOR_SLIDES.map((item, idx) => (
+              {/* Arrow SVG Icons + Progress Bars */}
+              <div className="flex items-center justify-between gap-4 bg-[#FFFFFF] px-5 py-3.5 border-t border-[#E8E0D4]">
+                <div className="flex items-center gap-2 shrink-0">
                   <button
-                    key={item.sector}
                     type="button"
-                    aria-label={`Slide ${idx + 1}`}
-                    onClick={() => setActiveIdx(idx)}
-                    className={cn(
-                      "h-1.5 rounded-full transition-all duration-300 cursor-pointer",
-                      idx === activeIdx
-                        ? "flex-1 bg-[#D97732]"
-                        : "w-4 bg-[#E8E0D4] hover:bg-[#D97732]/50"
-                    )}
-                  />
-                ))}
+                    onClick={() => stepSlide(-1)}
+                    aria-label="Previous slide"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-sm border border-[#E8E0D4] bg-[#FFFAF0] text-[#20201D] transition-colors hover:border-[#D97732] hover:text-[#D97732] cursor-pointer"
+                  >
+                    <SlideArrowSvg direction="left" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => stepSlide(1)}
+                    aria-label="Next slide"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-sm border border-[#E8E0D4] bg-[#FFFAF0] text-[#20201D] transition-colors hover:border-[#D97732] hover:text-[#D97732] cursor-pointer"
+                  >
+                    <SlideArrowSvg direction="right" />
+                  </button>
+                </div>
+
+                <div className="flex flex-1 items-center gap-2">
+                  {SECTOR_SLIDES.map((item, idx) => (
+                    <button
+                      key={item.sector}
+                      type="button"
+                      aria-label={`Slide ${idx + 1}`}
+                      onClick={() => setActiveIdx(idx)}
+                      className={cn(
+                        "h-1.5 rounded-full transition-all duration-300 cursor-pointer",
+                        idx === activeIdx
+                          ? "flex-1 bg-[#D97732]"
+                          : "w-3 sm:w-4 bg-[#E8E0D4] hover:bg-[#D97732]/50"
+                      )}
+                    />
+                  ))}
+                </div>
               </div>
             </div>
           </div>

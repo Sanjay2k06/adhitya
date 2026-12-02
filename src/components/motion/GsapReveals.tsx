@@ -51,8 +51,20 @@ export function GsapTextReveal({
       const animVars: gsap.TweenVars = {
         yPercent: 0,
         opacity: 1,
-        duration: mode === "chars" ? 0.65 : 0.72,
-        stagger: mode === "chars" ? 0.022 : mode === "words" ? 0.032 : 0.08,
+        duration: waitForSplash
+          ? 0.34
+          : mode === "chars"
+          ? 0.65
+          : 0.72,
+        stagger: waitForSplash
+          ? mode === "chars"
+            ? 0.008
+            : 0.014
+          : mode === "chars"
+          ? 0.022
+          : mode === "words"
+          ? 0.032
+          : 0.08,
         delay,
         ease: "power3.out",
       };

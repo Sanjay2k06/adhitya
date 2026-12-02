@@ -48,6 +48,10 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
 
   React.useEffect(() => {
     if (typeof window === "undefined") return;
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+
     if (window.location.hash) {
       const target = document.querySelector(window.location.hash);
       if (target) {
@@ -60,17 +64,27 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
       }
     }
 
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(0, { immediate: true });
-    } else {
-      window.scrollTo(0, 0);
-    }
+    const forceTop = () => {
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(0, { immediate: true, force: true });
+      }
+    };
 
+    forceTop();
+
+    const raf = window.requestAnimationFrame(forceTop);
     const timer = window.setTimeout(() => {
       ScrollTrigger.refresh();
-    }, 120);
+      forceTop();
+    }, 100);
 
-    return () => window.clearTimeout(timer);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.clearTimeout(timer);
+    };
   }, [pathname]);
 
   return <MotionConfig reducedMotion="user">{children}</MotionConfig>;

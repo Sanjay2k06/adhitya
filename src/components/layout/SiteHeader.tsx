@@ -300,7 +300,11 @@ export function SiteHeader() {
                       >
                         <Link
                           href={link.href}
-                          onClick={() => setMenuOpen(false)}
+                          onClick={() => {
+                            document.body.style.overflow = "";
+                            window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+                            setMenuOpen(false);
+                          }}
                           className={cn(
                             "group flex items-center justify-between border-b border-[#FFFFFF]/12 py-4 sm:py-5 transition-all duration-300",
                             isActive
