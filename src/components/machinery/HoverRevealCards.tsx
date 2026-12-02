@@ -19,48 +19,48 @@ interface HoverRevealMachine {
 const MACHINES: HoverRevealMachine[] = [
   {
     name: "UV Flatbed Printing",
-    image: "/images/projects/renault/renault-branding-1.jpeg",
-    imageAlt: "Wide-format UV flatbed printed graphic installation",
+    image: "/images/machines/uv-flatbed-printer.jpg",
+    imageAlt: "Wide-format industrial UV flatbed printing machine inside Aditya Outdoors facility",
   },
   {
     name: "Eco-Solvent Printing",
-    image: "/images/projects/renault/renault-branding-17.jpeg",
-    imageAlt: "Eco-solvent wall mural graphic output for interior environments",
+    image: "/images/machines/eco-solvent-printer.jpg",
+    imageAlt: "Wide-format eco-solvent roll-to-roll digital printing system",
   },
   {
     name: "Solvent Printing",
-    image: "/images/projects/real-estate/whatsapp-image-2026-07-07-at-1-44-11-pm-1.jpeg",
-    imageAlt: "Large-format outdoor hoarding media print installation",
+    image: "/images/machines/solvent-printer.jpg",
+    imageAlt: "Heavy-duty grand-format outdoor solvent banner printer",
   },
   {
     name: "CNC Router",
-    image: "/images/projects/3d-signages/swiggy-insta-mart.jpeg",
-    imageAlt: "Precision CNC routed 3D dimensional letters",
+    image: "/images/machines/cnc-router.jpg",
+    imageAlt: "Multi-axis industrial CNC router milling composite and timber signage panels",
   },
   {
     name: "Laser Cutting Machine",
-    image: "/images/projects/3d-signages/tasva.png",
-    imageAlt: "Precision laser-cut illuminated storefront signage",
+    image: "/images/machines/laser-cutting-machine.jpg",
+    imageAlt: "Industrial CNC laser cutting machine slicing acrylic and metal signage letters",
   },
   {
     name: "Vinyl Cutting Plotter",
-    image: "/images/projects/dnd/dnd.png",
-    imageAlt: "Plotter-cut architectural glass facade graphics",
+    image: "/images/machines/vinyl-cutting-plotter.jpg",
+    imageAlt: "Precision industrial vinyl cutting plotter slicing retail decals",
   },
   {
     name: "Lamination Machine",
-    image: "/images/projects/vehicle-branding/renault-bus-4.jpeg",
-    imageAlt: "Weather-resistant laminated fleet transit vinyl finishes",
+    image: "/images/machines/lamination-machine.jpg",
+    imageAlt: "Wide-format industrial heated roll-to-roll lamination machine",
   },
   {
     name: "Bending Machine",
-    image: "/images/projects/3d-signages/ramaiah-hospital-1.jpeg",
-    imageAlt: "Formed steel framework and custom rooftop signage fabrication",
+    image: "/images/machines/bending-machine.jpg",
+    imageAlt: "Heavy industrial CNC press brake bending structural steel signage frames",
   },
   {
     name: "Eyelet Machine",
-    image: "/images/projects/euro-grip/eurogrip-stall-1.png",
-    imageAlt: "Tension-ready exhibition banner and stall finishing",
+    image: "/images/machines/eyelet-machine.jpg",
+    imageAlt: "Heavy-duty industrial eyelet and grommet punching machine",
   },
 ];
 

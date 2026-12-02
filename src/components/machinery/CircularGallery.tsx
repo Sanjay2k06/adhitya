@@ -22,72 +22,72 @@ const CAPABILITY_GALLERY: CircularItem[] = [
     name: "UV Flatbed Printing",
     summary:
       "Supports rigid and sheet-based brand graphics with consistent colour reproduction across indoor and outdoor applications.",
-    image: "/images/projects/renault/renault-branding-1.jpeg",
-    imageAlt: "UV Flatbed Printing production output for Renault",
+    image: "/images/machines/uv-flatbed-printer.jpg",
+    imageAlt: "Industrial UV flatbed digital printing machine",
   },
   {
     capabilityLabel: "Precision Cutting",
     name: "CNC Router",
     summary:
       "Shapes structural panels, dimensional lettering, and custom exhibition components cleanly in-house.",
-    image: "/images/projects/3d-signages/swiggy-insta-mart.jpeg",
-    imageAlt: "CNC routed 3D dimensional letters for Swiggy Instamart",
+    image: "/images/machines/cnc-router.jpg",
+    imageAlt: "Multi-axis industrial CNC router gantry",
   },
   {
     capabilityLabel: "Large-Format Print",
     name: "Eco-Solvent Printing",
     summary:
       "Produces crisp, rich graphics suited for retail interiors, wall murals, standees, and close-viewing displays.",
-    image: "/images/projects/renault/renault-branding-17.jpeg",
-    imageAlt: "Eco-Solvent Printing retail interior wall mural",
+    image: "/images/machines/eco-solvent-printer.jpg",
+    imageAlt: "Eco-Solvent roll-to-roll digital printer",
   },
   {
     capabilityLabel: "Outdoor Graphics",
     name: "Solvent Printing",
     summary:
       "Delivers durable wide-format output engineered for hoardings, transit branding, and high-exposure outdoor campaigns.",
-    image: "/images/projects/real-estate/whatsapp-image-2026-07-07-at-1-44-11-pm-1.jpeg",
-    imageAlt: "Solvent Printing outdoor hoarding campaign graphics",
+    image: "/images/machines/solvent-printer.jpg",
+    imageAlt: "Grand-format outdoor solvent banner printer",
   },
   {
     capabilityLabel: "Detailed Fabrication",
     name: "Laser Cutting Machine",
     summary:
       "Executes fine-edge profiles for illuminated signage, acrylic branding elements, and bespoke display trims.",
-    image: "/images/projects/3d-signages/tasva.png",
-    imageAlt: "Laser cutting precision 3D storefront signage for Tasva",
+    image: "/images/machines/laser-cutting-machine.jpg",
+    imageAlt: "Industrial CNC laser cutting machine",
   },
   {
     capabilityLabel: "Vinyl Finishing",
     name: "Vinyl Cutting Plotter",
     summary:
       "Cuts precision decals, directional markings, fleet graphics, and storefront window lettering.",
-    image: "/images/projects/vehicle-branding/renault-bus-4.jpeg",
-    imageAlt: "Vinyl Cutting Plotter fleet transit wrap finishing",
+    image: "/images/machines/vinyl-cutting-plotter.jpg",
+    imageAlt: "Precision industrial vinyl cutting plotter",
   },
   {
     capabilityLabel: "Print Finishing",
     name: "Lamination Machine",
     summary:
       "Applies protective matte and gloss laminations to extend surface life and safeguard printed campaign visuals.",
-    image: "/images/projects/dnd/dnd.png",
-    imageAlt: "Weather-protected laminated architectural facade graphics",
+    image: "/images/machines/lamination-machine.jpg",
+    imageAlt: "Wide-format industrial lamination machine",
   },
   {
     capabilityLabel: "Fabrication",
     name: "Bending Machine",
     summary:
       "Forms clean structural metal profiles and brackets required for signage housings and custom fabrication builds.",
-    image: "/images/projects/3d-signages/ramaiah-hospital-1.jpeg",
-    imageAlt: "Structural metal frame assembly for Ramaiah Hospital sky-sign",
+    image: "/images/machines/bending-machine.jpg",
+    imageAlt: "Industrial CNC metal press brake bending machine",
   },
   {
     capabilityLabel: "Finishing",
     name: "Eyelet Machine",
     summary:
       "Secures uniform, tension-ready grommet finishing for large-scale outdoor banners, wraps, and frame installations.",
-    image: "/images/projects/euro-grip/eurogrip-stall-1.png",
-    imageAlt: "Tensioned exhibition booth graphics finished for Eurogrip",
+    image: "/images/machines/eyelet-machine.jpg",
+    imageAlt: "Heavy-duty automated grommet and eyelet punching machine",
   },
 ];
 
