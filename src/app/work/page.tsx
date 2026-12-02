@@ -14,8 +14,8 @@ export const metadata: Metadata = {
 export default function WorkPage() {
   return (
     <>
-      {/* 1. PORTFOLIO HERO & STICKY SCROLL SHOWCASE (#FFFAF0) */}
-      <section className="bg-[#FFFAF0] pt-12 pb-20 lg:pt-18 lg:pb-28 border-b border-[#E8E0D4]">
+      {/* 1. PORTFOLIO HERO & ZOOM PARALLAX SHOWCASE (#FFFAF0) */}
+      <section className="bg-[#FFFAF0] pt-12 pb-0 lg:pt-18 border-b border-[#E8E0D4]">
         <div className="mx-auto max-w-[1380px] px-6 sm:px-10 lg:px-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-14">
             <div className="lg:col-span-8">
