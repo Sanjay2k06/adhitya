@@ -244,7 +244,7 @@ export function WorkShowcaseClient() {
     null
   );
 
-  // Automatic 4-second showcase advance for "Ideas made real. Work that gets noticed."
+  // Automatic 2-second showcase advance for "Ideas made real. Work that gets noticed."
   React.useEffect(() => {
     const timer = window.setInterval(() => {
       if (isHoveredRef.current || activeProjectModal) return;
@@ -257,7 +257,7 @@ export function WorkShowcaseClient() {
         }
         return next;
       });
-    }, 4000);
+    }, 2000);
 
     return () => window.clearInterval(timer);
   }, [activeProjectModal]);

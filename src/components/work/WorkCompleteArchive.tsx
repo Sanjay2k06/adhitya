@@ -11,7 +11,6 @@ import {
   Layers,
   Menu,
   Minus,
-  MoveHorizontal,
   Plus,
   X,
 } from "lucide-react";
@@ -142,13 +141,79 @@ const SELECTED_DOME_SPECS: Array<{
     discipline: "QSR & Hospitality",
     brief: "Complete retail graphics package combining backlit menus, counter trims, and fascia.",
   },
+  {
+    src: "/images/projects/3d-signages/berkowits-1.jpeg",
+    tag: "Berkowits Clinics",
+    headline: "Backlit Acrylic Channel Fascia & Trim",
+    discipline: "Signage & Wayfinding",
+    brief: "Precision CNC-routed clinic storefront signage engineered for urban visibility.",
+  },
+  {
+    src: "/images/projects/3d-signages/mohith-jewels-diamond.jpeg",
+    tag: "Mohith Jewels",
+    headline: "Luxury Jewelry Showroom Facade Signage",
+    discipline: "Luxury Retail",
+    brief: "Refined 3D metallic channel lettering and illuminated showroom crown.",
+  },
+  {
+    src: "/images/projects/3d-signages/jhoomer-29.jpeg",
+    tag: "Jhoomer",
+    headline: "Bespoke Illuminated Exterior Fascia",
+    discipline: "Storefront Branding",
+    brief: "Custom-fabricated 3D signage panel mounted cleanly along high-street retail facade.",
+  },
+  {
+    src: "/images/projects/real-estate/whatsapp-image-2026-07-07-at-1-44-11-pm-1.jpeg",
+    tag: "Real Estate OOH",
+    headline: "Large-Format Township Perimeter Site Hoarding",
+    discipline: "OOH Media & Hoardings",
+    brief: "Steel-framed highway corridor perimeter wrap built for wind-load durability.",
+  },
+  {
+    src: "/images/projects/corporate-events/corporate-events-14.jpeg",
+    tag: "Enterprise Summit",
+    headline: "Stage & Environmental Brand Takeover",
+    discipline: "Events & Exhibitions",
+    brief: "Integrated keynote hall graphics, entrance portals, and architectural lighting.",
+  },
+  {
+    src: "/images/projects/car-mela/car-mela-12.jpeg",
+    tag: "Auto Roadshow",
+    headline: "Outdoor Dealership Pavilion & Vehicle Display",
+    discipline: "On-Ground Activation",
+    brief: "High-footfall regional car carnival installation with branded customer lounges.",
+  },
+  {
+    src: "/images/projects/renault/renault-branding-10.jpeg",
+    tag: "Renault Facility",
+    headline: "Plant Interior Wayfinding & Wall Graphics",
+    discipline: "Automotive Environments",
+    brief: "Seamless large-format printed wall wraps installed across facility corridors.",
+  },
+  {
+    src: "/images/projects/vehicle-branding/whatsapp-image-2026-07-07-at-1-50-41-pm.jpeg",
+    tag: "Mobile Roadshow",
+    headline: "Campaign Van Full-Body Livery Conversion",
+    discipline: "Transit Media",
+    brief: "Turnkey fleet graphics engineered for direct street-level consumer engagement.",
+  },
+  {
+    src: "/images/projects/glow-sign-boards/orientbell-2.jpeg",
+    tag: "Orientbell Tiles",
+    headline: "Illuminated Showroom Dealer Fascia",
+    discipline: "Dealer Trade Branding",
+    brief: "High-brightness backlit dealer board fabricated in-house for trade outlets.",
+  },
 ];
 
 const ASSET_DIMENSIONS = new Map(
   ALL_PROJECT_ASSETS.map((a) => [a.src, { width: a.width, height: a.height }])
 );
 
-const DOME_ITEMS: DomeWorkItem[] = SELECTED_DOME_SPECS.map((spec) => {
+// Guarantees zero duplicate image sources even if expanded later
+const DOME_ITEMS: DomeWorkItem[] = Array.from(
+  new Map(SELECTED_DOME_SPECS.map((item) => [item.src, item])).values()
+).map((spec) => {
   const dims = ASSET_DIMENSIONS.get(spec.src) ?? { width: 1600, height: 1200 };
   return {
     ...spec,
@@ -157,8 +222,8 @@ const DOME_ITEMS: DomeWorkItem[] = SELECTED_DOME_SPECS.map((spec) => {
   };
 });
 
-// Spherical 3-ring distribution (5 tiles per ring, zero intersect/pierce geometry)
-const RING_PITCHES_DESKTOP = [-19, 0, 19] as const;
+// Spherical 3-ring distribution (8 unique tiles per ring = 24 tiles, zero intersect/pierce)
+const RING_PITCHES_DESKTOP = [-18, 0, 18] as const;
 const RING_PITCHES_MOBILE = [-21, 0, 21] as const;
 
 export function WorkCompleteArchive() {
@@ -173,46 +238,45 @@ export function WorkCompleteArchive() {
   const hoveredRef = React.useRef(false);
 
   const [domeMetrics, setDomeMetrics] = React.useState({
-    radius: 760,
-    pushZ: 460,
-    perspective: 1800,
-    tileW: 360,
-    tileH: 214,
+    radius: 820,
+    pushZ: 520,
+    perspective: 1900,
+    tileW: 330,
+    tileH: 204,
     isMobile: false,
   });
   const [lightboxIdx, setLightboxIdx] = React.useState<number | null>(null);
   const [cardMenuOpen, setCardMenuOpen] = React.useState(false);
   const [zoomScale, setZoomScale] = React.useState(1);
 
-  // Measure container cleanly for responsive full-space 3D Dome sizing
   React.useEffect(() => {
     const updateMetrics = () => {
       const w = stageRef.current?.clientWidth ?? window.innerWidth;
       if (w < 640) {
         setDomeMetrics({
-          radius: 360,
-          pushZ: 210,
-          perspective: 1100,
-          tileW: 192,
-          tileH: 118,
+          radius: 390,
+          pushZ: 245,
+          perspective: 1150,
+          tileW: 162,
+          tileH: 102,
           isMobile: true,
         });
       } else if (w < 1024) {
         setDomeMetrics({
-          radius: 560,
-          pushZ: 330,
-          perspective: 1500,
-          tileW: 274,
-          tileH: 166,
+          radius: 600,
+          pushZ: 380,
+          perspective: 1550,
+          tileW: 242,
+          tileH: 150,
           isMobile: false,
         });
       } else {
         setDomeMetrics({
-          radius: 760,
-          pushZ: 450,
-          perspective: 1800,
-          tileW: 360,
-          tileH: 214,
+          radius: 820,
+          pushZ: 520,
+          perspective: 1900,
+          tileW: 330,
+          tileH: 204,
           isMobile: false,
         });
       }
@@ -223,7 +287,6 @@ export function WorkCompleteArchive() {
     return () => window.removeEventListener("resize", updateMetrics);
   }, []);
 
-  // Continuous GPU-composited smooth orbit
   React.useEffect(() => {
     let rafId = 0;
 
@@ -322,7 +385,7 @@ export function WorkCompleteArchive() {
       className="bg-[#FFFAF0] py-16 sm:py-20 lg:py-24 border-t border-b border-[#E8E0D4] overflow-hidden"
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14">
-        {/* Clean Editorial Header */}
+        {/* Clean Header */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -338,17 +401,9 @@ export function WorkCompleteArchive() {
             <h2 className="editorial-h2 text-[#20201D]">
               Across Facades, Fleet, Retail & Live Venues.
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-[#69665F] leading-relaxed">
-              Every build photographed on-site—from 3D illuminated signage and corporate summits to full transit wraps and turnkey pharmacy rollouts.
-            </p>
           </div>
 
-          {/* Dome Orbit Controls */}
           <div className="flex items-center gap-2.5 self-start lg:self-end">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#69665F] mr-1">
-              <MoveHorizontal className="h-3.5 w-3.5 text-[#D97732]" />
-              Drag to orbit • Click image to open card
-            </span>
             <button
               type="button"
               onClick={() => nudgeDome(-3.6)}
@@ -369,7 +424,7 @@ export function WorkCompleteArchive() {
         </motion.div>
       </div>
 
-      {/* Full-Width High-Occupancy 15-Image 3D Dome Gallery Stage (Tangent sphere geometry = Zero merging) */}
+      {/* Full-Width High-Occupancy 24-Image 3D Dome Gallery Stage (3 rings × 8 unique tiles) */}
       <motion.div
         ref={stageRef}
         initial={{ opacity: 0, scale: 0.96 }}
@@ -389,7 +444,6 @@ export function WorkCompleteArchive() {
         style={{ perspective: `${domeMetrics.perspective}px` }}
         className="relative w-full h-[540px] sm:h-[680px] lg:h-[820px] cursor-grab active:cursor-grabbing select-none overflow-hidden touch-pan-y"
       >
-        {/* Minimal edge gradients keeping full-width spatial immersion */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 left-0 z-20 w-8 sm:w-20 bg-gradient-to-r from-[#FFFAF0] to-transparent"
@@ -407,18 +461,18 @@ export function WorkCompleteArchive() {
           className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-10 bg-gradient-to-t from-[#FFFAF0] to-transparent"
         />
 
-        {/* Rotating True Spherical Dome Container (3 rings × 5 tiles = 15 tiles, backfaceVisibility hidden) */}
         <div className="relative h-full w-full flex items-center justify-center [transform-style:preserve-3d]">
           <div
             ref={domeRef}
             className="relative [transform-style:preserve-3d] will-change-transform"
           >
             {DOME_ITEMS.map((item, idx) => {
-              const ringIdx = Math.floor(idx / 5);
-              const colIdx = idx % 5;
-              const ringOffsetAngle = ringIdx === 1 ? 36 : ringIdx === 2 ? 18 : 0;
-              const yawDeg = colIdx * 72 + ringOffsetAngle;
-              const pitchDeg = activeRingPitches[ringIdx] ?? 0;
+              const perRing = 8;
+              const ringIdx = Math.floor(idx / perRing);
+              const colIdx = idx % perRing;
+              const ringOffsetAngle = ringIdx === 1 ? 22.5 : ringIdx === 2 ? 11.25 : 0;
+              const yawDeg = colIdx * (360 / perRing) + ringOffsetAngle;
+              const pitchDeg = activeRingPitches[ringIdx % 3] ?? 0;
 
               return (
                 <button
@@ -444,7 +498,7 @@ export function WorkCompleteArchive() {
                     src={item.src}
                     alt={item.headline}
                     fill
-                    sizes="(max-width: 640px) 220px, (max-width: 1024px) 320px, 420px"
+                    sizes="(max-width: 640px) 200px, (max-width: 1024px) 290px, 380px"
                     draggable={false}
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
@@ -484,16 +538,13 @@ export function WorkCompleteArchive() {
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
               className="flex flex-col"
             >
-              {/* Card Top Action & Menu Toolbar */}
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E8E0D4] bg-[#FFFFFF] px-5 py-4 pr-14">
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge variant="accent">{activeEntry.tag}</Badge>
                   <Badge variant="outline">{activeEntry.discipline}</Badge>
                 </div>
 
-                {/* Interactive Menu + Zoom Minus/Plus Toolbar */}
                 <div className="flex items-center gap-2">
-                  {/* Minus / Plus Zoom Controls */}
                   <div className="inline-flex items-center border border-[#E8E0D4] bg-[#FFFAF0]">
                     <button
                       type="button"
@@ -520,7 +571,6 @@ export function WorkCompleteArchive() {
                     </button>
                   </div>
 
-                  {/* Card Project Menu Button */}
                   <button
                     type="button"
                     onClick={() => setCardMenuOpen((o) => !o)}
@@ -542,7 +592,6 @@ export function WorkCompleteArchive() {
                 </div>
               </div>
 
-              {/* Relative Stage with Expandable Card Menu Drawer */}
               <div className="relative flex items-center justify-center bg-[#24231F] min-h-[260px] h-[46vh] sm:h-[52vh] overflow-hidden p-3">
                 <div
                   className="relative w-full h-full flex items-center justify-center transition-transform duration-300 ease-out"
@@ -558,7 +607,6 @@ export function WorkCompleteArchive() {
                   />
                 </div>
 
-                {/* Slide-over Interactive Card Menu Panel */}
                 <AnimatePresence>
                   {cardMenuOpen && (
                     <motion.div
@@ -570,7 +618,7 @@ export function WorkCompleteArchive() {
                     >
                       <div className="px-4 py-3 border-b border-[#E8E0D4] flex items-center justify-between">
                         <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#D97732]">
-                          Project Index (15)
+                          Project Index ({DOME_ITEMS.length})
                         </span>
                         <button
                           type="button"
@@ -611,7 +659,6 @@ export function WorkCompleteArchive() {
                 </AnimatePresence>
               </div>
 
-              {/* Card Body Details & Controls */}
               <div className="p-5 sm:p-6 space-y-4">
                 <div>
                   <DialogTitle className="editorial-h3 text-[#20201D]">

@@ -184,15 +184,12 @@ export function InHouseProductionSection() {
                         isFront ? "border-[#D97732]" : "border-[#FFFFFF]/18"
                       )}
                     >
-                      <div className="flex items-center justify-between border-b border-[#FFFFFF]/12 bg-[#1D1C19] px-4 py-2.5">
+                      <div className="flex items-center border-b border-[#FFFFFF]/12 bg-[#1D1C19] px-4 py-2.5">
                         <div className="flex items-center gap-1.5">
                           <span className="h-2 w-2 rounded-full bg-[#D97732]" />
                           <span className="h-2 w-2 rounded-full bg-[#FFFFFF]/25" />
                           <span className="h-2 w-2 rounded-full bg-[#FFFFFF]/25" />
                         </div>
-                        <span className="text-[11px] font-medium text-[#FFFFFF]/65 truncate max-w-[220px] sm:max-w-xs">
-                          {machine.specBadge}
-                        </span>
                       </div>
 
                       <div className="relative aspect-[16/10] w-full overflow-hidden">
