@@ -2,22 +2,30 @@
 
 import * as React from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Layers, MoveHorizontal } from "lucide-react";
-import { ALL_PROJECT_ASSETS } from "@/lib/project-images";
+import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
-} from "@/components/ui/dialog";
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  Layers,
+  Menu,
+  Minus,
+  MoveHorizontal,
+  Plus,
+  X,
+} from "lucide-react";
+import { ALL_PROJECT_ASSETS } from "@/lib/project-images";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
 
 interface DomeWorkItem {
   src: string;
   tag: string;
   headline: string;
   discipline: string;
+  brief: string;
   width: number;
   height: number;
 }
@@ -27,96 +35,112 @@ const SELECTED_DOME_SPECS: Array<{
   tag: string;
   headline: string;
   discipline: string;
+  brief: string;
 }> = [
   {
     src: "/images/projects/3d-signages/tasva.png",
     tag: "Tasva Flagship",
     headline: "Illuminated 3D Storefront & Architectural Fascia",
     discipline: "Signage & Wayfinding",
+    brief: "Precision laser-cut dimensional bronze lettering paired with warm architectural facade lighting.",
   },
   {
     src: "/images/projects/dnd/dnd.png",
     tag: "DivyaSree DND",
     headline: "Multi-Bay Glass Facade Architectural Wrap",
     discipline: "Facade & Outdoor OOH",
+    brief: "Full-elevation glazed commercial branding spanning multi-storey retail bays.",
   },
   {
     src: "/images/projects/renault/renault-branding-17.jpeg",
     tag: "Renault Duster Launch",
     headline: "Corporate Lounge Wall Mural & Acoustic Trim",
     discipline: "Automotive Environments",
+    brief: "High-definition interior campaign graphics integrated seamlessly with acoustic millwork.",
   },
   {
     src: "/images/projects/vehicle-branding/renault-bus-4.jpeg",
     tag: "Renault Fleet",
     headline: "Full-Body Transit Coach Vinyl Wrap",
     discipline: "Transit Media",
+    brief: "Weatherproof laminated cast vinyl fleet conversion built for daily highway mileage.",
   },
   {
     src: "/images/projects/corporate-events/corporate-events-12.jpeg",
     tag: "Corporate Events",
     headline: "Convention Promenade & Thematic Venue Staging",
     discipline: "Events & Exhibitions",
+    brief: "Turnkey delegate entrance corridor, bespoke props, and illuminated staging installation.",
   },
   {
     src: "/images/projects/euro-grip/eurogrip-stall-1.png",
     tag: "Eurogrip Tyres",
     headline: "Modular Trade Exhibition Pavilion Build",
     discipline: "Exhibitions & Pavilions",
+    brief: "Engineered steel-and-graphic trade booth with backlit hero walls and product plinths.",
   },
   {
     src: "/images/projects/3d-signages/ramaiah-hospital-1.jpeg",
     tag: "Ramaiah Hospital",
     headline: "Rooftop Structural Steel Sky-Sign Rigging",
     discipline: "Architectural Rigging",
+    brief: "High-elevation structural steel framework and bilingual illuminated rooftop signage.",
   },
   {
     src: "/images/projects/3d-signages/swiggy-insta-mart.jpeg",
     tag: "Swiggy Instamart",
     headline: "3D Acrylic Backlit Dark-Store Fascia",
     discipline: "Signage & Wayfinding",
+    brief: "Round-the-clock high-visibility LED acrylic storefront branding executed across hubs.",
   },
   {
     src: "/images/projects/medplus-installation-pictures/04-project-completed.jpg",
     tag: "MedPlus Pharmacy",
     headline: "Turnkey Branch Fascia Conversion & Handover",
     discipline: "Pan-India Store Rollout",
+    brief: "End-to-end site survey, ACP cladding, 3D illuminated letters, and verified night handover.",
   },
   {
     src: "/images/projects/neelkanth-gold-diamonds/neelkanth-1.jpeg",
     tag: "Neelkanth Gold & Diamonds",
     headline: "BangleLure Flagship Showroom Entrance Arch",
     discipline: "Luxury Retail",
+    brief: "Custom fabricated promotional portal gateway and matching campaign standees.",
   },
   {
     src: "/images/projects/car-mela/car-mela-1.jpeg",
     tag: "Maruti Suzuki",
     headline: "MSME Car Mela Activation & Customer Lounge",
     discipline: "On-Ground Activation",
+    brief: "Regional dealership exhibition pavilion featuring entry arches and display canopies.",
   },
   {
     src: "/images/projects/euro-grip/eurogrip-in-shop.png",
     tag: "Eurogrip Retail",
     headline: "Custom In-Shop Point-of-Sale Merchandising",
     discipline: "Retail & BTL Fabrication",
+    brief: "Modular point-of-sale tyre display units built for multi-city dealer showrooms.",
   },
   {
     src: "/images/projects/glow-sign-boards/eurogrip-gsb-6.jpeg",
     tag: "Dealer Network",
     headline: "Backlit Glow Sign Board Trade Deployment",
     discipline: "Dealer Trade Branding",
+    brief: "Weather-sealed front-lit and backlit retail trade lightboxes installed on-site.",
   },
   {
     src: "/images/projects/3d-signages/aativa-salon.jpeg",
     tag: "Aativa Salon",
     headline: "Dimensional Channel Lettering & Exterior Fascia",
     discipline: "Storefront Branding",
+    brief: "Crisp halo-lit bilingual typography mounted cleanly onto architectural aluminum fascia.",
   },
   {
     src: "/images/projects/subway/subway2.jpeg",
     tag: "Subway QSR",
     headline: "Quick-Service Interior Branding & Fascia Rollout",
     discipline: "QSR & Hospitality",
+    brief: "Complete retail graphics package combining backlit menus, counter trims, and fascia.",
   },
 ];
 
@@ -133,14 +157,15 @@ const DOME_ITEMS: DomeWorkItem[] = SELECTED_DOME_SPECS.map((spec) => {
   };
 });
 
-// Distribute 15 tiles symmetrically across 3 spherical dome rings (5 per ring)
-const RING_PITCHES = [-22, 0, 22] as const;
+// Spherical 3-ring distribution (5 tiles per ring, zero intersect/pierce geometry)
+const RING_PITCHES_DESKTOP = [-19, 0, 19] as const;
+const RING_PITCHES_MOBILE = [-21, 0, 21] as const;
 
 export function WorkCompleteArchive() {
   const stageRef = React.useRef<HTMLDivElement>(null);
   const domeRef = React.useRef<HTMLDivElement>(null);
   const yawRef = React.useRef(0);
-  const pitchRef = React.useRef(-4);
+  const pitchRef = React.useRef(-2);
   const velYawRef = React.useRef(0);
   const draggingRef = React.useRef(false);
   const dragDistRef = React.useRef(0);
@@ -148,23 +173,48 @@ export function WorkCompleteArchive() {
   const hoveredRef = React.useRef(false);
 
   const [domeMetrics, setDomeMetrics] = React.useState({
-    radius: 500,
-    tileW: 250,
-    tileH: 184,
-    ringStep: 195,
+    radius: 760,
+    pushZ: 460,
+    perspective: 1800,
+    tileW: 360,
+    tileH: 214,
+    isMobile: false,
   });
   const [lightboxIdx, setLightboxIdx] = React.useState<number | null>(null);
+  const [cardMenuOpen, setCardMenuOpen] = React.useState(false);
+  const [zoomScale, setZoomScale] = React.useState(1);
 
-  // Measure container width cleanly for responsive 3D Dome scaling across Mobile / Tablet / Desktop
+  // Measure container cleanly for responsive full-space 3D Dome sizing
   React.useEffect(() => {
     const updateMetrics = () => {
       const w = stageRef.current?.clientWidth ?? window.innerWidth;
       if (w < 640) {
-        setDomeMetrics({ radius: 240, tileW: 156, tileH: 116, ringStep: 122 });
+        setDomeMetrics({
+          radius: 360,
+          pushZ: 210,
+          perspective: 1100,
+          tileW: 192,
+          tileH: 118,
+          isMobile: true,
+        });
       } else if (w < 1024) {
-        setDomeMetrics({ radius: 390, tileW: 210, tileH: 156, ringStep: 162 });
+        setDomeMetrics({
+          radius: 560,
+          pushZ: 330,
+          perspective: 1500,
+          tileW: 274,
+          tileH: 166,
+          isMobile: false,
+        });
       } else {
-        setDomeMetrics({ radius: 520, tileW: 256, tileH: 190, ringStep: 196 });
+        setDomeMetrics({
+          radius: 760,
+          pushZ: 450,
+          perspective: 1800,
+          tileW: 360,
+          tileH: 214,
+          isMobile: false,
+        });
       }
     };
 
@@ -173,7 +223,7 @@ export function WorkCompleteArchive() {
     return () => window.removeEventListener("resize", updateMetrics);
   }, []);
 
-  // Smooth GPU-composited Dome Gallery rotation loop
+  // Continuous GPU-composited smooth orbit
   React.useEffect(() => {
     let rafId = 0;
 
@@ -184,11 +234,11 @@ export function WorkCompleteArchive() {
         }
         yawRef.current += velYawRef.current;
         velYawRef.current *= 0.93;
-        pitchRef.current += (-4 - pitchRef.current) * 0.04;
+        pitchRef.current += (-2 - pitchRef.current) * 0.05;
       }
 
       if (domeRef.current) {
-        domeRef.current.style.transform = `translateZ(-${domeMetrics.radius * 0.35}px) rotateX(${pitchRef.current.toFixed(
+        domeRef.current.style.transform = `translateZ(-${domeMetrics.pushZ}px) rotateX(${pitchRef.current.toFixed(
           2
         )}deg) rotateY(${yawRef.current.toFixed(2)}deg)`;
       }
@@ -198,7 +248,7 @@ export function WorkCompleteArchive() {
 
     rafId = window.requestAnimationFrame(tick);
     return () => window.cancelAnimationFrame(rafId);
-  }, [domeMetrics.radius, lightboxIdx]);
+  }, [domeMetrics.pushZ, lightboxIdx]);
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     draggingRef.current = true;
@@ -215,9 +265,9 @@ export function WorkCompleteArchive() {
     pointerStartRef.current = { x: e.clientX, y: e.clientY };
     dragDistRef.current += Math.abs(dx) + Math.abs(dy);
 
-    yawRef.current += dx * 0.24;
+    yawRef.current += dx * 0.22;
     velYawRef.current = dx * 0.14;
-    pitchRef.current = Math.max(-16, Math.min(12, pitchRef.current - dy * 0.12));
+    pitchRef.current = Math.max(-14, Math.min(10, pitchRef.current - dy * 0.1));
   };
 
   const handlePointerUp = () => {
@@ -228,6 +278,18 @@ export function WorkCompleteArchive() {
     velYawRef.current += deltaDeg;
   };
 
+  const openCardPopup = (idx: number) => {
+    setLightboxIdx(idx);
+    setCardMenuOpen(false);
+    setZoomScale(1);
+  };
+
+  const closeCardPopup = () => {
+    setLightboxIdx(null);
+    setCardMenuOpen(false);
+    setZoomScale(1);
+  };
+
   const activeEntry =
     lightboxIdx !== null ? DOME_ITEMS[lightboxIdx] ?? null : null;
 
@@ -236,6 +298,8 @@ export function WorkCompleteArchive() {
       if (prev === null || DOME_ITEMS.length === 0) return prev;
       return (prev + delta + DOME_ITEMS.length) % DOME_ITEMS.length;
     });
+    setZoomScale(1);
+    setCardMenuOpen(false);
   }, []);
 
   React.useEffect(() => {
@@ -248,19 +312,23 @@ export function WorkCompleteArchive() {
     return () => window.removeEventListener("keydown", onKey);
   }, [lightboxIdx, stepLightbox]);
 
+  const activeRingPitches = domeMetrics.isMobile
+    ? RING_PITCHES_MOBILE
+    : RING_PITCHES_DESKTOP;
+
   return (
     <section
       id="project-archive"
-      className="bg-[#FFFAF0] py-20 lg:py-28 border-t border-b border-[#E8E0D4] overflow-hidden"
+      className="bg-[#FFFAF0] py-16 sm:py-20 lg:py-24 border-t border-b border-[#E8E0D4] overflow-hidden"
     >
-      <div className="mx-auto max-w-[1380px] px-4 sm:px-8 lg:px-14">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14">
         {/* Clean Editorial Header */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: "some" }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 lg:mb-14"
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 lg:mb-10"
         >
           <div className="max-w-3xl">
             <p className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#D97732] mb-3">
@@ -279,7 +347,7 @@ export function WorkCompleteArchive() {
           <div className="flex items-center gap-2.5 self-start lg:self-end">
             <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#69665F] mr-1">
               <MoveHorizontal className="h-3.5 w-3.5 text-[#D97732]" />
-              Drag to explore dome
+              Drag to orbit • Click image to open card
             </span>
             <button
               type="button"
@@ -301,7 +369,7 @@ export function WorkCompleteArchive() {
         </motion.div>
       </div>
 
-      {/* 3D Interactive 15-Image Dome Gallery Stage */}
+      {/* Full-Width High-Occupancy 15-Image 3D Dome Gallery Stage (Tangent sphere geometry = Zero merging) */}
       <motion.div
         ref={stageRef}
         initial={{ opacity: 0, scale: 0.96 }}
@@ -318,34 +386,28 @@ export function WorkCompleteArchive() {
         onMouseLeave={() => {
           hoveredRef.current = false;
         }}
-        style={{ perspective: "1350px" }}
-        className="relative mx-auto h-[460px] sm:h-[580px] lg:h-[680px] w-full max-w-[1440px] cursor-grab active:cursor-grabbing select-none overflow-hidden touch-pan-y"
+        style={{ perspective: `${domeMetrics.perspective}px` }}
+        className="relative w-full h-[540px] sm:h-[680px] lg:h-[820px] cursor-grab active:cursor-grabbing select-none overflow-hidden touch-pan-y"
       >
-        {/* Soft vignette edge fades blending smoothly into #FFFAF0 */}
+        {/* Minimal edge gradients keeping full-width spatial immersion */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 z-20 w-12 sm:w-28 bg-gradient-to-r from-[#FFFAF0] via-[#FFFAF0]/60 to-transparent"
+          className="pointer-events-none absolute inset-y-0 left-0 z-20 w-8 sm:w-20 bg-gradient-to-r from-[#FFFAF0] to-transparent"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 z-20 w-12 sm:w-28 bg-gradient-to-l from-[#FFFAF0] via-[#FFFAF0]/60 to-transparent"
+          className="pointer-events-none absolute inset-y-0 right-0 z-20 w-8 sm:w-20 bg-gradient-to-l from-[#FFFAF0] to-transparent"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-20 h-14 bg-gradient-to-b from-[#FFFAF0] to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 z-20 h-10 bg-gradient-to-b from-[#FFFAF0] to-transparent"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-14 bg-gradient-to-t from-[#FFFAF0] to-transparent"
-        />
-
-        {/* Subtle Dome Horizon Glow */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[340px] w-[340px] sm:h-[520px] sm:w-[520px] rounded-full bg-[radial-gradient(circle,rgba(217,119,50,0.09)_0%,transparent_70%)]"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-10 bg-gradient-to-t from-[#FFFAF0] to-transparent"
         />
 
-        {/* Rotating 3D Spherical Dome Container (3 rings × 5 tiles = 15 tiles) */}
+        {/* Rotating True Spherical Dome Container (3 rings × 5 tiles = 15 tiles, backfaceVisibility hidden) */}
         <div className="relative h-full w-full flex items-center justify-center [transform-style:preserve-3d]">
           <div
             ref={domeRef}
@@ -356,8 +418,7 @@ export function WorkCompleteArchive() {
               const colIdx = idx % 5;
               const ringOffsetAngle = ringIdx === 1 ? 36 : ringIdx === 2 ? 18 : 0;
               const yawDeg = colIdx * 72 + ringOffsetAngle;
-              const pitchDeg = RING_PITCHES[ringIdx] ?? 0;
-              const yOffset = (ringIdx - 1) * domeMetrics.ringStep;
+              const pitchDeg = activeRingPitches[ringIdx] ?? 0;
 
               return (
                 <button
@@ -365,38 +426,38 @@ export function WorkCompleteArchive() {
                   type="button"
                   onClick={() => {
                     if (dragDistRef.current > 8) return;
-                    setLightboxIdx(idx);
+                    openCardPopup(idx);
                   }}
-                  aria-label={`${item.headline} (${item.tag})`}
+                  aria-label={`Open project card: ${item.headline}`}
                   style={{
                     width: `${domeMetrics.tileW}px`,
                     height: `${domeMetrics.tileH}px`,
                     marginLeft: `-${domeMetrics.tileW / 2}px`,
                     marginTop: `-${domeMetrics.tileH / 2}px`,
-                    transform: `translateY(${yOffset}px) rotateY(${yawDeg}deg) rotateX(${pitchDeg}deg) translateZ(${domeMetrics.radius}px)`,
+                    backfaceVisibility: "hidden",
+                    WebkitBackfaceVisibility: "hidden",
+                    transform: `rotateY(${yawDeg}deg) rotateX(${pitchDeg}deg) translateZ(${domeMetrics.radius}px)`,
                   }}
-                  className="group absolute left-1/2 top-1/2 overflow-hidden border border-[#E8E0D4] bg-[#24231F] shadow-xl transition-[border-color,box-shadow] duration-300 hover:border-[#D97732] hover:shadow-2xl cursor-pointer focus-visible:outline-2 focus-visible:outline-[#D97732]"
+                  className="group absolute left-1/2 top-1/2 overflow-hidden border border-[#E8E0D4] bg-[#24231F] shadow-2xl transition-[border-color,box-shadow] duration-300 hover:border-[#D97732] cursor-pointer focus-visible:outline-2 focus-visible:outline-[#D97732]"
                 >
                   <Image
                     src={item.src}
                     alt={item.headline}
                     fill
-                    sizes="(max-width: 640px) 160px, (max-width: 1024px) 220px, 260px"
+                    sizes="(max-width: 640px) 220px, (max-width: 1024px) 320px, 420px"
                     draggable={false}
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
 
-                  {/* Discipline tag pill */}
-                  <span className="pointer-events-none absolute top-2 left-2 bg-[#20201D]/85 backdrop-blur-xs border border-[#FFFFFF]/15 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-[#FFFAF0]">
+                  <span className="pointer-events-none absolute top-2.5 left-2.5 bg-[#20201D]/85 backdrop-blur-xs border border-[#FFFFFF]/15 px-2.5 py-0.5 text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.14em] text-[#FFFAF0]">
                     {item.discipline}
                   </span>
 
-                  {/* Clean tag overlay */}
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#20201D]/92 via-[#20201D]/55 to-transparent p-2.5 sm:p-3 text-left">
-                    <span className="block text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.14em] text-[#D97732] truncate">
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#20201D]/92 via-[#20201D]/55 to-transparent p-3 sm:p-4 text-left">
+                    <span className="block text-[10px] font-bold uppercase tracking-[0.14em] text-[#D97732] truncate">
                       {item.tag}
                     </span>
-                    <span className="block text-[11px] sm:text-xs font-medium text-[#FFFAF0] line-clamp-1">
+                    <span className="block text-xs sm:text-sm font-medium text-[#FFFAF0] line-clamp-1">
                       {item.headline}
                     </span>
                   </div>
@@ -407,59 +468,194 @@ export function WorkCompleteArchive() {
         </div>
       </motion.div>
 
-      {/* Fullscreen Orientation-Safe Lightbox */}
+      {/* Rich Popup Project Card with Card Menu & Minus/Plus Zoom Controls */}
       <Dialog
         open={Boolean(activeEntry)}
         onOpenChange={(open) => {
-          if (!open) setLightboxIdx(null);
+          if (!open) closeCardPopup();
         }}
       >
-        <DialogContent className="max-w-4xl">
+        <DialogContent className="max-w-4xl p-0 overflow-hidden bg-[#FFFAF0]">
           {activeEntry && (
-            <div className="space-y-4">
-              <div className="pr-8">
-                <div className="flex flex-wrap items-center gap-2 mb-2">
+            <motion.div
+              key={activeEntry.src}
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              className="flex flex-col"
+            >
+              {/* Card Top Action & Menu Toolbar */}
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E8E0D4] bg-[#FFFFFF] px-5 py-4 pr-14">
+                <div className="flex flex-wrap items-center gap-2">
                   <Badge variant="accent">{activeEntry.tag}</Badge>
                   <Badge variant="outline">{activeEntry.discipline}</Badge>
                 </div>
-                <DialogTitle className="editorial-h3 text-[#20201D]">
-                  {activeEntry.headline}
-                </DialogTitle>
-                <DialogDescription className="text-xs text-[#69665F] mt-1">
-                  Executed Build • Aditya Outdoors Portfolio
-                </DialogDescription>
+
+                {/* Interactive Menu + Zoom Minus/Plus Toolbar */}
+                <div className="flex items-center gap-2">
+                  {/* Minus / Plus Zoom Controls */}
+                  <div className="inline-flex items-center border border-[#E8E0D4] bg-[#FFFAF0]">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setZoomScale((z) => Math.max(0.75, Number((z - 0.25).toFixed(2))))
+                      }
+                      aria-label="Zoom out image (minus)"
+                      className="inline-flex h-8 w-8 items-center justify-center text-[#20201D] hover:text-[#D97732] transition-colors cursor-pointer"
+                    >
+                      <Minus className="h-3.5 w-3.5" />
+                    </button>
+                    <span className="px-2 text-[11px] font-semibold text-[#69665F] tabular-nums">
+                      {Math.round(zoomScale * 100)}%
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setZoomScale((z) => Math.min(2, Number((z + 0.25).toFixed(2))))
+                      }
+                      aria-label="Zoom in image (plus)"
+                      className="inline-flex h-8 w-8 items-center justify-center text-[#20201D] hover:text-[#D97732] transition-colors cursor-pointer"
+                    >
+                      <Plus className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+
+                  {/* Card Project Menu Button */}
+                  <button
+                    type="button"
+                    onClick={() => setCardMenuOpen((o) => !o)}
+                    aria-expanded={cardMenuOpen}
+                    className={cn(
+                      "inline-flex items-center gap-1.5 border px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer",
+                      cardMenuOpen
+                        ? "border-[#D97732] bg-[#D97732] text-[#FFFFFF]"
+                        : "border-[#E8E0D4] bg-[#FFFAF0] text-[#20201D] hover:border-[#D97732]"
+                    )}
+                  >
+                    {cardMenuOpen ? (
+                      <X className="h-3.5 w-3.5" />
+                    ) : (
+                      <Menu className="h-3.5 w-3.5" />
+                    )}
+                    <span>Menu</span>
+                  </button>
+                </div>
               </div>
 
-              <div className="relative flex items-center justify-center bg-[#24231F] border border-[#E8E0D4] min-h-[260px] max-h-[70vh] overflow-hidden p-2">
-                <Image
-                  src={activeEntry.src}
-                  alt={activeEntry.headline}
-                  width={activeEntry.width}
-                  height={activeEntry.height}
-                  sizes="(max-width: 900px) 92vw, 840px"
-                  className="max-h-[66vh] w-auto max-w-full object-contain"
-                />
+              {/* Relative Stage with Expandable Card Menu Drawer */}
+              <div className="relative flex items-center justify-center bg-[#24231F] min-h-[260px] h-[46vh] sm:h-[52vh] overflow-hidden p-3">
+                <div
+                  className="relative w-full h-full flex items-center justify-center transition-transform duration-300 ease-out"
+                  style={{ transform: `scale(${zoomScale})` }}
+                >
+                  <Image
+                    src={activeEntry.src}
+                    alt={activeEntry.headline}
+                    width={activeEntry.width}
+                    height={activeEntry.height}
+                    sizes="(max-width: 900px) 92vw, 840px"
+                    className="max-h-full w-auto max-w-full object-contain"
+                  />
+                </div>
+
+                {/* Slide-over Interactive Card Menu Panel */}
+                <AnimatePresence>
+                  {cardMenuOpen && (
+                    <motion.div
+                      initial={{ opacity: 0, x: 24 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: 24 }}
+                      transition={{ duration: 0.22 }}
+                      className="absolute inset-y-0 right-0 z-20 w-72 sm:w-80 bg-[#FFFAF0] border-l border-[#E8E0D4] shadow-2xl flex flex-col"
+                    >
+                      <div className="px-4 py-3 border-b border-[#E8E0D4] flex items-center justify-between">
+                        <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#D97732]">
+                          Project Index (15)
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setCardMenuOpen(false)}
+                          aria-label="Close card menu"
+                          className="text-xs font-semibold text-[#69665F] hover:text-[#20201D] cursor-pointer"
+                        >
+                          Close
+                        </button>
+                      </div>
+                      <div className="flex-1 overflow-y-auto divide-y divide-[#E8E0D4]/70">
+                        {DOME_ITEMS.map((item, idx) => {
+                          const isCurrent = idx === lightboxIdx;
+                          return (
+                            <button
+                              key={item.src}
+                              type="button"
+                              onClick={() => openCardPopup(idx)}
+                              className={cn(
+                                "w-full px-4 py-3 text-left transition-colors cursor-pointer",
+                                isCurrent
+                                  ? "bg-[#FFFFFF] border-l-2 border-l-[#D97732]"
+                                  : "hover:bg-[#FFFFFF]/70"
+                              )}
+                            >
+                              <span className="block text-[10px] font-bold uppercase tracking-[0.14em] text-[#D97732]">
+                                {String(idx + 1).padStart(2, "0")} • {item.tag}
+                              </span>
+                              <span className="block text-xs font-semibold text-[#20201D] mt-0.5 line-clamp-1">
+                                {item.headline}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
 
-              <div className="flex items-center justify-between pt-2 border-t border-[#E8E0D4]">
-                <button
-                  type="button"
-                  onClick={() => stepLightbox(-1)}
-                  className="inline-flex items-center gap-2 border border-[#E8E0D4] bg-[#FFFFFF] px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#20201D] hover:border-[#D97732] hover:text-[#D97732] transition-colors cursor-pointer"
-                >
-                  <ChevronLeft className="h-4 w-4" />
-                  Previous
-                </button>
-                <button
-                  type="button"
-                  onClick={() => stepLightbox(1)}
-                  className="inline-flex items-center gap-2 border border-[#E8E0D4] bg-[#FFFFFF] px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#20201D] hover:border-[#D97732] hover:text-[#D97732] transition-colors cursor-pointer"
-                >
-                  Next
-                  <ChevronRight className="h-4 w-4" />
-                </button>
+              {/* Card Body Details & Controls */}
+              <div className="p-5 sm:p-6 space-y-4">
+                <div>
+                  <DialogTitle className="editorial-h3 text-[#20201D]">
+                    {activeEntry.headline}
+                  </DialogTitle>
+                  <DialogDescription className="text-sm text-[#69665F] mt-1.5 leading-relaxed">
+                    {activeEntry.brief}
+                  </DialogDescription>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#E8E0D4]">
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => stepLightbox(-1)}
+                      className="inline-flex items-center gap-1.5 border border-[#E8E0D4] bg-[#FFFFFF] px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#20201D] hover:border-[#D97732] hover:text-[#D97732] transition-colors cursor-pointer"
+                    >
+                      <ChevronLeft className="h-4 w-4" />
+                      Prev
+                    </button>
+                    <span className="text-xs font-semibold tabular-nums text-[#69665F] px-2">
+                      {String((lightboxIdx ?? 0) + 1).padStart(2, "0")} /{" "}
+                      {DOME_ITEMS.length}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => stepLightbox(1)}
+                      className="inline-flex items-center gap-1.5 border border-[#E8E0D4] bg-[#FFFFFF] px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#20201D] hover:border-[#D97732] hover:text-[#D97732] transition-colors cursor-pointer"
+                    >
+                      Next
+                      <ChevronRight className="h-4 w-4" />
+                    </button>
+                  </div>
+
+                  <Link
+                    href="/contact"
+                    className="group inline-flex items-center gap-2 bg-[#D97732] px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#FFFFFF] hover:bg-[#c56726] transition-colors"
+                  >
+                    <span>Discuss Similar Brief</span>
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </Link>
+                </div>
               </div>
-            </div>
+            </motion.div>
           )}
         </DialogContent>
       </Dialog>

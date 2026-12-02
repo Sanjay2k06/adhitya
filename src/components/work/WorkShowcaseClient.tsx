@@ -236,12 +236,31 @@ export function WorkShowcaseClient() {
   const progressBarRef = React.useRef<HTMLDivElement>(null);
   const scrollTriggerRef = React.useRef<ScrollTrigger | null>(null);
   const isPinnedRef = React.useRef(false);
+  const isHoveredRef = React.useRef(false);
   const [activeIdx, setActiveIdx] = React.useState(0);
   const [activeProjectModal, setActiveProjectModal] =
     React.useState<WorkPortfolioItem | null>(null);
   const [selectedModalSrc, setSelectedModalSrc] = React.useState<string | null>(
     null
   );
+
+  // Automatic 4-second showcase advance for "Ideas made real. Work that gets noticed."
+  React.useEffect(() => {
+    const timer = window.setInterval(() => {
+      if (isHoveredRef.current || activeProjectModal) return;
+      setActiveIdx((prev) => {
+        const next = (prev + 1) % WORK_ITEMS.length;
+        if (progressBarRef.current) {
+          progressBarRef.current.style.transform = `scaleX(${
+            (next + 1) / WORK_ITEMS.length
+          })`;
+        }
+        return next;
+      });
+    }, 4000);
+
+    return () => window.clearInterval(timer);
+  }, [activeProjectModal]);
 
   const openProjectModal = React.useCallback((item: WorkPortfolioItem) => {
     setActiveProjectModal(item);
@@ -355,6 +374,12 @@ export function WorkShowcaseClient() {
       {/* Full-Width Borderless Scroll-Lock & Reveal Stage across ALL Viewport Sizes */}
       <div
         ref={stageRef}
+        onMouseEnter={() => {
+          isHoveredRef.current = true;
+        }}
+        onMouseLeave={() => {
+          isHoveredRef.current = false;
+        }}
         className="w-full bg-[#FFFFFF] overflow-hidden"
       >
         {/* Top Scrub Progress Bar */}
