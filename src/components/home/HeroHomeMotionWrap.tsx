@@ -21,9 +21,9 @@ export function HeroHomeMotionWrap({
   return (
     <motion.div
       key={triggerKey}
-      initial={{ opacity: 0.85, scale: 1.045, x: 36 }}
+      initial={{ opacity: 1, scale: 1.035, x: 28 }}
       animate={{ opacity: 1, scale: 1, x: 0 }}
-      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
       className="will-change-transform"
     >
       {children}

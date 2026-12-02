@@ -34,6 +34,7 @@ export function RouteSplashTransition() {
   const cardRefs = React.useRef<Array<HTMLDivElement | null>>([]);
   const [themeIdx, setThemeIdx] = React.useState(0);
   const [replaySeed, setReplaySeed] = React.useState(0);
+  const [startsOpaque] = React.useState(() => pathname === "/");
   const isFirstRenderRef = React.useRef(true);
   const dismissKnockoutFnRef = React.useRef<(() => void) | null>(null);
 
@@ -251,14 +252,23 @@ export function RouteSplashTransition() {
     <div
       ref={overlayRef}
       aria-hidden="true"
-      style={{ opacity: 0, visibility: "hidden" }}
+      style={
+        startsOpaque
+          ? { opacity: 1, visibility: "visible" }
+          : { opacity: 0, visibility: "hidden" }
+      }
       className="pointer-events-auto fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden"
     >
-      {/* MODE A: INITIAL KNOCKOUT PHOTO-STACK LOADING PAGE */}
+      {/* MODE A: INITIAL KNOCKOUT PHOTO-STACK LOADING PAGE (Immediate SSR paint on /) */}
       <div
         ref={knockoutStageRef}
         onWheel={() => dismissKnockoutFnRef.current?.()}
-        style={{ backgroundColor: activeTheme.bg, color: activeTheme.fg }}
+        style={{
+          backgroundColor: activeTheme.bg,
+          color: activeTheme.fg,
+          opacity: startsOpaque ? 1 : 0,
+          visibility: startsOpaque ? "visible" : "hidden",
+        }}
         className="absolute inset-0 flex flex-col justify-between px-6 py-8 sm:px-12 sm:py-10 transition-colors duration-300"
       >
         {/* Top Row: 3 Theme Switchers & Replay (Percentage removed) */}
@@ -299,7 +309,7 @@ export function RouteSplashTransition() {
                 ref={(el) => {
                   cardRefs.current[idx] = el;
                 }}
-                style={{ zIndex: idx + 1 }}
+                style={{ zIndex: idx + 1, opacity: 0 }}
                 className="absolute w-[160px] sm:w-[220px] lg:w-[260px] aspect-[3/4] overflow-hidden border border-[#D97732]/45 bg-[#24231F] shadow-2xl will-change-transform"
               >
                 <Image
@@ -335,24 +345,31 @@ export function RouteSplashTransition() {
         </div>
       </div>
 
-      {/* MODE B: SUBSEQUENT ROUTE NAVIGATION BLINK SHUTTER (Seamless, no crossover lines) */}
+      {/* MODE B: SUBSEQUENT ROUTE NAVIGATION BLINK SHUTTER (Hidden during initial Mode A paint) */}
       <div
         ref={topShutterRef}
+        style={{ opacity: 0, visibility: "hidden" }}
         className="pointer-events-none absolute inset-x-0 top-0 h-[51%] bg-[#24231F]"
       />
       <div
         ref={bottomShutterRef}
+        style={{ opacity: 0, visibility: "hidden" }}
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[51%] bg-[#24231F]"
       />
 
       <div className="pointer-events-none relative z-10 flex flex-col items-center justify-center px-6 text-center">
-        <div ref={routeBrandRef} className="origin-center will-change-transform">
+        <div
+          ref={routeBrandRef}
+          style={{ opacity: 0, visibility: "hidden" }}
+          className="origin-center will-change-transform"
+        >
           <span className="font-heading italic font-bold text-4xl sm:text-6xl lg:text-7xl tracking-tight text-[#FFFAF0] select-none">
             Aditya Outdoors
           </span>
         </div>
         <p
           ref={taglineRef}
+          style={{ opacity: 0, visibility: "hidden" }}
           className="mt-4 text-xs sm:text-sm font-semibold uppercase tracking-[0.26em] text-[#D97732]"
         >
           Brands. Beyond Spaces.

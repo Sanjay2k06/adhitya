@@ -23,23 +23,9 @@ export function HeroScrollRevealImage() {
     ).matches;
     if (prefersReduced) return;
 
-    const onSplashExit = () => revealImage();
-    const fallbackTimer = window.setTimeout(revealImage, 2400);
-
-    function revealImage() {
-      window.clearTimeout(fallbackTimer);
-      gsap.to(frame, {
-        opacity: 1,
-        duration: 0.55,
-        delay: 0.24,
-        ease: "power2.out",
-      });
-    }
-
     const ctx = gsap.context(() => {
       gsap.set(frame, {
-        clipPath: "inset(4% 5% 4% 5%)",
-        opacity: 0,
+        clipPath: "inset(3% 4% 3% 4%)",
       });
       gsap.set(img, {
         scale: 1.06,
@@ -73,13 +59,7 @@ export function HeroScrollRevealImage() {
       );
     }, container);
 
-    window.addEventListener("ao-splash-exit", onSplashExit, { once: true });
-
-    return () => {
-      window.removeEventListener("ao-splash-exit", onSplashExit);
-      window.clearTimeout(fallbackTimer);
-      ctx.revert();
-    };
+    return () => ctx.revert();
   }, []);
 
   return (

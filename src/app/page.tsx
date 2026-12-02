@@ -30,57 +30,37 @@ export default function HomePage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
               <div className="lg:col-span-8">
                 <div className="flex items-center justify-between gap-4 mb-4">
-                  <GsapTextReveal
-                    as="p"
-                    mode="chars"
-                    waitForSplash
-                    immediate
-                    text="ADITYA OUTDOORS"
-                    className="text-lg sm:text-xl lg:text-2xl font-bold uppercase tracking-[0.18em] text-[#D97732]"
-                  />
+                  <p className="text-lg sm:text-xl lg:text-2xl font-bold uppercase tracking-[0.18em] text-[#D97732]">
+                    ADITYA OUTDOORS
+                  </p>
                   <div className="hidden sm:block lg:hidden">
                     <HeroGeometricAccent />
                   </div>
                 </div>
 
-                <GsapTextReveal
-                  as="h1"
-                  mode="chars"
-                  waitForSplash
-                  immediate
-                  delay={0.02}
-                  text="Brands. Beyond Spaces."
-                  lines={["Brands.", "Beyond Spaces."]}
-                  className="editorial-h1 text-[#20201D]"
-                />
+                <h1 className="editorial-h1 text-[#20201D]">
+                  <span className="block">Brands.</span>
+                  <span className="block">Beyond Spaces.</span>
+                </h1>
               </div>
 
               <div className="lg:col-span-4 space-y-6">
                 <div className="flex items-start justify-between gap-4">
-                  <GsapTextReveal
-                    as="p"
-                    mode="words"
-                    waitForSplash
-                    immediate
-                    delay={0.06}
-                    text="Outdoor media, print, fabrication and brand experiences — brought together under one roof."
-                    className="editorial-lead text-[#69665F]"
-                  />
+                  <p className="editorial-lead text-[#69665F]">
+                    Outdoor media, print, fabrication and brand experiences —
+                    brought together under one roof.
+                  </p>
                   <div className="hidden lg:block">
                     <HeroGeometricAccent />
                   </div>
                 </div>
 
-                <FadeUpReveal
-                  immediate
-                  delay={0.3}
-                  className="flex flex-wrap gap-3.5"
-                >
+                <div className="flex flex-wrap gap-3.5">
                   <CtaLink href="/services">Explore Our Services</CtaLink>
                   <CtaLink href="/contact" variant="outline">
                     Get in Touch
                   </CtaLink>
-                </FadeUpReveal>
+                </div>
               </div>
             </div>
           </div>
