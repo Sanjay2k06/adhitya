@@ -3,25 +3,24 @@
 import * as React from "react";
 
 interface HubNode {
-  label: string;
   lat: number;
   lon: number;
   isHq?: boolean;
 }
 
 const HUB_NODES: HubNode[] = [
-  { label: "Bengaluru HQ", lat: 12.97, lon: 77.59, isHq: true },
-  { label: "Mumbai", lat: 19.08, lon: 72.88 },
-  { label: "Delhi NCR", lat: 28.61, lon: 77.21 },
-  { label: "Hyderabad", lat: 17.39, lon: 78.49 },
-  { label: "Chennai", lat: 13.08, lon: 80.27 },
-  { label: "Kochi", lat: 9.93, lon: 76.27 },
-  { label: "Kolkata", lat: 22.57, lon: 88.36 },
-  { label: "Dubai", lat: 25.2, lon: 55.27 },
-  { label: "Singapore", lat: 1.35, lon: 103.82 },
-  { label: "London", lat: 51.51, lon: -0.13 },
-  { label: "Tokyo", lat: 35.68, lon: 139.65 },
-  { label: "New York", lat: 40.71, lon: -74.0 },
+  { lat: 12.97, lon: 77.59, isHq: true },
+  { lat: 19.08, lon: 72.88 },
+  { lat: 28.61, lon: 77.21 },
+  { lat: 17.39, lon: 78.49 },
+  { lat: 13.08, lon: 80.27 },
+  { lat: 9.93, lon: 76.27 },
+  { lat: 22.57, lon: 88.36 },
+  { lat: 25.2, lon: 55.27 },
+  { lat: 1.35, lon: 103.82 },
+  { lat: 51.51, lon: -0.13 },
+  { lat: 35.68, lon: 139.65 },
+  { lat: 40.71, lon: -74.0 },
 ];
 
 const CONNECTION_PAIRS: Array<[number, number, number]> = [
@@ -319,15 +318,6 @@ export function ConnectionGlobeCanvas({
           ctx.beginPath();
           ctx.arc(hx, hy, 2.7, 0, Math.PI * 2);
           ctx.fill();
-        }
-
-        // Crisp hub labels when near front center
-        if (rot.z > 0.35 && (hub.isHq || h <= 4 || h === 7 || h === 8)) {
-          ctx.font = hub.isHq
-            ? "600 11px Inter, system-ui, sans-serif"
-            : "500 10px Inter, system-ui, sans-serif";
-          ctx.fillStyle = `rgba(32, 32, 29, ${(frontAlpha * 0.88).toFixed(3)})`;
-          ctx.fillText(hub.label, hx + 7, hy + 3.5);
         }
       }
 
