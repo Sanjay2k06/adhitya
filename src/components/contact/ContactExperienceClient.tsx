@@ -1,11 +1,11 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { AnimatePresence, motion } from "framer-motion";
+import { ConnectionGlobeCanvas } from "@/components/contact/ConnectionGlobeCanvas";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -408,29 +408,11 @@ export function ContactExperienceClient() {
                 </p>
               </div>
 
-              {/* East-to-West Rotating Transparent Golden World Globe */}
-              <div
-                className="flex flex-1 items-center justify-center py-4"
-                style={{ perspective: "1200px" }}
-              >
-                <motion.div
-                  animate={{ rotateY: [0, -360] }}
-                  transition={{
-                    repeat: Infinity,
-                    duration: 22,
-                    ease: "linear",
-                  }}
-                  className="relative h-[320px] w-[320px] sm:h-[380px] sm:w-[380px] lg:h-[440px] lg:w-[440px] will-change-transform"
-                >
-                  <Image
-                    src="/images/contact-world-globe.png"
-                    alt="Aditya Outdoors global geometric world globe"
-                    fill
-                    sizes="(max-width: 640px) 320px, (max-width: 1024px) 380px, 440px"
-                    priority
-                    className="object-contain select-none"
-                  />
-                </motion.div>
+              {/* Interactive Animated Connection Globe */}
+              <div className="flex flex-1 items-center justify-center py-2">
+                <div className="relative h-[300px] w-[300px] sm:h-[360px] sm:w-[360px] lg:h-[420px] lg:w-[420px]">
+                  <ConnectionGlobeCanvas className="h-full w-full" />
+                </div>
               </div>
 
               {/* Four Contact Links */}
