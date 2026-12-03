@@ -37,10 +37,10 @@ export default function PrivacyPolicyPage() {
             For questions regarding submitted project inquiries or data removal,
             write to{" "}
             <a
-              href="mailto:hello@adityaoutdoors.com"
+              href="mailto:prasadcvs@adityaoutdoors.com"
               className="text-[#D97732] underline underline-offset-4"
             >
-              hello@adityaoutdoors.com
+              prasadcvs@adityaoutdoors.com
             </a>
             .
           </p>

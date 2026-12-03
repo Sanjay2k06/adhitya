@@ -37,10 +37,10 @@ export default function TermsPage() {
           <p>
             For formal terms or NDA documentation, contact{" "}
             <a
-              href="mailto:hello@adityaoutdoors.com"
+              href="mailto:prasadcvs@adityaoutdoors.com"
               className="text-[#D97732] underline underline-offset-4"
             >
-              hello@adityaoutdoors.com
+              prasadcvs@adityaoutdoors.com
             </a>
             .
           </p>

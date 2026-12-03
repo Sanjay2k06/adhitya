@@ -15,6 +15,7 @@ import {
   Globe,
   Mail,
   MapPin,
+  MessageCircle,
   Phone,
   RotateCcw,
 } from "lucide-react";
@@ -41,18 +42,20 @@ const WireframeGlobeCanvas = dynamic(
   { ssr: false }
 );
 
+const WHATSAPP_NUMBER = "919980048111";
+
 const CONTACT_ITEMS = [
   {
     label: "EMAIL",
-    value: "hello@adityaoutdoors.com",
-    href: "mailto:hello@adityaoutdoors.com",
+    value: "prasadcvs@adityaoutdoors.com",
+    href: "mailto:prasadcvs@adityaoutdoors.com",
     icon: Mail,
     external: false,
   },
   {
     label: "PHONE",
-    value: "+91 96000 38138",
-    href: "tel:+919600038138",
+    value: "+91 99800 48111",
+    href: "tel:+919980048111",
     icon: Phone,
     external: false,
   },
@@ -74,6 +77,7 @@ const CONTACT_ITEMS = [
 
 const HELP_OPTIONS = [
   "Outdoor Media & Billboards",
+  "Corporate Events & Conferences",
   "Transit Advertising",
   "Retail & In-Store Branding",
   "Brand Activations",
@@ -127,11 +131,11 @@ const enquirySchema = z.object({
     .string()
     .trim()
     .optional()
-    .refine(
-      (val) =>
-        !val || /^(\+91[\s-]?)?[6-9]\d{9}$|^[+\d\s()-]{8,18}$/.test(val),
-      "Please enter a valid phone number (e.g. +91 96000 38138)."
-    ),
+    .refine((val) => {
+      const cleaned = (val ?? "").replace(/\s+/g, " ").trim();
+      if (!cleaned || cleaned === "+91") return true;
+      return /^(\+91[\s-]?)?[6-9]\d{9}$|^[+\d\s()-]{8,18}$/.test(cleaned);
+    }, "Please enter a valid phone number (e.g. +91 99800 48111)."),
   service: z.string().min(1, "Please select what we can help with."),
   projectDetails: z
     .string()
@@ -166,6 +170,9 @@ export function ContactExperienceClient() {
   const [estimateAddedNotice, setEstimateAddedNotice] = React.useState(false);
 
   // Enquiry submission state
+  const [preparedWhatsappUrl, setPreparedWhatsappUrl] = React.useState<
+    string | null
+  >(null);
   const [preparedMailto, setPreparedMailto] = React.useState<string | null>(
     null
   );
@@ -302,32 +309,64 @@ export function ContactExperienceClient() {
   const onSubmit = async (data: EnquiryValues) => {
     if (isSubmitting) return;
 
+    const cleanName = data.name.replace(/\s+/g, " ").trim();
+    const cleanCompany = (data.company ?? "").replace(/\s+/g, " ").trim();
+    const cleanEmail = data.email.trim().toLowerCase();
+    const rawPhone = (data.phone ?? "").replace(/\s+/g, " ").trim();
+    const cleanPhone =
+      !rawPhone || rawPhone === "+91" ? "Not provided" : rawPhone;
+    const cleanService = data.service.trim();
+    const cleanDetails = data.projectDetails
+      .replace(/\r\n/g, "\n")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim();
+
+    const whatsappText = [
+      "*New Project Enquiry — Aditya Outdoors*",
+      "",
+      `*Name:* ${cleanName}`,
+      `*Company:* ${cleanCompany || "Not provided"}`,
+      `*Work Email:* ${cleanEmail}`,
+      `*Phone Number:* ${cleanPhone}`,
+      `*Service:* ${cleanService}`,
+      "",
+      "*Project Details:*",
+      cleanDetails,
+    ].join("\n");
+
+    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+      whatsappText
+    )}`;
+
     const subject = encodeURIComponent(
-      `Campaign Enquiry: ${data.service} — ${data.name}${
-        data.company ? ` (${data.company})` : ""
+      `Campaign Enquiry: ${cleanService} — ${cleanName}${
+        cleanCompany ? ` (${cleanCompany})` : ""
       }`
     );
 
-    const bodyText = [
-      `Name: ${data.name}`,
-      `Company: ${data.company || "Not specified"}`,
-      `Work Email: ${data.email}`,
-      `Phone: ${data.phone || "Not specified"}`,
-      `Service Category: ${data.service}`,
+    const emailBody = [
+      `Name: ${cleanName}`,
+      `Company: ${cleanCompany || "Not provided"}`,
+      `Work Email: ${cleanEmail}`,
+      `Phone: ${cleanPhone}`,
+      `Service Category: ${cleanService}`,
       "",
       "Project Details:",
-      data.projectDetails,
+      cleanDetails,
     ].join("\n");
 
-    const mailtoUrl = `mailto:hello@adityaoutdoors.com?subject=${subject}&body=${encodeURIComponent(
-      bodyText
+    const mailtoUrl = `mailto:prasadcvs@adityaoutdoors.com?subject=${subject}&body=${encodeURIComponent(
+      emailBody
     )}`;
 
-    setPreparedSummary(bodyText);
+    setPreparedSummary(emailBody);
+    setPreparedWhatsappUrl(whatsappUrl);
     setPreparedMailto(mailtoUrl);
-    const mailLink = document.createElement("a");
-    mailLink.href = mailtoUrl;
-    mailLink.click();
+
+    const popup = window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    if (!popup) {
+      window.location.assign(whatsappUrl);
+    }
   };
 
   const handleCopySummary = async () => {
@@ -342,6 +381,7 @@ export function ContactExperienceClient() {
   };
 
   const handleResetEnquiry = () => {
+    setPreparedWhatsappUrl(null);
     setPreparedMailto(null);
     setPreparedSummary("");
     setCopiedSummary(false);
@@ -430,9 +470,9 @@ export function ContactExperienceClient() {
                 </div>
 
                 <AnimatePresence mode="wait">
-                  {preparedMailto ? (
+                  {preparedWhatsappUrl ? (
                     <motion.div
-                      key="mailto-ready"
+                      key="whatsapp-ready"
                       initial={{ opacity: 0, y: 16 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0 }}
@@ -440,31 +480,47 @@ export function ContactExperienceClient() {
                       className="space-y-6 py-4"
                     >
                       <div className="inline-flex h-12 w-12 items-center justify-center rounded-sm bg-[#D97732]/12 text-[#D97732]">
-                        <Mail className="h-6 w-6" />
+                        <MessageCircle className="h-6 w-6" />
                       </div>
                       <div className="space-y-2">
                         <h3 className="editorial-h3 text-[#20201D]">
-                          Your enquiry draft is ready to send.
+                          Your WhatsApp enquiry is formatted &amp; ready.
                         </h3>
                         <p className="text-sm text-[#69665F] leading-relaxed">
-                          We opened your email client addressed to{" "}
+                          We opened WhatsApp for{" "}
                           <span className="font-semibold text-[#20201D]">
-                            hello@adityaoutdoors.com
+                            +91 99800 48111
                           </span>{" "}
-                          with your enquiry details pre-filled. If your email app
-                          did not open automatically, use the direct actions
-                          below.
+                          with your formatted project enquiry. If WhatsApp did
+                          not open automatically, use the direct options below
+                          or send via{" "}
+                          <span className="font-semibold text-[#20201D]">
+                            prasadcvs@adityaoutdoors.com
+                          </span>
+                          .
                         </p>
                       </div>
 
                       <div className="flex flex-wrap gap-3">
                         <a
-                          href={preparedMailto}
+                          href={preparedWhatsappUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
                           className="inline-flex items-center gap-2 rounded-sm bg-[#D97732] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#FFFFFF] hover:bg-[#A64B27] transition-colors"
                         >
-                          <span>Open Email Draft</span>
+                          <span>Open WhatsApp Chat</span>
                           <ArrowUpRight className="h-4 w-4" />
                         </a>
+
+                        {preparedMailto && (
+                          <a
+                            href={preparedMailto}
+                            className="inline-flex items-center gap-2 rounded-sm border border-[#E8E0D4] bg-[#FFFAF0] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#20201D] hover:border-[#D97732] transition-colors"
+                          >
+                            <span>Send via Email</span>
+                            <Mail className="h-4 w-4 text-[#D97732]" />
+                          </a>
+                        )}
 
                         <Button
                           type="button"
@@ -554,7 +610,7 @@ export function ContactExperienceClient() {
                           <Input
                             id="enquiry-phone"
                             type="tel"
-                            placeholder="+91 96000 38138"
+                            placeholder="+91 99800 48111"
                             aria-invalid={Boolean(errors.phone)}
                             {...register("phone")}
                           />

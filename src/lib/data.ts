@@ -58,8 +58,8 @@ export interface MilestoneItem {
 export const SITE_INFO = {
   name: "Aditya Outdoors",
   tagline: "Brands. Beyond Spaces.",
-  email: "hello@adityaoutdoors.com",
-  phone: "+91 96000 38138",
+  email: "prasadcvs@adityaoutdoors.com",
+  phone: "+91 99800 48111",
   hqAddress: "Yeshwanthpur Suburb II Stage, Peenya 1st Stage, Bengaluru",
   plantAddress: "Yeshwanthpur Suburb II Stage, Peenya 1st Stage, Bengaluru",
   hours: "Monday – Saturday, 09:30 – 19:00 IST",
