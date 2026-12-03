@@ -5,8 +5,22 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { AnimatePresence, motion } from "framer-motion";
-import { CheckCircle2 } from "lucide-react";
+import {
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Minus,
+  Plus,
+} from "lucide-react";
 import { HOW_WE_WORK_STEPS } from "@/lib/homepage-data";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -39,13 +53,67 @@ const STEP_IMAGES = [
 
 const TOTAL_STEPS = HOW_WE_WORK_STEPS.length;
 
+function getWrappedArcOffset(index: number, activeIndex: number, total: number): number {
+  let diff = index - activeIndex;
+  if (diff > total / 2) diff -= total;
+  if (diff < -total / 2) diff += total;
+  return diff;
+}
+
 export function ProcessCircularSplitRoll() {
   const sectionRef = React.useRef<HTMLElement>(null);
+  const arcStageRef = React.useRef<HTMLDivElement>(null);
   const progressBarRef = React.useRef<HTMLDivElement>(null);
   const scrollTriggerRef = React.useRef<ScrollTrigger | null>(null);
   const isPinnedRef = React.useRef(false);
   const lastActivityRef = React.useRef<number>(0);
+  const dragStartXRef = React.useRef<number | null>(null);
+
   const [activeIndex, setActiveIndex] = React.useState(0);
+  const [popupOpen, setPopupOpen] = React.useState(false);
+  const [zoomScale, setZoomScale] = React.useState(1);
+  const [arcMetrics, setArcMetrics] = React.useState({
+    cardW: 320,
+    cardH: 256,
+    spreadX: 165,
+    curveDrop: 36,
+    tiltDeg: 13,
+  });
+
+  React.useEffect(() => {
+    const updateMetrics = () => {
+      const w = arcStageRef.current?.clientWidth ?? window.innerWidth;
+      if (w < 460) {
+        setArcMetrics({
+          cardW: 205,
+          cardH: 164,
+          spreadX: 98,
+          curveDrop: 24,
+          tiltDeg: 11,
+        });
+      } else if (w < 680) {
+        setArcMetrics({
+          cardW: 260,
+          cardH: 208,
+          spreadX: 132,
+          curveDrop: 30,
+          tiltDeg: 12,
+        });
+      } else {
+        setArcMetrics({
+          cardW: 320,
+          cardH: 256,
+          spreadX: 165,
+          curveDrop: 36,
+          tiltDeg: 13,
+        });
+      }
+    };
+
+    updateMetrics();
+    window.addEventListener("resize", updateMetrics);
+    return () => window.removeEventListener("resize", updateMetrics);
+  }, []);
 
   React.useEffect(() => {
     const section = sectionRef.current;
@@ -88,7 +156,6 @@ export function ProcessCircularSplitRoll() {
       });
     }, section);
 
-    // Clamp harsh wheel bursts while pinned so rapid scrolling still locks & reveals each step cleanly
     const handleWheel = (e: WheelEvent) => {
       const st = scrollTriggerRef.current;
       if (!st || !isPinnedRef.current) return;
@@ -98,12 +165,10 @@ export function ProcessCircularSplitRoll() {
       const scrollingDown = e.deltaY > 0;
       const scrollingUp = e.deltaY < 0;
 
-      // Allow clean exit at the very top or bottom boundaries of the pin
       if ((scrollingDown && progress >= 0.985) || (scrollingUp && progress <= 0.015)) {
         return;
       }
 
-      // Clamp harsh scroll deltas (> 120px) so steps 01..06 reveal sequentially instead of jumping past
       if (Math.abs(e.deltaY) > 120) {
         e.preventDefault();
         const clamped = Math.sign(e.deltaY) * 120;
@@ -119,7 +184,6 @@ export function ProcessCircularSplitRoll() {
     window.addEventListener("touchmove", handleUserActivity, { passive: true });
     window.addEventListener("keydown", handleUserActivity, { passive: true });
 
-    // If user is not scrolling while inside the locked section, automatically scroll to next step after 5s
     const autoScrollInterval = window.setInterval(() => {
       const prefersReduced = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
@@ -142,7 +206,6 @@ export function ProcessCircularSplitRoll() {
           return prev;
         });
       } else if (window.innerWidth < 1024) {
-        // Mobile/tablet fallback: auto-cycle every 5s when in viewport
         const rect = section.getBoundingClientRect();
         const inView = rect.top < window.innerHeight * 0.75 && rect.bottom > 120;
         if (inView) {
@@ -164,9 +227,32 @@ export function ProcessCircularSplitRoll() {
     };
   }, []);
 
-  const currentStep = HOW_WE_WORK_STEPS[activeIndex];
-  const currentImage = STEP_IMAGES[activeIndex];
-  const dialRotation = -activeIndex * 60;
+  React.useEffect(() => {
+    lastActivityRef.current = Date.now();
+  }, [activeIndex]);
+
+  const selectStep = React.useCallback((targetIdx: number) => {
+    const normalized = ((targetIdx % TOTAL_STEPS) + TOTAL_STEPS) % TOTAL_STEPS;
+    setActiveIndex(normalized);
+    setZoomScale(1);
+
+    if (progressBarRef.current) {
+      progressBarRef.current.style.transform = `scaleX(${Math.max(
+        1 / TOTAL_STEPS,
+        (normalized + 1) / TOTAL_STEPS
+      )})`;
+    }
+
+    const st = scrollTriggerRef.current;
+    if (st && isPinnedRef.current) {
+      const targetProgress = (normalized + 0.15) / TOTAL_STEPS;
+      const targetY = st.start + targetProgress * (st.end - st.start);
+      window.scrollTo({ top: targetY, behavior: "smooth" });
+    }
+  }, []);
+
+  const currentStep = HOW_WE_WORK_STEPS[activeIndex] ?? HOW_WE_WORK_STEPS[0];
+  const currentImage = STEP_IMAGES[activeIndex] ?? STEP_IMAGES[0];
 
   return (
     <section
@@ -174,91 +260,156 @@ export function ProcessCircularSplitRoll() {
       className="bg-[#F5EFE3] min-h-[100dvh] w-full flex flex-col justify-center pt-16 pb-8 sm:pt-20 sm:pb-10 lg:pt-24 lg:pb-12 border-b border-[#E8E0D4] overflow-hidden"
     >
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-10 lg:px-14 flex-1 flex flex-col justify-center">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-16 items-center">
-          {/* Left: Enlarged Circular Split Roll Visual */}
-          <div className="lg:col-span-6 flex items-center justify-center">
-            <div className="relative h-[240px] w-[240px] sm:h-[380px] sm:w-[380px] lg:h-[560px] lg:w-[560px] flex items-center justify-center">
-              {/* Rotating Outer Precision SVG Dial */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-14 items-center">
+          {/* Left: Curved Arc Image Carousel Animation */}
+          <div className="lg:col-span-6 flex flex-col items-center justify-center">
+            <div
+              ref={arcStageRef}
+              onPointerDown={(e) => {
+                dragStartXRef.current = e.clientX;
+              }}
+              onPointerUp={(e) => {
+                if (dragStartXRef.current === null) return;
+                const dx = e.clientX - dragStartXRef.current;
+                dragStartXRef.current = null;
+                if (dx < -35) selectStep(activeIndex + 1);
+                if (dx > 35) selectStep(activeIndex - 1);
+              }}
+              className="relative w-full h-[310px] sm:h-[390px] lg:h-[470px] flex items-center justify-center select-none touch-pan-y cursor-grab active:cursor-grabbing"
+            >
+              {/* Subtle Curved Arc Trajectory Guide */}
               <svg
-                viewBox="0 0 400 400"
+                viewBox="0 0 680 220"
                 aria-hidden="true"
-                style={{ transform: `rotate(${dialRotation}deg)` }}
-                className="absolute inset-0 h-full w-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                className="pointer-events-none absolute bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 w-[96%] max-w-[660px] opacity-70"
               >
-                <circle
-                  cx="200"
-                  cy="200"
-                  r="190"
+                <path
+                  d="M 20 190 Q 340 -20 660 190"
                   fill="none"
                   stroke="#D9CFC0"
                   strokeWidth="1.5"
                   strokeDasharray="6 6"
                 />
-                <circle
-                  cx="200"
-                  cy="200"
-                  r="190"
-                  fill="none"
-                  stroke="#D97732"
-                  strokeWidth="3.5"
-                  strokeDasharray="199 1000"
-                  strokeLinecap="round"
-                />
               </svg>
 
-              {/* Circular Split Roll Image Container */}
-              <div className="relative h-[210px] w-[210px] sm:h-[340px] sm:w-[340px] lg:h-[500px] lg:w-[500px] rounded-full overflow-hidden bg-[#24231F] shadow-2xl">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={currentStep.number}
-                    initial={{ rotate: -14, scale: 0.94, filter: "grayscale(85%)" }}
-                    animate={{ rotate: 0, scale: 1, filter: "grayscale(0%)" }}
-                    exit={{ rotate: 14, scale: 0.94 }}
-                    transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                    className="relative h-full w-full"
+              {STEP_IMAGES.map((img, idx) => {
+                const offset = getWrappedArcOffset(idx, activeIndex, TOTAL_STEPS);
+                const absOffset = Math.abs(offset);
+                const isCenter = offset === 0;
+                const isVisible = absOffset <= 2;
+
+                // Circular convex curved arc positioning
+                const x = offset * arcMetrics.spreadX;
+                const y = offset * offset * arcMetrics.curveDrop - (isCenter ? 22 : 12);
+                const rotateZ = offset * arcMetrics.tiltDeg;
+                const scale = isCenter
+                  ? 1
+                  : Math.max(0.68, 1 - absOffset * 0.14);
+                const opacity = !isVisible
+                  ? 0
+                  : isCenter
+                  ? 1
+                  : absOffset === 1
+                  ? 0.88
+                  : 0.62;
+                const zIndex = 30 - absOffset * 8;
+
+                return (
+                  <motion.button
+                    key={img.src}
+                    type="button"
+                    onClick={() => {
+                      if (isCenter) {
+                        setZoomScale(1);
+                        setPopupOpen(true);
+                      } else {
+                        selectStep(idx);
+                      }
+                    }}
+                    aria-label={`${HOW_WE_WORK_STEPS[idx]?.title ?? "Stage"} — ${
+                      isCenter ? "Click to zoom stage visual" : "Focus stage in curved arc carousel"
+                    }`}
+                    initial={false}
+                    animate={{
+                      x,
+                      y,
+                      rotate: rotateZ,
+                      scale,
+                      opacity,
+                    }}
+                    transition={{
+                      type: "spring",
+                      stiffness: 230,
+                      damping: 26,
+                      mass: 0.9,
+                    }}
+                    style={{
+                      width: `${arcMetrics.cardW}px`,
+                      height: `${arcMetrics.cardH}px`,
+                      zIndex,
+                    }}
+                    className={cn(
+                      "group absolute overflow-hidden bg-[#24231F] shadow-2xl border transition-colors duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#D97732]",
+                      isCenter
+                        ? "border-[#D97732] ring-1 ring-[#D97732]/30"
+                        : "border-[#E8E0D4]/90 hover:border-[#D97732]/70",
+                      !isVisible && "pointer-events-none"
+                    )}
                   >
-                    {/* Left Split Semicircle Roll */}
-                    <motion.div
-                      initial={{ y: "-100%" }}
-                      animate={{ y: "0%" }}
-                      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                      style={{ clipPath: "inset(0 50% 0 0)" }}
-                      className="absolute inset-0"
-                    >
-                      <Image
-                        src={currentImage.src}
-                        alt={currentImage.alt}
-                        fill
-                        sizes="(max-width: 640px) 280px, (max-width: 1024px) 390px, 500px"
-                        className="object-cover"
-                      />
-                    </motion.div>
-
-                    {/* Right Split Semicircle Roll (Opposite Direction) */}
-                    <motion.div
-                      initial={{ y: "100%" }}
-                      animate={{ y: "0%" }}
-                      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                      style={{ clipPath: "inset(0 0 0 50%)" }}
-                      className="absolute inset-0"
-                    >
-                      <Image
-                        src={currentImage.src}
-                        alt={currentImage.alt}
-                        fill
-                        sizes="(max-width: 640px) 280px, (max-width: 1024px) 390px, 500px"
-                        className="object-cover"
-                      />
-                    </motion.div>
-
-                    {/* Hairline Center Split Seam */}
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-y-0 left-1/2 w-[1.5px] -translate-x-1/2 bg-[#FFFAF0]/60"
+                    <Image
+                      src={img.src}
+                      alt={img.alt}
+                      fill
+                      sizes="(max-width: 640px) 260px, 340px"
+                      draggable={false}
+                      className={cn(
+                        "object-cover transition-transform duration-700 ease-out",
+                        isCenter
+                          ? "scale-100 group-hover:scale-105"
+                          : "brightness-[0.82] saturate-[0.8]"
+                      )}
                     />
-                  </motion.div>
-                </AnimatePresence>
+                  </motion.button>
+                );
+              })}
+            </div>
+
+            {/* Curved Arc Carousel Navigation Controls */}
+            <div className="mt-3 flex items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => selectStep(activeIndex - 1)}
+                aria-label="Previous workflow stage in curved arc"
+                className="inline-flex h-10 w-10 items-center justify-center border border-[#E8E0D4] bg-[#FFFFFF] text-[#20201D] hover:border-[#D97732] hover:text-[#D97732] transition-colors cursor-pointer"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+
+              <div className="flex items-center gap-1.5 px-2">
+                {HOW_WE_WORK_STEPS.map((step, idx) => (
+                  <button
+                    key={step.number}
+                    type="button"
+                    onClick={() => selectStep(idx)}
+                    aria-label={`Select stage ${step.number}: ${step.title}`}
+                    className={cn(
+                      "h-2 transition-all duration-300 cursor-pointer",
+                      idx === activeIndex
+                        ? "w-7 bg-[#D97732]"
+                        : "w-2 bg-[#D9CFC0] hover:bg-[#D97732]/60"
+                    )}
+                  />
+                ))}
               </div>
+
+              <button
+                type="button"
+                onClick={() => selectStep(activeIndex + 1)}
+                aria-label="Next workflow stage in curved arc"
+                className="inline-flex h-10 w-10 items-center justify-center border border-[#E8E0D4] bg-[#FFFFFF] text-[#20201D] hover:border-[#D97732] hover:text-[#D97732] transition-colors cursor-pointer"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
             </div>
           </div>
 
@@ -316,6 +467,95 @@ export function ProcessCircularSplitRoll() {
           </div>
         </div>
       </div>
+
+      {/* Full Image Popup Modal with Minus / Plus Zoom */}
+      <Dialog
+        open={popupOpen}
+        onOpenChange={(open) => {
+          setPopupOpen(open);
+          if (!open) setZoomScale(1);
+        }}
+      >
+        <DialogContent className="max-w-4xl p-0 overflow-hidden bg-[#FFFAF0]">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E8E0D4] bg-[#FFFFFF] px-5 py-4 pr-14">
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge variant="accent">Stage {currentStep.number} / 06</Badge>
+              <Badge variant="outline">{currentStep.deliverable}</Badge>
+            </div>
+
+            <div className="inline-flex items-center border border-[#E8E0D4] bg-[#FFFAF0]">
+              <button
+                type="button"
+                onClick={() =>
+                  setZoomScale((z) => Math.max(0.75, Number((z - 0.25).toFixed(2))))
+                }
+                aria-label="Zoom out image (minus)"
+                className="inline-flex h-8 w-8 items-center justify-center text-[#20201D] hover:text-[#D97732] transition-colors cursor-pointer"
+              >
+                <Minus className="h-3.5 w-3.5" />
+              </button>
+              <span className="px-2 text-[11px] font-semibold text-[#69665F] tabular-nums">
+                {Math.round(zoomScale * 100)}%
+              </span>
+              <button
+                type="button"
+                onClick={() =>
+                  setZoomScale((z) => Math.min(2, Number((z + 0.25).toFixed(2))))
+                }
+                aria-label="Zoom in image (plus)"
+                className="inline-flex h-8 w-8 items-center justify-center text-[#20201D] hover:text-[#D97732] transition-colors cursor-pointer"
+              >
+                <Plus className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          </div>
+
+          <div className="relative flex items-center justify-center bg-[#24231F] min-h-[280px] h-[48vh] sm:h-[54vh] overflow-hidden p-3">
+            <div
+              className="relative w-full h-full flex items-center justify-center transition-transform duration-300 ease-out"
+              style={{ transform: `scale(${zoomScale})` }}
+            >
+              <Image
+                src={currentImage.src}
+                alt={currentImage.alt}
+                fill
+                sizes="(max-width: 900px) 92vw, 840px"
+                className="object-contain"
+              />
+            </div>
+          </div>
+
+          <div className="p-5 sm:p-6 space-y-4">
+            <div>
+              <DialogTitle className="editorial-h3 text-[#20201D]">
+                {currentStep.title}
+              </DialogTitle>
+              <DialogDescription className="text-sm text-[#69665F] mt-1.5 leading-relaxed">
+                {currentStep.detailedNote}
+              </DialogDescription>
+            </div>
+
+            <div className="flex items-center justify-between gap-3 pt-3 border-t border-[#E8E0D4]">
+              <button
+                type="button"
+                onClick={() => selectStep(activeIndex - 1)}
+                className="inline-flex items-center gap-1.5 border border-[#E8E0D4] bg-[#FFFFFF] px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#20201D] hover:border-[#D97732] hover:text-[#D97732] transition-colors cursor-pointer"
+              >
+                <ChevronLeft className="h-4 w-4" />
+                Prev Stage
+              </button>
+              <button
+                type="button"
+                onClick={() => selectStep(activeIndex + 1)}
+                className="inline-flex items-center gap-1.5 border border-[#E8E0D4] bg-[#FFFFFF] px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#20201D] hover:border-[#D97732] hover:text-[#D97732] transition-colors cursor-pointer"
+              >
+                Next Stage
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </section>
   );
 }
