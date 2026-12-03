@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import dynamic from "next/dynamic";
+import Image from "next/image";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -33,14 +33,6 @@ import {
 import { GsapTextReveal } from "@/components/motion/GsapReveals";
 import { TiltCard3D } from "@/components/motion/TiltCard3D";
 import { cn } from "@/lib/utils";
-
-const WireframeGlobeCanvas = dynamic(
-  () =>
-    import("@/components/three/WireframeGlobeCanvas").then(
-      (mod) => mod.WireframeGlobeCanvas
-    ),
-  { ssr: false }
-);
 
 const WHATSAPP_NUMBER = "919980048111";
 
@@ -416,11 +408,26 @@ export function ContactExperienceClient() {
                 </p>
               </div>
 
-              {/* Enlarged Animated Wireframe Globe */}
+              {/* Rotating Golden Wireframe World Map */}
               <div className="flex flex-1 items-center justify-center py-2">
-                <div className="h-[280px] w-[280px] sm:h-[320px] sm:w-[320px] lg:h-[330px] lg:w-[330px]">
-                  <WireframeGlobeCanvas className="h-full w-full" />
-                </div>
+                <motion.div
+                  animate={{ rotate: 360 }}
+                  transition={{
+                    repeat: Infinity,
+                    duration: 36,
+                    ease: "linear",
+                  }}
+                  className="relative h-[280px] w-[280px] sm:h-[330px] sm:w-[330px] lg:h-[360px] lg:w-[360px] will-change-transform"
+                >
+                  <Image
+                    src="/images/contact-world-globe.jpg"
+                    alt="Aditya Outdoors global geometric world globe"
+                    fill
+                    sizes="(max-width: 640px) 280px, (max-width: 1024px) 330px, 360px"
+                    priority
+                    className="object-contain scale-[1.34] mix-blend-multiply select-none"
+                  />
+                </motion.div>
               </div>
 
               {/* Four Contact Links */}
