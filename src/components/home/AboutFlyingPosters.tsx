@@ -7,23 +7,23 @@ import { cn } from "@/lib/utils";
 const FLYING_POSTERS = [
   {
     src: "/images/projects/renault/renault-branding-17.jpeg",
-    alt: "Aditya Outdoors precision graphic printing and architectural interior finishing",
-    label: "Studio & Strategy",
+    alt: "Renault Duster — Corporate Office Launch",
+    label: "Renault Duster — Corporate Office Launch",
   },
   {
     src: "/images/projects/real-estate/whatsapp-image-2026-07-07-at-1-44-11-pm-1.jpeg",
-    alt: "Large-format outdoor hoarding structure along urban corridor",
-    label: "Outdoor Media",
+    alt: "Outdoor Branding & Large-Format Fabrication",
+    label: "Outdoor Branding & Large-Format Fabrication",
   },
   {
     src: "/images/projects/corporate-events/corporate-events-12.jpeg",
-    alt: "Experiential corporate brand event production and spatial lighting",
-    label: "Brand Activations",
+    alt: "Corporate Events & Conferences II",
+    label: "Corporate Events & Conferences II",
   },
   {
     src: "/images/projects/euro-grip/eurogrip-stall-1.png",
-    alt: "Custom exhibition pavilion crafted in metal, timber, and illuminated vinyl",
-    label: "Pan-India Execution",
+    alt: "Eurogrip — Tyre Brand Experience",
+    label: "Eurogrip — Tyre Brand Experience",
   },
 ];
 

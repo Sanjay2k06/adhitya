@@ -22,44 +22,44 @@ const ATL_ITEMS = [
   {
     title: "Hoardings & Billboards",
     description:
-      "High-visibility outdoor display structures across arterial roads and urban corridors.",
+      "Site hoardings, façade wraps and architectural-scale branding for real estate and commercial projects.",
     image: "/images/projects/real-estate/whatsapp-image-2026-07-07-at-1-44-11-pm-1.jpeg",
-    imageAlt: "Illuminated outdoor real estate hoarding along metropolitan corridor",
+    imageAlt: "Outdoor Branding & Large-Format Fabrication",
   },
   {
     title: "Unipoles & Large Formats",
     description:
-      "Elevated large-format steel structures built to command highway and skyline attention.",
+      "3D illuminated signage and storefront branding across retail, hospitality and F&B categories.",
     image: "/images/projects/3d-signages/ramaiah-hospital-1.jpeg",
-    imageAlt: "Elevated structural steel frame and 3D rooftop signage for Ramaiah Hospital",
+    imageAlt: "Signage Solutions — Ramaiah Hospital",
   },
   {
     title: "Transit Advertising",
     description:
-      "Airport concourses, metro corridors, and transit branding reaching audiences on the move.",
+      "Full vehicle wraps and mobile studio units — brand visibility that travels with the business.",
     image: "/images/projects/vehicle-branding/renault-bus-4.jpeg",
-    imageAlt: "Full-body commercial fleet transit vinyl wrap for Renault",
+    imageAlt: "Fleet & Vehicle Branding",
   },
   {
     title: "Building Wraps & Facades",
     description:
-      "Architectural-scale exterior wraps and commercial facade branding across key districts.",
+      "Site hoardings, façade wraps and architectural-scale branding for real estate and commercial projects.",
     image: "/images/projects/dnd/dnd.png",
-    imageAlt: "Architectural glass elevation building wrap for DivyaSree Neighbourhood District",
+    imageAlt: "Outdoor Branding & Large-Format Fabrication",
   },
   {
     title: "Mall & Commercial Branding",
     description:
-      "Atrium drops, glazing graphics, and commercial destination branding in high-footfall hubs.",
+      "Entrance structures and storefront branding for premium retail environments.",
     image: "/images/projects/neelkanth-gold-diamonds/neelkanth-1.jpeg",
-    imageAlt: "Grand commercial entrance arch branding for Neelkanth Gold & Diamonds",
+    imageAlt: "Exhibition, Fabrication & Retail Branding",
   },
   {
     title: "Large-Format Printing",
     description:
-      "Colour-accurate UV, solvent, and eco-solvent print output produced in-house at scale.",
+      "Large-format wall murals, reception branding and workstation graphics for brand launches.",
     image: "/images/projects/renault/renault-branding-17.jpeg",
-    imageAlt: "Large-format wall graphic printing and environmental finishing",
+    imageAlt: "Renault Duster — Corporate Office Launch",
   },
 ];
 
@@ -67,44 +67,44 @@ const BTL_ITEMS = [
   {
     title: "Retail & In-Store Branding",
     description:
-      "Storefront transformations, spatial graphics, and tactile retail brand environments.",
+      "3D illuminated signage and storefront branding across retail, hospitality and F&B categories.",
     image: "/images/projects/3d-signages/tasva.png",
-    imageAlt: "Flagship luxury retail storefront elevation and illuminated 3D signage for Tasva",
+    imageAlt: "Signage Solutions — Tasva Flagship",
   },
   {
     title: "POS Displays & Standees",
     description:
-      "Precision point-of-sale totems, counter units, and modular display standees.",
+      "In-office and in-shop brand environments built for a leading two-wheeler tyre specialist.",
     image: "/images/projects/euro-grip/eurogrip-in-shop.png",
-    imageAlt: "Precision fabricated point-of-sale tyre rack and retail display for Eurogrip",
+    imageAlt: "Eurogrip — Tyre Brand Experience",
   },
   {
     title: "Mall Activations & Promotions",
     description:
-      "Interactive atrium activations and on-ground pop-ups engineered for engagement.",
+      "Dealership-led on-ground activation — entrance branding, customer lounges and display zones.",
     image: "/images/projects/car-mela/car-mela-1.jpeg",
-    imageAlt: "On-ground automotive MSME Car Mela pavilion and customer activation lounge",
+    imageAlt: "Maruti Suzuki — Car Mela",
   },
   {
     title: "Exhibition & Event Branding",
     description:
-      "Bespoke exhibition pavilions, stage production, and delegate environments.",
+      "Traditional and contemporary décor elements crafted for award nights and delegate experiences.",
     image: "/images/projects/corporate-events/corporate-events-12.jpeg",
-    imageAlt: "Corporate convention corridor and thematic event staging installation",
+    imageAlt: "Corporate Events & Conferences II",
   },
   {
     title: "Custom Fabrication",
     description:
-      "Bespoke metal, timber, acrylic, and composite builds crafted inside our workshop.",
+      "In-office and in-shop brand environments built for a leading two-wheeler tyre specialist.",
     image: "/images/projects/euro-grip/eurogrip-stall-1.png",
-    imageAlt: "Custom fabricated exhibition booth and illuminated structural finishing",
+    imageAlt: "Eurogrip — Tyre Brand Experience",
   },
   {
     title: "Promotional Display Materials",
     description:
-      "Campaign collateral, kiosk kits, and portable display systems for multi-city rollouts.",
+      "In-office and in-shop brand environments and illuminated dealer signage for retail visibility.",
     image: "/images/projects/glow-sign-boards/eurogrip-gsb-6.jpeg",
-    imageAlt: "Illuminated retail dealer glow sign board and outdoor promotional display",
+    imageAlt: "Eurogrip — Tyre Brand Experience",
   },
 ];
 

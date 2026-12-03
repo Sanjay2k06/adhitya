@@ -71,7 +71,7 @@ export function HeroScrollRevealImage() {
         <Image
           ref={imgRef}
           src="/images/projects/3d-signages/tasva.png"
-          alt="Illuminated 3D architectural flagship signage for Tasva executed by Aditya Outdoors"
+          alt="Signage Solutions — 3D illuminated signage and storefront branding across retail, hospitality and F&B categories"
           fill
           sizes="100vw"
           priority

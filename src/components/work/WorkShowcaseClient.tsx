@@ -29,86 +29,86 @@ export interface WorkPortfolioItem {
 const ZOOM_PICTURES: WorkPortfolioItem[] = [
   {
     id: "tasva-flagship",
-    category: "Retail & 3D Signage",
+    category: "Portfolio · Signage",
     folderSlug: "3d-signages",
-    title: "Tasva — Flagship Illuminated Storefront",
+    title: "Signage Solutions",
     description:
-      "Warm architectural facade cladding paired with precision-illuminated 3D dimensional channel lettering.",
+      "3D illuminated signage and storefront branding across retail, hospitality and F&B categories.",
     image: "/images/projects/3d-signages/tasva.png",
-    imageAlt: "Tasva flagship luxury storefront illuminated signage",
+    imageAlt: "Signage Solutions — Tasva 3D illuminated storefront branding",
     positionClass:
       "relative w-[54vw] h-[34vw] sm:w-[34vw] sm:h-[22vw] lg:w-[26vw] lg:h-[17vw]",
     isCenter: true,
   },
   {
     id: "renault-duster-launch",
-    category: "Automotive",
+    category: "Automotive · Dealership Branding",
     folderSlug: "renault",
     title: "Renault Duster — Corporate Office Launch",
     description:
-      "Large-format wall murals, reception branding and acoustic lounge graphics for the Duster relaunch.",
+      "Large-format wall murals, reception branding and workstation graphics for the Duster relaunch.",
     image: "/images/projects/renault/renault-branding-17.jpeg",
-    imageAlt: "Renault Duster corporate lounge wall graphic installation",
+    imageAlt: "Renault Duster — Corporate Office Launch",
     positionClass:
       "relative -top-[27vh] sm:-top-[29vh] left-[6vw] sm:left-[5vw] w-[42vw] h-[27vw] sm:w-[34vw] sm:h-[23vw] lg:w-[32vw] lg:h-[20vw]",
   },
   {
     id: "namma-adigas-signage",
-    category: "3D Illuminated Signage",
+    category: "Portfolio · Signage",
     folderSlug: "3d-signages",
-    title: "Namma Adiga's — Facade Lettering",
+    title: "Signage Solutions",
     description:
-      "Custom routed and weather-sealed exterior brand elevation crafted in-house.",
+      "3D illuminated signage and storefront branding across retail, hospitality and F&B categories.",
     image: "/images/projects/3d-signages/namma-adigas-1.jpeg",
-    imageAlt: "Namma Adiga's vertical 3D illuminated facade signage",
+    imageAlt: "Signage Solutions — Namma Adiga's 3D illuminated storefront branding",
     positionClass:
       "relative -top-[8vh] sm:-top-[10vh] -left-[34vw] sm:-left-[27vw] lg:-left-[24vw] w-[26vw] h-[35vw] sm:w-[20vw] sm:h-[27vw] lg:w-[17vw] lg:h-[23vw]",
   },
   {
     id: "dnd-facade-wrap",
-    category: "Signage & Outdoor",
+    category: "Portfolio · Outdoor",
     folderSlug: "dnd",
-    title: "DND — Full Facade & Architectural Wraps",
+    title: "Outdoor Branding & Large-Format Fabrication",
     description:
-      "Site hoardings, glass facade wraps and architectural branding for DivyaSree Neighbourhood District.",
+      "Site hoardings, façade wraps and architectural-scale branding for real estate and commercial projects.",
     image: "/images/projects/dnd/dnd.png",
-    imageAlt: "DivyaSree Neighbourhood District multi-bay glass facade wrap",
+    imageAlt: "Outdoor Branding & Large-Format Fabrication",
     positionClass:
       "relative left-[35vw] sm:left-[29vw] lg:left-[26vw] w-[32vw] h-[24vw] sm:w-[25vw] sm:h-[18vw] lg:w-[23vw] lg:h-[17vw]",
   },
   {
     id: "maruti-suzuki-car-mela",
-    category: "Automotive Activation",
+    category: "Automotive · Dealer Activation",
     folderSlug: "car-mela",
-    title: "Maruti Suzuki — MSME Car Mela",
+    title: "Maruti Suzuki — Car Mela",
     description:
-      "Dealership-led on-ground activation with entrance branding, customer lounges and display zones.",
+      "Dealership-led on-ground activation — entrance branding, customer lounges and display zones.",
     image: "/images/projects/car-mela/car-mela-1.jpeg",
-    imageAlt: "Maruti Suzuki MSME Car Mela outdoor activation pavilion",
+    imageAlt: "Maruti Suzuki — Car Mela",
     positionClass:
       "relative top-[26vh] sm:top-[27.5vh] left-[5vw] w-[38vw] h-[27vw] sm:w-[24vw] sm:h-[17vw] lg:w-[20vw] lg:h-[14vw]",
   },
   {
     id: "corporate-events-staging",
-    category: "Corporate Events",
+    category: "Portfolio · Corporate",
     folderSlug: "corporate-events",
-    title: "Corporate Events & Convention Staging",
+    title: "Corporate Events & Conferences II",
     description:
-      "Stage production, thematic corridors and premium décor for large-scale corporate gatherings.",
+      "Traditional and contemporary décor elements crafted for award nights and delegate experiences.",
     image: "/images/projects/corporate-events/corporate-events-12.jpeg",
-    imageAlt: "Corporate summit promenade and thematic venue staging",
+    imageAlt: "Corporate Events & Conferences II",
     positionClass:
       "relative top-[25vh] sm:top-[27.5vh] -left-[29vw] sm:-left-[24vw] lg:-left-[22vw] w-[34vw] h-[22vw] sm:w-[28vw] sm:h-[18vw] lg:w-[26vw] lg:h-[15vw]",
   },
   {
     id: "fleet-vehicle-branding",
-    category: "Transit Media",
+    category: "Automotive · Fleet Branding",
     folderSlug: "vehicle-branding",
-    title: "Fleet & Vehicle Transit Branding",
+    title: "Fleet & Vehicle Branding",
     description:
-      "Full-body commercial coach and roadshow vehicle wraps engineered for pan-India visibility.",
+      "Full vehicle wraps and mobile studio units — brand visibility that travels with the business.",
     image: "/images/projects/vehicle-branding/renault-bus-4.jpeg",
-    imageAlt: "Full-body commercial fleet transit bus wrap for Renault",
+    imageAlt: "Fleet & Vehicle Branding",
     positionClass:
       "relative top-[23vh] sm:top-[23vh] left-[32vw] sm:left-[26vw] lg:left-[24vw] w-[26vw] h-[19vw] sm:w-[19vw] sm:h-[14vw] lg:w-[16vw] lg:h-[12vw]",
   },

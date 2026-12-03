@@ -11,42 +11,42 @@ const SECTOR_SLIDES = [
   {
     sector: CLIENT_SECTORS[0],
     image: "/images/projects/renault/renault-branding-17.jpeg",
-    imageAlt: "Automotive & EV Mobility outdoor and showroom installations for Renault",
+    imageAlt: "Renault Duster — Corporate Office Launch",
   },
   {
     sector: CLIENT_SECTORS[1],
     image: "/images/projects/vehicle-branding/renault-bus-4.jpeg",
-    imageAlt: "Transit & Fleet Mobility full-body branded vehicle wraps",
+    imageAlt: "Fleet & Vehicle Branding",
   },
   {
     sector: CLIENT_SECTORS[2],
     image: "/images/projects/3d-signages/tasva.png",
-    imageAlt: "Luxury Retail & Flagship Fashion architectural storefront branding for Tasva",
+    imageAlt: "Signage Solutions — Tasva Flagship",
   },
   {
     sector: CLIENT_SECTORS[3],
     image: "/images/projects/real-estate/whatsapp-image-2026-07-07-at-1-44-11-pm-1.jpeg",
-    imageAlt: "Real Estate & Civic Districts large-format perimeter site branding",
+    imageAlt: "Outdoor Branding & Large-Format Fabrication",
   },
   {
     sector: CLIENT_SECTORS[4],
     image: "/images/projects/dnd/dnd.png",
-    imageAlt: "Technology & Commercial District architectural facade wrap for DivyaSree DND",
+    imageAlt: "Outdoor Branding & Large-Format Fabrication — DND",
   },
   {
     sector: CLIENT_SECTORS[5],
     image: "/images/projects/medplus-installation-pictures/04-project-completed.jpg",
-    imageAlt: "Healthcare & Pharmacy Pan-India multi-branch signage rollout for MedPlus",
+    imageAlt: "MedPlus — Store Signage’s",
   },
   {
     sector: CLIENT_SECTORS[6],
     image: "/images/projects/corporate-events/corporate-events-12.jpeg",
-    imageAlt: "Corporate & Cultural Venues thematic event corridor staging",
+    imageAlt: "Corporate Events & Conferences II",
   },
   {
     sector: CLIENT_SECTORS[7],
     image: "/images/projects/car-mela/car-mela-1.jpeg",
-    imageAlt: "Banking, Financial & MSME Carnival experiential trade pavilion",
+    imageAlt: "Maruti Suzuki — Car Mela",
   },
 ];
 

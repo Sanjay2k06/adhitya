@@ -53,7 +53,8 @@ export const HOME_CAPABILITIES: CapabilityCardData[] = [
     title: "PRINTING",
     href: "/services#atl",
     image: "/images/projects/renault/renault-branding-17.jpeg",
-    imageAlt: "Large-format wall graphic printing and acoustic lounge installation for Renault",
+    imageAlt:
+      "Renault Duster — Corporate Office Launch: Large-format wall murals, reception branding and workstation graphics for the Duster relaunch",
     revealDirection: "vertical",
   },
   {
@@ -61,7 +62,8 @@ export const HOME_CAPABILITIES: CapabilityCardData[] = [
     title: "INSTALLATION",
     href: "/services#btl",
     image: "/images/projects/3d-signages/ramaiah-hospital-1.jpeg",
-    imageAlt: "Structural steel rigging and 3D rooftop signage installation for Ramaiah Hospital",
+    imageAlt:
+      "Signage Solutions — 3D illuminated signage and storefront branding across retail, hospitality and F&B categories",
     revealDirection: "horizontal",
   },
   {
@@ -69,7 +71,8 @@ export const HOME_CAPABILITIES: CapabilityCardData[] = [
     title: "TRANSIT",
     href: "/services#atl",
     image: "/images/projects/vehicle-branding/renault-bus-4.jpeg",
-    imageAlt: "Full-body commercial fleet transit vinyl wrap for Renault",
+    imageAlt:
+      "Fleet & Vehicle Branding — Full vehicle wraps and mobile studio units",
     revealDirection: "vertical",
   },
   {
@@ -77,7 +80,8 @@ export const HOME_CAPABILITIES: CapabilityCardData[] = [
     title: "RETAIL",
     href: "/services#btl",
     image: "/images/projects/3d-signages/tasva.png",
-    imageAlt: "Flagship illuminated retail storefront architecture and 3D lettering for Tasva",
+    imageAlt:
+      "Signage Solutions — 3D illuminated signage and storefront branding",
     revealDirection: "horizontal",
   },
 ];
@@ -132,34 +136,38 @@ export const IN_HOUSE_MACHINERY: MachineryCategoryData[] = [
   {
     id: "printing-lamination",
     label: "Printing & Lamination",
-    title: "Grand-Format UV & Roll-to-Roll Print Lab",
+    title: "Renault Duster — Corporate Office Launch",
     specBadge: "3.2m Flatbed & 5m UV Roll Systems",
     image: "/images/projects/renault/renault-branding-1.jpeg",
-    imageAlt: "High-resolution wide-format printed cafeteria wall graphic for Renault",
+    imageAlt:
+      "Renault Duster — Corporate Office Launch: Large-format wall murals, reception branding and workstation graphics for the Duster relaunch",
   },
   {
     id: "cutting-finishing",
     label: "Cutting & Finishing",
-    title: "Precision CNC Routing & Laser Cutting",
+    title: "Signage Solutions",
     specBadge: "5-Axis CNC Gantry & Fiber Laser",
     image: "/images/projects/3d-signages/swiggy-insta-mart.jpeg",
-    imageAlt: "Precision-routed 3D acrylic channel letters and backlit fascia for Swiggy Instamart",
+    imageAlt:
+      "Signage Solutions — 3D illuminated signage and storefront branding across retail, hospitality and F&B categories",
   },
   {
     id: "custom-fabrication",
     label: "Custom Fabrication",
-    title: "Structural Steel, Timber & Pavilion Assembly",
+    title: "Eurogrip — Tyre Brand Experience",
     specBadge: "10-Ton EOT Bay & Structural Assembly",
     image: "/images/projects/euro-grip/eurogrip-stall-1.png",
-    imageAlt: "Custom-fabricated modular exhibition pavilion and display stall for Eurogrip",
+    imageAlt:
+      "Eurogrip — Tyre Brand Experience: In-office and in-shop brand environments built for a leading two-wheeler tyre specialist",
   },
   {
     id: "quality-delivery",
     label: "Quality & Dry-Fit Assembly",
-    title: "Pre-Dispatch Dry-Fit & Finishing Inspection",
+    title: "MedPlus — Store Signage’s",
     specBadge: "100% Pre-Site Verification",
     image: "/images/projects/medplus-installation-pictures/04-project-completed.jpg",
-    imageAlt: "Verified post-installation signage quality inspection for MedPlus Pharmacy",
+    imageAlt:
+      "MedPlus — Store Signage’s: Illuminated 3D storefront signage with bilingual Kannada-English branding for round-the-clock visibility",
   },
 ];
 
@@ -218,37 +226,43 @@ export const ATL_SERVICES: ServiceTileData[] = [
   {
     title: "Hoardings & Billboards",
     image: "/images/projects/real-estate/whatsapp-image-2026-07-07-at-1-44-11-pm-1.jpeg",
-    imageAlt: "Large-format outdoor real estate site hoarding and perimeter branding",
+    imageAlt:
+      "Outdoor Branding & Large-Format Fabrication — Site hoardings, façade wraps and architectural-scale branding",
     href: "/services#atl",
   },
   {
     title: "Unipoles & Large Formats",
     image: "/images/projects/3d-signages/ramaiah-hospital-1.jpeg",
-    imageAlt: "Monumental steel sky-sign structure and elevated 3D lettering for Ramaiah Hospital",
+    imageAlt:
+      "Signage Solutions — 3D illuminated signage and storefront branding",
     href: "/services#atl",
   },
   {
     title: "Transit Advertising",
     image: "/images/projects/vehicle-branding/whatsapp-image-2026-07-07-at-1-50-41-pm.jpeg",
-    imageAlt: "Mobile campaign van transit wrap and roadshow vehicle branding",
+    imageAlt:
+      "Roadshows & Mobile Branding — Branded mobile units and custom-fabricated display vehicles",
     href: "/services#atl",
   },
   {
     title: "Building Wraps & Facades",
     image: "/images/projects/dnd/dnd.png",
-    imageAlt: "Full-elevation glass facade wrap for DivyaSree Neighbourhood District",
+    imageAlt:
+      "Outdoor Branding & Large-Format Fabrication — Façade wraps and architectural-scale branding",
     href: "/services#atl",
   },
   {
     title: "Mall & Commercial Branding",
     image: "/images/projects/neelkanth-gold-diamonds/neelkanth-1.jpeg",
-    imageAlt: "Grand commercial entrance arch branding for Neelkanth Gold & Diamonds",
+    imageAlt:
+      "Exhibition, Fabrication & Retail Branding — Entrance structures and storefront branding for premium retail environments",
     href: "/services#atl",
   },
   {
     title: "Large-Format Printing",
     image: "/images/projects/renault/renault-branding-17.jpeg",
-    imageAlt: "High-definition interior and exterior mural graphic production for Renault",
+    imageAlt:
+      "Renault Duster — Corporate Office Launch: Large-format wall murals, reception branding and workstation graphics",
     href: "/services#atl",
   },
 ];
@@ -257,37 +271,43 @@ export const BTL_SERVICES: ServiceTileData[] = [
   {
     title: "Retail & In-Store Branding",
     image: "/images/projects/3d-signages/tasva.png",
-    imageAlt: "Flagship luxury retail elevation and 3D storefront branding for Tasva",
+    imageAlt:
+      "Signage Solutions — 3D illuminated signage and storefront branding across retail, hospitality and F&B categories",
     href: "/services#btl",
   },
   {
     title: "POS Displays & Standees",
     image: "/images/projects/euro-grip/eurogrip-in-shop.png",
-    imageAlt: "Precision point-of-sale tyre rack display and retail merchandising for Eurogrip",
+    imageAlt:
+      "Eurogrip — Tyre Brand Experience: In-office and in-shop brand environments built for a leading two-wheeler tyre specialist",
     href: "/services#btl",
   },
   {
     title: "Mall Activations & Promotions",
     image: "/images/projects/car-mela/car-mela-1.jpeg",
-    imageAlt: "On-ground MSME Car Mela promotional pavilion and customer engagement lounge",
+    imageAlt:
+      "Maruti Suzuki — Car Mela: Dealership-led on-ground activation — entrance branding, customer lounges and display zones",
     href: "/services#btl",
   },
   {
     title: "Exhibition & Event Branding",
     image: "/images/projects/corporate-events/corporate-events-12.jpeg",
-    imageAlt: "Bespoke corporate convention corridor and thematic staging installation",
+    imageAlt:
+      "Corporate Events & Conferences II — Traditional and contemporary décor elements crafted for award nights and delegate experiences",
     href: "/services#btl",
   },
   {
     title: "Custom Fabrication",
     image: "/images/projects/euro-grip/eurogrip-stall-1.png",
-    imageAlt: "Custom engineered exhibition stall fabrication and structural finishing",
+    imageAlt:
+      "Eurogrip — Tyre Brand Experience: Custom fabricated exhibition and brand experience environments",
     href: "/services#btl",
   },
   {
     title: "Promotional Display Materials",
     image: "/images/projects/glow-sign-boards/eurogrip-gsb-6.jpeg",
-    imageAlt: "Illuminated dealer glow sign board and retail trade branding unit",
+    imageAlt:
+      "Eurogrip — Tyre Brand Experience: In-office and in-shop dealer signage and promotional branding",
     href: "/services#btl",
   },
 ];

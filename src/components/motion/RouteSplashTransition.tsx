@@ -8,12 +8,12 @@ import { RotateCcw } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const KNOCKOUT_STACK_IMAGES = [
-  { src: "/images/projects/3d-signages/namma-adigas-1.jpeg", alt: "Illuminated 3D restaurant facade signage for Namma Adigas" },
-  { src: "/images/projects/euro-grip/euro-grip-1.png", alt: "Custom Eurogrip tyre display standee and activation unit" },
-  { src: "/images/projects/subway/subway1.jpeg", alt: "Subway quick-service retail storefront illumination and fascia" },
-  { src: "/images/projects/neelkanth-gold-diamonds/neelkanth-3.jpeg", alt: "Neelkanth Gold and Diamonds vertical showroom entrance branding" },
-  { src: "/images/projects/3d-signages/nova-life-hospital-1.jpeg", alt: "Nova Life Hospital architectural pylon and 3D signage installation" },
-  { src: "/images/projects/3d-signages/ramaiah-hospital-2.jpeg", alt: "Ramaiah Hospital exterior wayfinding and illuminated signage" },
+  { src: "/images/projects/3d-signages/namma-adigas-1.jpeg", alt: "Signage Solutions — Namma Adiga's" },
+  { src: "/images/projects/euro-grip/euro-grip-1.png", alt: "Eurogrip — Tyre Brand Experience" },
+  { src: "/images/projects/subway/subway1.jpeg", alt: "Exhibition, Fabrication & Retail Branding — Subway" },
+  { src: "/images/projects/neelkanth-gold-diamonds/neelkanth-3.jpeg", alt: "Exhibition, Fabrication & Retail Branding — Neelkanth" },
+  { src: "/images/projects/3d-signages/nova-life-hospital-1.jpeg", alt: "Signage Solutions — Nova Life Hospital" },
+  { src: "/images/projects/3d-signages/ramaiah-hospital-2.jpeg", alt: "Signage Solutions — Ramaiah Hospital" },
 ] as const;
 
 const SPLASH_THEMES = [

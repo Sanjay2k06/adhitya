@@ -68,10 +68,10 @@ export default function OurMachineryPage() {
           </div>
 
           <GsapImageReveal
-            src="/images/machines/uv-flatbed-printer.jpg"
-            alt="Wide-format industrial UV flatbed printing bay inside Aditya Outdoors"
+            src="/images/projects/3d-signages/swiggy-insta-mart.jpeg"
+            alt="Signage Solutions — 3D illuminated signage fabrication inside Aditya Outdoors workshop"
             direction="vertical"
-            aspectClassName="aspect-[16/9] lg:aspect-[21/9]"
+            aspectClassName="aspect-[16/10] lg:aspect-[16/9]"
             sizes="(max-width: 768px) 100vw, 92vw"
             priority
             immediate
