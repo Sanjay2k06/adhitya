@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  Expand,
   Minus,
   Plus,
 } from "lucide-react";
@@ -53,67 +54,21 @@ const STEP_IMAGES = [
 
 const TOTAL_STEPS = HOW_WE_WORK_STEPS.length;
 
-function getWrappedArcOffset(index: number, activeIndex: number, total: number): number {
-  let diff = index - activeIndex;
-  if (diff > total / 2) diff -= total;
-  if (diff < -total / 2) diff += total;
-  return diff;
-}
-
 export function ProcessCircularSplitRoll() {
   const sectionRef = React.useRef<HTMLElement>(null);
-  const arcStageRef = React.useRef<HTMLDivElement>(null);
   const progressBarRef = React.useRef<HTMLDivElement>(null);
   const scrollTriggerRef = React.useRef<ScrollTrigger | null>(null);
   const isPinnedRef = React.useRef(false);
   const lastActivityRef = React.useRef<number>(0);
-  const dragStartXRef = React.useRef<number | null>(null);
 
   const [activeIndex, setActiveIndex] = React.useState(0);
+  const [direction, setDirection] = React.useState(1);
   const [popupOpen, setPopupOpen] = React.useState(false);
   const [zoomScale, setZoomScale] = React.useState(1);
-  const [arcMetrics, setArcMetrics] = React.useState({
-    cardW: 320,
-    cardH: 256,
-    spreadX: 165,
-    curveDrop: 36,
-    tiltDeg: 13,
-  });
 
   React.useEffect(() => {
-    const updateMetrics = () => {
-      const w = arcStageRef.current?.clientWidth ?? window.innerWidth;
-      if (w < 460) {
-        setArcMetrics({
-          cardW: 205,
-          cardH: 164,
-          spreadX: 98,
-          curveDrop: 24,
-          tiltDeg: 11,
-        });
-      } else if (w < 680) {
-        setArcMetrics({
-          cardW: 260,
-          cardH: 208,
-          spreadX: 132,
-          curveDrop: 30,
-          tiltDeg: 12,
-        });
-      } else {
-        setArcMetrics({
-          cardW: 320,
-          cardH: 256,
-          spreadX: 165,
-          curveDrop: 36,
-          tiltDeg: 13,
-        });
-      }
-    };
-
-    updateMetrics();
-    window.addEventListener("resize", updateMetrics);
-    return () => window.removeEventListener("resize", updateMetrics);
-  }, []);
+    lastActivityRef.current = Date.now();
+  }, [activeIndex]);
 
   React.useEffect(() => {
     const section = sectionRef.current;
@@ -142,7 +97,12 @@ export function ProcessCircularSplitRoll() {
               TOTAL_STEPS - 1,
               Math.floor(self.progress * TOTAL_STEPS)
             );
-            setActiveIndex(idx);
+            setActiveIndex((prev) => {
+              if (idx !== prev) {
+                setDirection(idx > prev ? 1 : -1);
+              }
+              return idx;
+            });
             if (progressBarRef.current) {
               progressBarRef.current.style.transform = `scaleX(${Math.max(
                 1 / TOTAL_STEPS,
@@ -165,7 +125,10 @@ export function ProcessCircularSplitRoll() {
       const scrollingDown = e.deltaY > 0;
       const scrollingUp = e.deltaY < 0;
 
-      if ((scrollingDown && progress >= 0.985) || (scrollingUp && progress <= 0.015)) {
+      if (
+        (scrollingDown && progress >= 0.985) ||
+        (scrollingUp && progress <= 0.015)
+      ) {
         return;
       }
 
@@ -200,6 +163,7 @@ export function ProcessCircularSplitRoll() {
             const targetProgress = (next + 0.15) / TOTAL_STEPS;
             const targetY = st.start + targetProgress * (st.end - st.start);
             lastActivityRef.current = Date.now();
+            setDirection(1);
             window.scrollTo({ top: targetY, behavior: "smooth" });
             return next;
           }
@@ -210,6 +174,7 @@ export function ProcessCircularSplitRoll() {
         const inView = rect.top < window.innerHeight * 0.75 && rect.bottom > 120;
         if (inView) {
           lastActivityRef.current = Date.now();
+          setDirection(1);
           setActiveIndex((prev) => (prev + 1) % TOTAL_STEPS);
         }
       }
@@ -227,13 +192,12 @@ export function ProcessCircularSplitRoll() {
     };
   }, []);
 
-  React.useEffect(() => {
-    lastActivityRef.current = Date.now();
-  }, [activeIndex]);
-
   const selectStep = React.useCallback((targetIdx: number) => {
     const normalized = ((targetIdx % TOTAL_STEPS) + TOTAL_STEPS) % TOTAL_STEPS;
-    setActiveIndex(normalized);
+    setActiveIndex((prev) => {
+      setDirection(normalized >= prev ? 1 : -1);
+      return normalized;
+    });
     setZoomScale(1);
 
     if (progressBarRef.current) {
@@ -257,156 +221,120 @@ export function ProcessCircularSplitRoll() {
   return (
     <section
       ref={sectionRef}
-      className="bg-[#F5EFE3] min-h-[100dvh] w-full flex flex-col justify-center pt-16 pb-8 sm:pt-20 sm:pb-10 lg:pt-24 lg:pb-12 border-b border-[#E8E0D4] overflow-hidden"
+      className="bg-[#F5EFE3] min-h-[100dvh] w-full flex flex-col justify-center pt-16 pb-10 sm:pt-20 sm:pb-12 lg:pt-24 lg:pb-14 border-b border-[#E8E0D4] overflow-hidden"
     >
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-10 lg:px-14 flex-1 flex flex-col justify-center">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-14 items-center">
-          {/* Left: Curved Arc Image Carousel Animation */}
-          <div className="lg:col-span-6 flex flex-col items-center justify-center">
-            <div
-              ref={arcStageRef}
-              onPointerDown={(e) => {
-                dragStartXRef.current = e.clientX;
-              }}
-              onPointerUp={(e) => {
-                if (dragStartXRef.current === null) return;
-                const dx = e.clientX - dragStartXRef.current;
-                dragStartXRef.current = null;
-                if (dx < -35) selectStep(activeIndex + 1);
-                if (dx > 35) selectStep(activeIndex - 1);
-              }}
-              className="relative w-full h-[310px] sm:h-[390px] lg:h-[470px] flex items-center justify-center select-none touch-pan-y cursor-grab active:cursor-grabbing"
-            >
-              {/* Subtle Curved Arc Trajectory Guide */}
-              <svg
-                viewBox="0 0 680 220"
-                aria-hidden="true"
-                className="pointer-events-none absolute bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 w-[96%] max-w-[660px] opacity-70"
-              >
-                <path
-                  d="M 20 190 Q 340 -20 660 190"
-                  fill="none"
-                  stroke="#D9CFC0"
-                  strokeWidth="1.5"
-                  strokeDasharray="6 6"
-                />
-              </svg>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          {/* Left: Portfolio & Image Gallery Showcase */}
+          <div className="lg:col-span-6 space-y-4">
+            {/* Main Active Portfolio Frame */}
+            <div className="relative group aspect-[16/11] w-full overflow-hidden border border-[#E8E0D4] bg-[#24231F] shadow-2xl">
+              <AnimatePresence mode="wait" custom={direction}>
+                <motion.div
+                  key={currentImage.src}
+                  custom={direction}
+                  initial={{
+                    opacity: 0,
+                    x: direction > 0 ? 48 : -48,
+                    scale: 1.05,
+                  }}
+                  animate={{
+                    opacity: 1,
+                    x: 0,
+                    scale: 1,
+                  }}
+                  exit={{
+                    opacity: 0,
+                    x: direction > 0 ? -48 : 48,
+                    scale: 0.97,
+                  }}
+                  transition={{
+                    duration: 0.55,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  onClick={() => {
+                    setZoomScale(1);
+                    setPopupOpen(true);
+                  }}
+                  className="relative h-full w-full cursor-pointer"
+                >
+                  <Image
+                    src={currentImage.src}
+                    alt={currentImage.alt}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 48vw"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  />
 
-              {STEP_IMAGES.map((img, idx) => {
-                const offset = getWrappedArcOffset(idx, activeIndex, TOTAL_STEPS);
-                const absOffset = Math.abs(offset);
-                const isCenter = offset === 0;
-                const isVisible = absOffset <= 2;
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#20201D]/65 via-transparent to-transparent"
+                  />
 
-                // Circular convex curved arc positioning
-                const x = offset * arcMetrics.spreadX;
-                const y = offset * offset * arcMetrics.curveDrop - (isCenter ? 22 : 12);
-                const rotateZ = offset * arcMetrics.tiltDeg;
-                const scale = isCenter
-                  ? 1
-                  : Math.max(0.68, 1 - absOffset * 0.14);
-                const opacity = !isVisible
-                  ? 0
-                  : isCenter
-                  ? 1
-                  : absOffset === 1
-                  ? 0.88
-                  : 0.62;
-                const zIndex = 30 - absOffset * 8;
-
-                return (
-                  <motion.button
-                    key={img.src}
+                  <button
                     type="button"
-                    onClick={() => {
-                      if (isCenter) {
-                        setZoomScale(1);
-                        setPopupOpen(true);
-                      } else {
-                        selectStep(idx);
-                      }
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setZoomScale(1);
+                      setPopupOpen(true);
                     }}
-                    aria-label={`${HOW_WE_WORK_STEPS[idx]?.title ?? "Stage"} — ${
-                      isCenter ? "Click to zoom stage visual" : "Focus stage in curved arc carousel"
-                    }`}
-                    initial={false}
-                    animate={{
-                      x,
-                      y,
-                      rotate: rotateZ,
-                      scale,
-                      opacity,
-                    }}
-                    transition={{
-                      type: "spring",
-                      stiffness: 230,
-                      damping: 26,
-                      mass: 0.9,
-                    }}
-                    style={{
-                      width: `${arcMetrics.cardW}px`,
-                      height: `${arcMetrics.cardH}px`,
-                      zIndex,
-                    }}
-                    className={cn(
-                      "group absolute overflow-hidden bg-[#24231F] shadow-2xl border transition-colors duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#D97732]",
-                      isCenter
-                        ? "border-[#D97732] ring-1 ring-[#D97732]/30"
-                        : "border-[#E8E0D4]/90 hover:border-[#D97732]/70",
-                      !isVisible && "pointer-events-none"
-                    )}
+                    aria-label="Open full image gallery preview"
+                    className="absolute bottom-4 right-4 z-10 inline-flex items-center gap-1.5 bg-[#D97732] px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#FFFFFF] shadow-lg hover:bg-[#c56726] transition-colors cursor-pointer"
                   >
-                    <Image
-                      src={img.src}
-                      alt={img.alt}
-                      fill
-                      sizes="(max-width: 640px) 260px, 340px"
-                      draggable={false}
-                      className={cn(
-                        "object-cover transition-transform duration-700 ease-out",
-                        isCenter
-                          ? "scale-100 group-hover:scale-105"
-                          : "brightness-[0.82] saturate-[0.8]"
-                      )}
-                    />
-                  </motion.button>
-                );
-              })}
+                    <Expand className="h-3.5 w-3.5" />
+                    <span>Zoom</span>
+                  </button>
+                </motion.div>
+              </AnimatePresence>
             </div>
 
-            {/* Curved Arc Carousel Navigation Controls */}
-            <div className="mt-3 flex items-center justify-center gap-3">
+            {/* Interactive Portfolio Thumbnail Gallery Strip */}
+            <div className="flex items-center gap-3">
               <button
                 type="button"
                 onClick={() => selectStep(activeIndex - 1)}
-                aria-label="Previous workflow stage in curved arc"
-                className="inline-flex h-10 w-10 items-center justify-center border border-[#E8E0D4] bg-[#FFFFFF] text-[#20201D] hover:border-[#D97732] hover:text-[#D97732] transition-colors cursor-pointer"
+                aria-label="Previous workflow stage"
+                className="inline-flex h-12 w-10 shrink-0 items-center justify-center border border-[#E8E0D4] bg-[#FFFFFF] text-[#20201D] hover:border-[#D97732] hover:text-[#D97732] transition-colors cursor-pointer"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
 
-              <div className="flex items-center gap-1.5 px-2">
-                {HOW_WE_WORK_STEPS.map((step, idx) => (
-                  <button
-                    key={step.number}
-                    type="button"
-                    onClick={() => selectStep(idx)}
-                    aria-label={`Select stage ${step.number}: ${step.title}`}
-                    className={cn(
-                      "h-2 transition-all duration-300 cursor-pointer",
-                      idx === activeIndex
-                        ? "w-7 bg-[#D97732]"
-                        : "w-2 bg-[#D9CFC0] hover:bg-[#D97732]/60"
-                    )}
-                  />
-                ))}
+              <div className="grid grid-cols-6 gap-2 flex-1">
+                {STEP_IMAGES.map((img, idx) => {
+                  const isActive = idx === activeIndex;
+                  const stepMeta = HOW_WE_WORK_STEPS[idx];
+                  return (
+                    <motion.button
+                      key={img.src}
+                      type="button"
+                      onClick={() => selectStep(idx)}
+                      whileHover={{ y: -3 }}
+                      whileTap={{ scale: 0.96 }}
+                      aria-label={`View gallery image for ${stepMeta?.title ?? "stage"}`}
+                      className={cn(
+                        "relative aspect-[4/3] w-full overflow-hidden border bg-[#24231F] transition-all duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#D97732]",
+                        isActive
+                          ? "border-[#D97732] ring-2 ring-[#D97732]/40 scale-[1.03]"
+                          : "border-[#E8E0D4] opacity-70 hover:opacity-100 hover:border-[#D97732]/60"
+                      )}
+                    >
+                      <Image
+                        src={img.src}
+                        alt={img.alt}
+                        fill
+                        sizes="(max-width: 640px) 16vw, 90px"
+                        className="object-cover"
+                      />
+                    </motion.button>
+                  );
+                })}
               </div>
 
               <button
                 type="button"
                 onClick={() => selectStep(activeIndex + 1)}
-                aria-label="Next workflow stage in curved arc"
-                className="inline-flex h-10 w-10 items-center justify-center border border-[#E8E0D4] bg-[#FFFFFF] text-[#20201D] hover:border-[#D97732] hover:text-[#D97732] transition-colors cursor-pointer"
+                aria-label="Next workflow stage"
+                className="inline-flex h-12 w-10 shrink-0 items-center justify-center border border-[#E8E0D4] bg-[#FFFFFF] text-[#20201D] hover:border-[#D97732] hover:text-[#D97732] transition-colors cursor-pointer"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -468,7 +396,7 @@ export function ProcessCircularSplitRoll() {
         </div>
       </div>
 
-      {/* Full Image Popup Modal with Minus / Plus Zoom */}
+      {/* Portfolio Image Gallery Lightbox Modal with Minus / Plus Zoom */}
       <Dialog
         open={popupOpen}
         onOpenChange={(open) => {
