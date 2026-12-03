@@ -12,27 +12,27 @@ gsap.registerPlugin(ScrollTrigger);
 
 const STEP_IMAGES = [
   {
-    src: "/images/projects/3d-signages/swiggy-insta-mart.jpeg",
-    alt: "Discovery site audit and illuminated fascia objective alignment",
+    src: "/images/projects/medplus-installation-pictures/02-campaign-visibility.jpg",
+    alt: "Discovery site audit and store visibility objective alignment",
   },
   {
-    src: "/images/projects/real-estate/whatsapp-image-2026-07-07-at-1-44-11-pm-1.jpeg",
+    src: "/images/projects/real-estate/whatsapp-image-2026-07-07-at-1-50-35-pm-1.jpeg",
     alt: "Strategy and structural media planning across urban corridors",
   },
   {
-    src: "/images/projects/dnd/dnd.png",
+    src: "/images/projects/dnd/whatsapp-image-2026-07-07-at-1-30-53-pm.jpeg",
     alt: "Creative spatial concepts and full-elevation architectural wraps",
   },
   {
-    src: "/images/projects/renault/renault-branding-1.jpeg",
+    src: "/images/projects/renault/renault-branding-9.jpeg",
     alt: "In-house printing, CNC routing and custom fabrication",
   },
   {
-    src: "/images/projects/3d-signages/ramaiah-hospital-1.jpeg",
-    alt: "Disciplined logistics and on-ground rooftop rigging execution",
+    src: "/images/projects/3d-signages/whatsapp-image-2026-07-07-at-3-09-01-pm.jpeg",
+    alt: "Disciplined logistics and on-ground illuminated signage mounting",
   },
   {
-    src: "/images/projects/3d-signages/tasva.png",
+    src: "/images/projects/medplus-installation-pictures/1.jpeg",
     alt: "Quality verification, lighting checks and flagship handover",
   },
 ];

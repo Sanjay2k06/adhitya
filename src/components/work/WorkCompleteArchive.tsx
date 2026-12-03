@@ -25,8 +25,10 @@ interface DomeWorkItem {
   headline: string;
   discipline: string;
   brief: string;
+  filterGroup: "Signage & Retail" | "Corporate Events" | "Automotive & Fleet" | "Outdoor & Hoardings";
   width: number;
   height: number;
+  orientation: "portrait" | "landscape";
 }
 
 const SELECTED_DOME_SPECS: Array<{
@@ -37,190 +39,371 @@ const SELECTED_DOME_SPECS: Array<{
   brief: string;
 }> = [
   {
-    src: "/images/projects/3d-signages/tasva.png",
+    src: "/images/projects/3d-signages/whatsapp-image-2026-07-07-at-3-12-39-pm-2.jpeg",
     tag: "Signage Solutions",
-    headline: "Signage Solutions — Tasva Flagship",
+    headline: "Signage Solutions — Illuminated 3D Channel Letters",
     discipline: "Portfolio · Signage",
     brief: "3D illuminated signage and storefront branding across retail, hospitality and F&B categories.",
   },
   {
-    src: "/images/projects/dnd/dnd.png",
-    tag: "Outdoor Branding & Large-Format Fabrication",
-    headline: "Outdoor Branding & Large-Format Fabrication",
-    discipline: "Portfolio · Outdoor",
-    brief: "Site hoardings, façade wraps and architectural-scale branding for real estate and commercial projects.",
-  },
-  {
-    src: "/images/projects/renault/renault-branding-17.jpeg",
-    tag: "Renault Duster — Corporate Office Launch",
-    headline: "Renault Duster — Corporate Office Launch",
-    discipline: "Automotive · Dealership Branding",
-    brief: "Large-format wall murals, reception branding and workstation graphics for the Duster relaunch.",
-  },
-  {
-    src: "/images/projects/vehicle-branding/renault-bus-4.jpeg",
-    tag: "Fleet & Vehicle Branding",
-    headline: "Fleet & Vehicle Branding",
-    discipline: "Automotive · Fleet Branding",
-    brief: "Full vehicle wraps and mobile studio units — brand visibility that travels with the business.",
-  },
-  {
-    src: "/images/projects/corporate-events/corporate-events-12.jpeg",
-    tag: "Corporate Events & Conferences II",
-    headline: "Corporate Events & Conferences II",
-    discipline: "Portfolio · Corporate",
-    brief: "Traditional and contemporary décor elements crafted for award nights and delegate experiences.",
-  },
-  {
-    src: "/images/projects/euro-grip/eurogrip-stall-1.png",
-    tag: "Eurogrip — Tyre Brand Experience",
-    headline: "Eurogrip — Tyre Brand Experience",
-    discipline: "Automotive · Brand Experience Centre",
-    brief: "In-office and in-shop brand environments built for a leading two-wheeler tyre specialist.",
-  },
-  {
-    src: "/images/projects/3d-signages/ramaiah-hospital-1.jpeg",
+    src: "/images/projects/3d-signages/whatsapp-image-2026-07-07-at-3-12-40-pm.jpeg",
     tag: "Signage Solutions",
-    headline: "Signage Solutions — Ramaiah Hospital",
+    headline: "Signage Solutions — Exterior Fascia Build",
     discipline: "Portfolio · Signage",
     brief: "3D illuminated signage and storefront branding across retail, hospitality and F&B categories.",
   },
   {
-    src: "/images/projects/3d-signages/swiggy-insta-mart.jpeg",
-    tag: "Signage Solutions",
-    headline: "Signage Solutions — Swiggy Instamart",
-    discipline: "Portfolio · Signage",
-    brief: "3D illuminated signage and storefront branding across retail, hospitality and F&B categories.",
-  },
-  {
-    src: "/images/projects/medplus-installation-pictures/04-project-completed.jpg",
-    tag: "MedPlus — Store Signage’s",
-    headline: "MedPlus — Store Signage’s",
-    discipline: "Retail & Pharmacy · Signage",
-    brief: "Illuminated 3D storefront signage with bilingual Kannada-English branding, designed and installed for round-the-clock shopfront visibility.",
-  },
-  {
-    src: "/images/projects/neelkanth-gold-diamonds/neelkanth-1.jpeg",
-    tag: "Exhibition, Fabrication & Retail Branding",
-    headline: "Exhibition, Fabrication & Retail Branding — BangleLure",
-    discipline: "Portfolio · Exhibition & Retail",
-    brief: "Entrance structures and storefront branding for premium retail environments.",
-  },
-  {
-    src: "/images/projects/car-mela/car-mela-1.jpeg",
+    src: "/images/projects/car-mela/car-mela-15.jpeg",
     tag: "Maruti Suzuki — Car Mela",
-    headline: "Maruti Suzuki — Car Mela",
+    headline: "Maruti Suzuki — Car Mela Activation",
     discipline: "Automotive · Dealer Activation",
     brief: "Dealership-led on-ground activation — entrance branding, customer lounges and display zones.",
   },
   {
-    src: "/images/projects/euro-grip/eurogrip-in-shop.png",
-    tag: "Eurogrip — Tyre Brand Experience",
-    headline: "Eurogrip — Tyre Brand Experience",
-    discipline: "Automotive · Brand Experience Centre",
-    brief: "In-office and in-shop brand environments built for a leading two-wheeler tyre specialist.",
+    src: "/images/projects/car-mela/car-mela-16.jpeg",
+    tag: "Maruti Suzuki — Car Mela",
+    headline: "Maruti Suzuki — Car Mela & Roadshow",
+    discipline: "Automotive · Dealer Activation",
+    brief: "Red-carpet vehicle display and branded booths driving footfall and test drives on-ground.",
   },
   {
-    src: "/images/projects/glow-sign-boards/eurogrip-gsb-6.jpeg",
-    tag: "Eurogrip — Tyre Brand Experience",
-    headline: "Eurogrip — Tyre Brand Experience",
-    discipline: "Automotive · Brand Experience Centre",
-    brief: "In-office and in-shop brand environments built for a leading two-wheeler tyre specialist.",
+    src: "/images/projects/car-mela/car-mela-17.jpeg",
+    tag: "Maruti Suzuki — Car Mela",
+    headline: "Maruti Suzuki — Customer Zone",
+    discipline: "Automotive · Dealer Activation",
+    brief: "Dealership-led on-ground activation — entrance branding, customer lounges and display zones.",
   },
   {
-    src: "/images/projects/3d-signages/aativa-salon.jpeg",
-    tag: "Signage Solutions",
-    headline: "Signage Solutions — Aativa Salon",
-    discipline: "Portfolio · Signage",
-    brief: "3D illuminated signage and storefront branding across retail, hospitality and F&B categories.",
+    src: "/images/projects/car-mela/car-mela-2.jpeg",
+    tag: "Maruti Suzuki — Car Mela",
+    headline: "Maruti Suzuki — Showfloor Branding",
+    discipline: "Automotive · Dealer Activation",
+    brief: "Dealership-led on-ground activation — entrance branding, customer lounges and display zones.",
   },
   {
-    src: "/images/projects/subway/subway2.jpeg",
-    tag: "Exhibition, Fabrication & Retail Branding",
-    headline: "Exhibition, Fabrication & Retail Branding — Subway",
-    discipline: "Portfolio · Exhibition & Retail",
-    brief: "Entrance structures and storefront branding for premium retail environments.",
-  },
-  {
-    src: "/images/projects/3d-signages/berkowits-1.jpeg",
-    tag: "Signage Solutions",
-    headline: "Signage Solutions — Berkowits",
-    discipline: "Portfolio · Signage",
-    brief: "3D illuminated signage and storefront branding across retail, hospitality and F&B categories.",
-  },
-  {
-    src: "/images/projects/3d-signages/mohith-jewels-diamond.jpeg",
-    tag: "Signage Solutions",
-    headline: "Signage Solutions — Mohith Jewels",
-    discipline: "Portfolio · Signage",
-    brief: "3D illuminated signage and storefront branding across retail, hospitality and F&B categories.",
-  },
-  {
-    src: "/images/projects/3d-signages/jhoomer-29.jpeg",
-    tag: "Signage Solutions",
-    headline: "Signage Solutions — Jhoomer",
-    discipline: "Portfolio · Signage",
-    brief: "3D illuminated signage and storefront branding across retail, hospitality and F&B categories.",
-  },
-  {
-    src: "/images/projects/real-estate/whatsapp-image-2026-07-07-at-1-44-11-pm-1.jpeg",
-    tag: "Outdoor Branding & Large-Format Fabrication",
-    headline: "Outdoor Branding & Large-Format Fabrication",
-    discipline: "Portfolio · Outdoor",
-    brief: "Site hoardings, façade wraps and architectural-scale branding for real estate and commercial projects.",
-  },
-  {
-    src: "/images/projects/corporate-events/corporate-events-14.jpeg",
+    src: "/images/projects/corporate-events/corporate-events-10.jpeg",
     tag: "Corporate Events & Conferences I",
     headline: "Corporate Events & Conferences I",
     discipline: "Portfolio · Corporate",
     brief: "Stage production, LED experiences and premium décor for large-scale corporate gatherings.",
   },
   {
-    src: "/images/projects/car-mela/car-mela-12.jpeg",
-    tag: "Maruti Suzuki — Car Mela & Roadshow",
-    headline: "Maruti Suzuki — Car Mela & Roadshow",
-    discipline: "Automotive · Dealer Activation",
-    brief: "Red-carpet vehicle display and branded booths driving footfall and test drives on-ground.",
+    src: "/images/projects/corporate-events/corporate-events-11.jpeg",
+    tag: "Corporate Events & Conferences I",
+    headline: "Corporate Events & Conferences I — Stage Panorama",
+    discipline: "Portfolio · Corporate",
+    brief: "Stage production, LED experiences and premium décor for large-scale corporate gatherings.",
   },
   {
-    src: "/images/projects/renault/renault-branding-10.jpeg",
+    src: "/images/projects/corporate-events/corporate-events-7.jpeg",
+    tag: "Corporate Events & Conferences II",
+    headline: "Corporate Events & Conferences II",
+    discipline: "Portfolio · Corporate",
+    brief: "Traditional and contemporary décor elements crafted for award nights and delegate experiences.",
+  },
+  {
+    src: "/images/projects/corporate-events/corporate-events-8.jpeg",
+    tag: "Corporate Events & Conferences II",
+    headline: "Corporate Events & Conferences II — Venue Staging",
+    discipline: "Portfolio · Corporate",
+    brief: "Traditional and contemporary décor elements crafted for award nights and delegate experiences.",
+  },
+  {
+    src: "/images/projects/dnd/whatsapp-image-2026-07-07-at-1-30-49-pm-1.jpeg",
+    tag: "Outdoor Branding & Large-Format Fabrication",
+    headline: "Outdoor Branding & Large-Format Fabrication",
+    discipline: "Portfolio · Outdoor",
+    brief: "Site hoardings, façade wraps and architectural-scale branding for real estate and commercial projects.",
+  },
+  {
+    src: "/images/projects/dnd/whatsapp-image-2026-07-07-at-1-30-50-pm-1.jpeg",
+    tag: "Outdoor Branding & Large-Format Fabrication",
+    headline: "Outdoor Branding & Large-Format Fabrication — Elevation",
+    discipline: "Portfolio · Outdoor",
+    brief: "Site hoardings, façade wraps and architectural-scale branding for real estate and commercial projects.",
+  },
+  {
+    src: "/images/projects/dnd/whatsapp-image-2026-07-07-at-1-43-34-pm.jpeg",
+    tag: "Outdoor Branding & Large-Format Fabrication",
+    headline: "Outdoor Branding & Large-Format Fabrication — Campus",
+    discipline: "Portfolio · Outdoor",
+    brief: "Site hoardings, façade wraps and architectural-scale branding for real estate and commercial projects.",
+  },
+  {
+    src: "/images/projects/glow-sign-boards/eurogrip-gsb-3.jpeg",
+    tag: "Eurogrip — Tyre Brand Experience",
+    headline: "Eurogrip — Illuminated Dealer GSB",
+    discipline: "Automotive · Brand Experience Centre",
+    brief: "In-office and in-shop brand environments built for a leading two-wheeler tyre specialist.",
+  },
+  {
+    src: "/images/projects/glow-sign-boards/eurogrip-gsb-4.jpeg",
+    tag: "Eurogrip — Tyre Brand Experience",
+    headline: "Eurogrip — Storefront Glow Sign Board",
+    discipline: "Automotive · Brand Experience Centre",
+    brief: "In-office and in-shop brand environments built for a leading two-wheeler tyre specialist.",
+  },
+  {
+    src: "/images/projects/glow-sign-boards/eurogrip-gsb-5.jpeg",
+    tag: "Eurogrip — Tyre Brand Experience",
+    headline: "Eurogrip — Retail Fascia Rollout",
+    discipline: "Automotive · Brand Experience Centre",
+    brief: "In-office and in-shop brand environments built for a leading two-wheeler tyre specialist.",
+  },
+  {
+    src: "/images/projects/medplus-installation-pictures/3.jpeg",
+    tag: "MedPlus — Store Signage’s",
+    headline: "MedPlus — Store Signage’s",
+    discipline: "Retail & Pharmacy · Signage",
+    brief: "Illuminated 3D storefront signage with bilingual Kannada-English branding, designed and installed for round-the-clock shopfront visibility.",
+  },
+  {
+    src: "/images/projects/medplus-installation-pictures/4.jpeg",
+    tag: "MedPlus — Store Signage’s",
+    headline: "MedPlus — Illuminated Branch Fascia",
+    discipline: "Retail & Pharmacy · Signage",
+    brief: "Illuminated 3D storefront signage with bilingual Kannada-English branding, designed and installed for round-the-clock shopfront visibility.",
+  },
+  {
+    src: "/images/projects/neelkanth-gold-diamonds/neelkanth-6.jpeg",
+    tag: "Exhibition, Fabrication & Retail Branding",
+    headline: "Exhibition, Fabrication & Retail Branding — Neelkanth",
+    discipline: "Portfolio · Exhibition & Retail",
+    brief: "Entrance structures and storefront branding for premium retail environments.",
+  },
+  {
+    src: "/images/projects/real-estate/whatsapp-image-2026-07-07-at-1-50-36-pm-1.jpeg",
+    tag: "Outdoor Branding & Large-Format Fabrication",
+    headline: "Outdoor Branding — Real Estate Corridor Hoarding",
+    discipline: "Portfolio · Outdoor",
+    brief: "Site hoardings, façade wraps and architectural-scale branding for real estate and commercial projects.",
+  },
+  {
+    src: "/images/projects/renault/renault-brading-7.jpeg",
     tag: "Renault Duster — Corporate Office Launch",
     headline: "Renault Duster — Corporate Office Launch",
     discipline: "Automotive · Dealership Branding",
     brief: "Large-format wall murals, reception branding and workstation graphics for the Duster relaunch.",
   },
   {
-    src: "/images/projects/vehicle-branding/whatsapp-image-2026-07-07-at-1-50-41-pm.jpeg",
+    src: "/images/projects/renault/renault-brading-8.jpeg",
+    tag: "Renault Duster — Corporate Office Launch",
+    headline: "Renault Duster — Reception & Wall Branding",
+    discipline: "Automotive · Dealership Branding",
+    brief: "Large-format wall murals, reception branding and workstation graphics for the Duster relaunch.",
+  },
+  {
+    src: "/images/projects/vehicle-branding/renault-bus-6.jpeg",
+    tag: "Fleet & Vehicle Branding",
+    headline: "Fleet & Vehicle Branding — Mobile Studio",
+    discipline: "Automotive · Fleet Branding",
+    brief: "Full vehicle wraps and mobile studio units — brand visibility that travels with the business.",
+  },
+  {
+    src: "/images/projects/vehicle-branding/whatsapp-image-2026-07-07-at-1-51-08-pm-1.jpeg",
     tag: "Roadshows & Mobile Branding",
-    headline: "Roadshows & Mobile Branding",
+    headline: "Roadshows & Mobile Branding — Display Fleet",
     discipline: "Portfolio · On-Ground",
     brief: "Branded mobile units and custom-fabricated display vehicles taking brand experiences directly to consumers.",
   },
-  {
-    src: "/images/projects/glow-sign-boards/orientbell-2.jpeg",
-    tag: "Signage Solutions",
-    headline: "Signage Solutions — Orientbell",
-    discipline: "Portfolio · Signage",
-    brief: "3D illuminated signage and storefront branding across retail, hospitality and F&B categories.",
-  },
 ];
 
-const ASSET_DIMENSIONS = new Map(
-  ALL_PROJECT_ASSETS.map((a) => [a.src, { width: a.width, height: a.height }])
-);
+const EXTENDED_ARCHIVE_SRCS: readonly string[] = [
+  "/images/projects/3d-signages/whatsapp-image-2026-07-07-at-3-12-03-pm-1.jpeg",
+  "/images/projects/3d-signages/whatsapp-image-2026-07-07-at-3-12-17-pm-2.jpeg",
+  "/images/projects/3d-signages/whatsapp-image-2026-07-07-at-3-12-34-pm.jpeg",
+  "/images/projects/3d-signages/whatsapp-image-2026-07-07-at-3-12-36-pm.jpeg",
+  "/images/projects/3d-signages/whatsapp-image-2026-07-07-at-3-12-39-pm.jpeg",
+  "/images/projects/3d-signages/whatsapp-image-2026-07-07-at-3-12-44-pm.jpeg",
+  "/images/projects/car-mela/car-mela-18.jpeg",
+  "/images/projects/car-mela/car-mela-19.jpeg",
+  "/images/projects/car-mela/car-mela-20.jpeg",
+  "/images/projects/car-mela/car-mela-21.jpeg",
+  "/images/projects/car-mela/car-mela-22.jpeg",
+  "/images/projects/car-mela/car-mela-23.jpeg",
+  "/images/projects/car-mela/car-mela-24.jpeg",
+  "/images/projects/car-mela/car-mela-25.jpeg",
+  "/images/projects/car-mela/car-mela-26.jpeg",
+  "/images/projects/car-mela/car-mela-27.jpeg",
+  "/images/projects/car-mela/car-mela-28.jpeg",
+  "/images/projects/car-mela/car-mela-29.jpeg",
+  "/images/projects/car-mela/car-mela-3.jpeg",
+  "/images/projects/car-mela/car-mela-30.jpeg",
+  "/images/projects/car-mela/car-mela-31.jpeg",
+  "/images/projects/car-mela/car-mela-32.jpeg",
+  "/images/projects/car-mela/car-mela-33.jpeg",
+  "/images/projects/car-mela/car-mela-5.jpeg",
+  "/images/projects/car-mela/car-mela-6.jpeg",
+  "/images/projects/car-mela/car-mela-7.jpeg",
+  "/images/projects/car-mela/car-mela-8.jpeg",
+  "/images/projects/car-mela/car-mela-9.jpeg",
+  "/images/projects/corporate-events/corporate-events-16.jpeg",
+  "/images/projects/corporate-events/corporate-events-17.jpeg",
+  "/images/projects/corporate-events/corporate-events-18.jpeg",
+  "/images/projects/corporate-events/corporate-events-2.jpeg",
+  "/images/projects/corporate-events/corporate-events-22.jpeg",
+  "/images/projects/corporate-events/corporate-events-23.jpeg",
+  "/images/projects/corporate-events/corporate-events-24.jpeg",
+  "/images/projects/corporate-events/corporate-events-4.jpeg",
+  "/images/projects/corporate-events/corporate-events-5.jpeg",
+  "/images/projects/corporate-events/corporate-events-9.jpeg",
+  "/images/projects/dnd/whatsapp-image-2026-07-07-at-1-30-52-pm-1.jpeg",
+  "/images/projects/dnd/whatsapp-image-2026-07-07-at-1-30-52-pm-2.jpeg",
+  "/images/projects/dnd/whatsapp-image-2026-07-07-at-1-30-52-pm-3.jpeg",
+  "/images/projects/dnd/whatsapp-image-2026-07-07-at-1-30-55-pm-1.jpeg",
+  "/images/projects/dnd/whatsapp-image-2026-07-07-at-1-30-55-pm-2.jpeg",
+  "/images/projects/dnd/whatsapp-image-2026-07-07-at-1-30-56-pm.jpeg",
+  "/images/projects/dnd/whatsapp-image-2026-07-07-at-1-31-08-pm-1.jpeg",
+  "/images/projects/dnd/whatsapp-image-2026-07-07-at-1-31-08-pm-2.jpeg",
+  "/images/projects/dnd/whatsapp-image-2026-07-07-at-1-31-08-pm.jpeg",
+  "/images/projects/dnd/whatsapp-image-2026-07-07-at-1-31-09-pm.jpeg",
+  "/images/projects/dnd/whatsapp-image-2026-07-07-at-1-35-14-pm-1.jpeg",
+  "/images/projects/dnd/whatsapp-image-2026-07-07-at-1-35-14-pm.jpeg",
+  "/images/projects/dnd/whatsapp-image-2026-07-07-at-1-37-58-pm.jpeg",
+  "/images/projects/dnd/whatsapp-image-2026-07-07-at-1-37-59-pm.jpeg",
+  "/images/projects/dnd/whatsapp-image-2026-07-07-at-1-41-05-pm-2.jpeg",
+  "/images/projects/dnd/whatsapp-image-2026-07-07-at-1-41-05-pm.jpeg",
+  "/images/projects/dnd/whatsapp-image-2026-07-07-at-1-43-33-pm.jpeg",
+  "/images/projects/glow-sign-boards/eurogrip-gsb-8.jpeg",
+  "/images/projects/glow-sign-boards/eurogrip-gsb-9.jpeg",
+  "/images/projects/medplus-installation-pictures/5.jpeg",
+  "/images/projects/medplus-installation-pictures/6.jpeg",
+  "/images/projects/real-estate/whatsapp-image-2026-07-07-at-1-50-36-pm-3.jpeg",
+  "/images/projects/real-estate/whatsapp-image-2026-07-07-at-1-50-36-pm.jpeg",
+  "/images/projects/real-estate/whatsapp-image-2026-07-07-at-1-50-40-pm.jpeg",
+  "/images/projects/real-estate/whatsapp-image-2026-07-07-at-1-50-44-pm.jpeg",
+  "/images/projects/real-estate/whatsapp-image-2026-07-07-at-1-50-45-pm.jpeg",
+  "/images/projects/real-estate/whatsapp-image-2026-07-07-at-1-50-47-pm-1.jpeg",
+  "/images/projects/real-estate/whatsapp-image-2026-07-07-at-1-50-47-pm.jpeg",
+  "/images/projects/renault/renault-branding-15.jpeg",
+  "/images/projects/vehicle-branding/renault-bus-3.jpeg",
+  "/images/projects/vehicle-branding/whatsapp-image-2026-07-07-at-1-51-08-pm-2.jpeg",
+  "/images/projects/vehicle-branding/whatsapp-image-2026-07-07-at-1-51-09-pm.jpeg",
+];
 
-// Guarantees zero duplicate image sources even if expanded later
+function metaForFolderSlug(slug: string): Pick<
+  DomeWorkItem,
+  "tag" | "headline" | "discipline" | "brief" | "filterGroup"
+> {
+  switch (slug) {
+    case "3d-signages":
+      return {
+        tag: "Signage Solutions",
+        headline: "Signage Solutions — 3D Illuminated Storefront",
+        discipline: "Portfolio · Signage",
+        brief: "3D illuminated signage and storefront branding across retail, hospitality and F&B categories.",
+        filterGroup: "Signage & Retail",
+      };
+    case "glow-sign-boards":
+      return {
+        tag: "Eurogrip — Tyre Brand Experience",
+        headline: "Eurogrip — Illuminated Dealer Glow Sign",
+        discipline: "Automotive · Brand Experience Centre",
+        brief: "In-office and in-shop brand environments built for a leading two-wheeler tyre specialist.",
+        filterGroup: "Signage & Retail",
+      };
+    case "medplus-installation-pictures":
+      return {
+        tag: "MedPlus — Store Signage’s",
+        headline: "MedPlus — Store Signage’s",
+        discipline: "Retail & Pharmacy · Signage",
+        brief: "Illuminated 3D storefront signage with bilingual Kannada-English branding, designed and installed for round-the-clock shopfront visibility.",
+        filterGroup: "Signage & Retail",
+      };
+    case "neelkanth-gold-diamonds":
+      return {
+        tag: "Exhibition, Fabrication & Retail Branding",
+        headline: "Exhibition, Fabrication & Retail Branding",
+        discipline: "Portfolio · Exhibition & Retail",
+        brief: "Entrance structures and storefront branding for premium retail environments.",
+        filterGroup: "Signage & Retail",
+      };
+    case "car-mela":
+      return {
+        tag: "Maruti Suzuki — Car Mela",
+        headline: "Maruti Suzuki — Car Mela & Roadshow",
+        discipline: "Automotive · Dealer Activation",
+        brief: "Dealership-led on-ground activation — entrance branding, customer lounges and display zones.",
+        filterGroup: "Automotive & Fleet",
+      };
+    case "renault":
+      return {
+        tag: "Renault Duster — Corporate Office Launch",
+        headline: "Renault Duster — Corporate Office Launch",
+        discipline: "Automotive · Dealership Branding",
+        brief: "Large-format wall murals, reception branding and workstation graphics for the Duster relaunch.",
+        filterGroup: "Automotive & Fleet",
+      };
+    case "vehicle-branding":
+      return {
+        tag: "Fleet & Vehicle Branding",
+        headline: "Fleet & Vehicle Branding & Roadshows",
+        discipline: "Automotive · Fleet Branding",
+        brief: "Full vehicle wraps and mobile studio units — brand visibility that travels with the business.",
+        filterGroup: "Automotive & Fleet",
+      };
+    case "corporate-events":
+      return {
+        tag: "Corporate Events & Conferences",
+        headline: "Corporate Events & Conferences",
+        discipline: "Portfolio · Corporate",
+        brief: "Stage production, LED experiences and traditional or contemporary décor elements for large-scale gatherings.",
+        filterGroup: "Corporate Events",
+      };
+    default:
+      return {
+        tag: "Outdoor Branding & Large-Format Fabrication",
+        headline: "Outdoor Branding & Large-Format Fabrication",
+        discipline: "Portfolio · Outdoor",
+        brief: "Site hoardings, façade wraps and architectural-scale branding for real estate and commercial projects.",
+        filterGroup: "Outdoor & Hoardings",
+      };
+  }
+}
+
+const ASSET_BY_SRC = new Map(ALL_PROJECT_ASSETS.map((a) => [a.src, a]));
+
 const DOME_ITEMS: DomeWorkItem[] = Array.from(
   new Map(SELECTED_DOME_SPECS.map((item) => [item.src, item])).values()
 ).map((spec) => {
-  const dims = ASSET_DIMENSIONS.get(spec.src) ?? { width: 1600, height: 1200 };
+  const asset = ASSET_BY_SRC.get(spec.src);
+  const meta = metaForFolderSlug(asset?.folderSlug ?? "3d-signages");
   return {
     ...spec,
-    width: dims.width,
-    height: dims.height,
+    filterGroup: meta.filterGroup,
+    width: asset?.width ?? 1600,
+    height: asset?.height ?? 1200,
+    orientation: asset?.orientation ?? "landscape",
   };
 });
+
+const EXTENDED_ARCHIVE_ITEMS: DomeWorkItem[] = EXTENDED_ARCHIVE_SRCS.map((src) => {
+  const asset = ASSET_BY_SRC.get(src);
+  const meta = metaForFolderSlug(asset?.folderSlug ?? "outdoor");
+  return {
+    src,
+    tag: meta.tag,
+    headline: meta.headline,
+    discipline: meta.discipline,
+    brief: meta.brief,
+    filterGroup: meta.filterGroup,
+    width: asset?.width ?? 1600,
+    height: asset?.height ?? 1200,
+    orientation: asset?.orientation ?? "landscape",
+  };
+});
+
+const ALL_SHOWCASE_ITEMS: DomeWorkItem[] = [...DOME_ITEMS, ...EXTENDED_ARCHIVE_ITEMS];
+
+const ARCHIVE_FILTERS = [
+  "All",
+  "Signage & Retail",
+  "Corporate Events",
+  "Automotive & Fleet",
+  "Outdoor & Hoardings",
+] as const;
+
+type ArchiveFilter = (typeof ARCHIVE_FILTERS)[number];
 
 // Spherical 3-ring distribution (8 unique tiles per ring = 24 tiles, zero intersect/pierce)
 const RING_PITCHES_DESKTOP = [-18, 0, 18] as const;
@@ -248,6 +431,7 @@ export function WorkCompleteArchive() {
   const [lightboxIdx, setLightboxIdx] = React.useState<number | null>(null);
   const [cardMenuOpen, setCardMenuOpen] = React.useState(false);
   const [zoomScale, setZoomScale] = React.useState(1);
+  const [archiveFilter, setArchiveFilter] = React.useState<ArchiveFilter>("All");
 
   React.useEffect(() => {
     const updateMetrics = () => {
@@ -354,12 +538,12 @@ export function WorkCompleteArchive() {
   };
 
   const activeEntry =
-    lightboxIdx !== null ? DOME_ITEMS[lightboxIdx] ?? null : null;
+    lightboxIdx !== null ? ALL_SHOWCASE_ITEMS[lightboxIdx] ?? null : null;
 
   const stepLightbox = React.useCallback((delta: number) => {
     setLightboxIdx((prev) => {
-      if (prev === null || DOME_ITEMS.length === 0) return prev;
-      return (prev + delta + DOME_ITEMS.length) % DOME_ITEMS.length;
+      if (prev === null || ALL_SHOWCASE_ITEMS.length === 0) return prev;
+      return (prev + delta + ALL_SHOWCASE_ITEMS.length) % ALL_SHOWCASE_ITEMS.length;
     });
     setZoomScale(1);
     setCardMenuOpen(false);
@@ -519,6 +703,74 @@ export function WorkCompleteArchive() {
         </div>
       </motion.div>
 
+      {/* Extended Executed Builds Masonry Gallery — Remaining Unique Project Photos */}
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14 mt-14 sm:mt-20 pt-12 border-t border-[#E8E0D4]">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D97732] mb-2">
+              COMPLETE EXECUTION ARCHIVE
+            </p>
+            <h3 className="editorial-h3 text-[#20201D]">
+              Additional Pan-India Installs &amp; Site Documentation
+            </h3>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            {ARCHIVE_FILTERS.map((group) => {
+              const active = archiveFilter === group;
+              return (
+                <button
+                  key={group}
+                  type="button"
+                  onClick={() => setArchiveFilter(group)}
+                  className={cn(
+                    "px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.12em] border transition-colors cursor-pointer",
+                    active
+                      ? "bg-[#D97732] text-[#FFFFFF] border-[#D97732]"
+                      : "bg-[#FFFFFF] text-[#20201D] border-[#E8E0D4] hover:border-[#D97732]"
+                  )}
+                >
+                  {group}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="columns-2 sm:columns-3 lg:columns-4 xl:columns-5 gap-4 space-y-4">
+          {EXTENDED_ARCHIVE_ITEMS.map((item, extIdx) => {
+            if (archiveFilter !== "All" && item.filterGroup !== archiveFilter) {
+              return null;
+            }
+            const globalIdx = DOME_ITEMS.length + extIdx;
+            return (
+              <button
+                key={item.src}
+                type="button"
+                onClick={() => openCardPopup(globalIdx)}
+                aria-label={`View photo: ${item.headline}`}
+                style={{ aspectRatio: `${item.width} / ${item.height}` }}
+                className="group relative block w-full break-inside-avoid overflow-hidden border border-[#E8E0D4] bg-[#24231F] text-left transition-colors duration-300 hover:border-[#D97732] cursor-pointer focus-visible:outline-2 focus-visible:outline-[#D97732]"
+              >
+                <Image
+                  src={item.src}
+                  alt={item.headline}
+                  fill
+                  loading="lazy"
+                  sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 20vw"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#20201D]/85 via-[#20201D]/30 to-transparent p-2.5 sm:p-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <span className="block text-[10px] sm:text-[11px] font-semibold tracking-[0.06em] text-[#FFFAF0] truncate">
+                    {item.tag}
+                  </span>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       {/* Rich Popup Project Card with Card Menu & Minus/Plus Zoom Controls */}
       <Dialog
         open={Boolean(activeEntry)}
@@ -615,7 +867,7 @@ export function WorkCompleteArchive() {
                     >
                       <div className="px-4 py-3 border-b border-[#E8E0D4] flex items-center justify-between">
                         <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#D97732]">
-                          Project Index ({DOME_ITEMS.length})
+                          Project Index ({ALL_SHOWCASE_ITEMS.length})
                         </span>
                         <button
                           type="button"
@@ -627,7 +879,7 @@ export function WorkCompleteArchive() {
                         </button>
                       </div>
                       <div className="flex-1 overflow-y-auto divide-y divide-[#E8E0D4]/70">
-                        {DOME_ITEMS.map((item, idx) => {
+                        {ALL_SHOWCASE_ITEMS.map((item, idx) => {
                           const isCurrent = idx === lightboxIdx;
                           return (
                             <button
@@ -678,7 +930,7 @@ export function WorkCompleteArchive() {
                     </button>
                     <span className="text-xs font-semibold tabular-nums text-[#69665F] px-2">
                       {String((lightboxIdx ?? 0) + 1).padStart(2, "0")} /{" "}
-                      {DOME_ITEMS.length}
+                      {ALL_SHOWCASE_ITEMS.length}
                     </span>
                     <button
                       type="button"

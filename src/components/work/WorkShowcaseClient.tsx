@@ -34,8 +34,8 @@ const ZOOM_PICTURES: WorkPortfolioItem[] = [
     title: "Signage Solutions",
     description:
       "3D illuminated signage and storefront branding across retail, hospitality and F&B categories.",
-    image: "/images/projects/3d-signages/tasva.png",
-    imageAlt: "Signage Solutions — Tasva 3D illuminated storefront branding",
+    image: "/images/projects/3d-signages/whatsapp-image-2026-07-07-at-3-12-37-pm.jpeg",
+    imageAlt: "Signage Solutions — 3D illuminated storefront branding",
     positionClass:
       "relative w-[54vw] h-[34vw] sm:w-[34vw] sm:h-[22vw] lg:w-[26vw] lg:h-[17vw]",
     isCenter: true,
@@ -47,20 +47,20 @@ const ZOOM_PICTURES: WorkPortfolioItem[] = [
     title: "Renault Duster — Corporate Office Launch",
     description:
       "Large-format wall murals, reception branding and workstation graphics for the Duster relaunch.",
-    image: "/images/projects/renault/renault-branding-17.jpeg",
+    image: "/images/projects/renault/renault-branding-12.jpeg",
     imageAlt: "Renault Duster — Corporate Office Launch",
     positionClass:
       "relative -top-[27vh] sm:-top-[29vh] left-[6vw] sm:left-[5vw] w-[42vw] h-[27vw] sm:w-[34vw] sm:h-[23vw] lg:w-[32vw] lg:h-[20vw]",
   },
   {
-    id: "namma-adigas-signage",
-    category: "Portfolio · Signage",
-    folderSlug: "3d-signages",
-    title: "Signage Solutions",
+    id: "corporate-events-portrait",
+    category: "Portfolio · Corporate",
+    folderSlug: "corporate-events",
+    title: "Corporate Events & Conferences I",
     description:
-      "3D illuminated signage and storefront branding across retail, hospitality and F&B categories.",
-    image: "/images/projects/3d-signages/namma-adigas-1.jpeg",
-    imageAlt: "Signage Solutions — Namma Adiga's 3D illuminated storefront branding",
+      "Stage production, LED experiences and executive décor crafted for large-scale corporate gatherings.",
+    image: "/images/projects/corporate-events/corporate-events-15.jpeg",
+    imageAlt: "Corporate Events & Conferences I — Stage and delegate experience",
     positionClass:
       "relative -top-[8vh] sm:-top-[10vh] -left-[34vw] sm:-left-[27vw] lg:-left-[24vw] w-[26vw] h-[35vw] sm:w-[20vw] sm:h-[27vw] lg:w-[17vw] lg:h-[23vw]",
   },
@@ -71,7 +71,7 @@ const ZOOM_PICTURES: WorkPortfolioItem[] = [
     title: "Outdoor Branding & Large-Format Fabrication",
     description:
       "Site hoardings, façade wraps and architectural-scale branding for real estate and commercial projects.",
-    image: "/images/projects/dnd/dnd.png",
+    image: "/images/projects/dnd/whatsapp-image-2026-07-07-at-1-30-54-pm.jpeg",
     imageAlt: "Outdoor Branding & Large-Format Fabrication",
     positionClass:
       "relative left-[35vw] sm:left-[29vw] lg:left-[26vw] w-[32vw] h-[24vw] sm:w-[25vw] sm:h-[18vw] lg:w-[23vw] lg:h-[17vw]",
@@ -83,7 +83,7 @@ const ZOOM_PICTURES: WorkPortfolioItem[] = [
     title: "Maruti Suzuki — Car Mela",
     description:
       "Dealership-led on-ground activation — entrance branding, customer lounges and display zones.",
-    image: "/images/projects/car-mela/car-mela-1.jpeg",
+    image: "/images/projects/car-mela/car-mela-13.jpeg",
     imageAlt: "Maruti Suzuki — Car Mela",
     positionClass:
       "relative top-[26vh] sm:top-[27.5vh] left-[5vw] w-[38vw] h-[27vw] sm:w-[24vw] sm:h-[17vw] lg:w-[20vw] lg:h-[14vw]",
@@ -95,7 +95,7 @@ const ZOOM_PICTURES: WorkPortfolioItem[] = [
     title: "Corporate Events & Conferences II",
     description:
       "Traditional and contemporary décor elements crafted for award nights and delegate experiences.",
-    image: "/images/projects/corporate-events/corporate-events-12.jpeg",
+    image: "/images/projects/corporate-events/corporate-events-3.jpeg",
     imageAlt: "Corporate Events & Conferences II",
     positionClass:
       "relative top-[25vh] sm:top-[27.5vh] -left-[29vw] sm:-left-[24vw] lg:-left-[22vw] w-[34vw] h-[22vw] sm:w-[28vw] sm:h-[18vw] lg:w-[26vw] lg:h-[15vw]",
@@ -107,7 +107,7 @@ const ZOOM_PICTURES: WorkPortfolioItem[] = [
     title: "Fleet & Vehicle Branding",
     description:
       "Full vehicle wraps and mobile studio units — brand visibility that travels with the business.",
-    image: "/images/projects/vehicle-branding/renault-bus-4.jpeg",
+    image: "/images/projects/vehicle-branding/whatsapp-image-2026-07-07-at-1-50-52-pm.jpeg",
     imageAlt: "Fleet & Vehicle Branding",
     positionClass:
       "relative top-[23vh] sm:top-[23vh] left-[32vw] sm:left-[26vw] lg:left-[24vw] w-[26vw] h-[19vw] sm:w-[19vw] sm:h-[14vw] lg:w-[16vw] lg:h-[12vw]",

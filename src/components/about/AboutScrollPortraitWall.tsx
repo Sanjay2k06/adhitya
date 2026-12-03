@@ -10,15 +10,15 @@ gsap.registerPlugin(ScrollTrigger);
 const PORTRAIT_ROWS = [
   [
     {
-      src: "/images/projects/3d-signages/namma-adigas-1.jpeg",
-      alt: "Signage Solutions — 3D illuminated signage and storefront branding",
+      src: "/images/projects/3d-signages/namma-adigas-2.jpeg",
+      alt: "Signage Solutions — Namma Adiga's illuminated 3D facade",
       caption: "Signage Solutions",
       align: "lg:mt-0",
     },
     {
-      src: "/images/projects/euro-grip/euro-grip-1.png",
-      alt: "Eurogrip — Tyre Brand Experience",
-      caption: "Eurogrip — Tyre Brand Experience",
+      src: "/images/projects/3d-signages/nova-life-hospital-2.jpeg",
+      alt: "Signage Solutions — Nova Life Hospital architectural sign",
+      caption: "Signage Solutions",
       align: "lg:mt-16",
     },
     {
@@ -30,8 +30,8 @@ const PORTRAIT_ROWS = [
   ],
   [
     {
-      src: "/images/projects/3d-signages/nova-life-hospital-1.jpeg",
-      alt: "Signage Solutions — Nova Life Hospital illuminated signage",
+      src: "/images/projects/3d-signages/v-care-mediscon-hospital.jpeg",
+      alt: "Signage Solutions — V-Care Mediscon Hospital illuminated signage",
       caption: "Signage Solutions",
       align: "lg:mt-10",
     },
@@ -42,15 +42,15 @@ const PORTRAIT_ROWS = [
       align: "lg:mt-0",
     },
     {
-      src: "/images/projects/3d-signages/ramaiah-hospital-2.jpeg",
-      alt: "Signage Solutions — Ramaiah Hospital architectural signage",
-      caption: "Signage Solutions",
+      src: "/images/projects/renault/renault-branding-11.jpeg",
+      alt: "Renault Duster — Corporate Office Launch wall graphics",
+      caption: "Renault Duster — Corporate Office Launch",
       align: "lg:mt-14",
     },
   ],
   [
     {
-      src: "/images/projects/subway/subway1.jpeg",
+      src: "/images/projects/subway/subway4.jpeg",
       alt: "Exhibition, Fabrication & Retail Branding — Subway",
       caption: "Exhibition, Fabrication & Retail Branding",
       align: "lg:mt-4",
@@ -62,9 +62,9 @@ const PORTRAIT_ROWS = [
       align: "lg:mt-16",
     },
     {
-      src: "/images/projects/neelkanth-gold-diamonds/neelkanth-3.jpeg",
-      alt: "Exhibition, Fabrication & Retail Branding — Neelkanth",
-      caption: "Exhibition, Fabrication & Retail Branding",
+      src: "/images/projects/glow-sign-boards/orientbell-1.jpeg",
+      alt: "Signage Solutions — Orientbell showroom signage",
+      caption: "Signage Solutions",
       align: "lg:mt-2",
     },
   ],

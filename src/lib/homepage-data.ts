@@ -61,9 +61,9 @@ export const HOME_CAPABILITIES: CapabilityCardData[] = [
     number: "02",
     title: "INSTALLATION",
     href: "/services#btl",
-    image: "/images/projects/3d-signages/ramaiah-hospital-1.jpeg",
+    image: "/images/projects/medplus-installation-pictures/04-project-completed.jpg",
     imageAlt:
-      "Signage Solutions — 3D illuminated signage and storefront branding across retail, hospitality and F&B categories",
+      "MedPlus — Store Signage’s: Illuminated 3D storefront signage with bilingual Kannada-English branding",
     revealDirection: "horizontal",
   },
   {
@@ -79,7 +79,7 @@ export const HOME_CAPABILITIES: CapabilityCardData[] = [
     number: "04",
     title: "RETAIL",
     href: "/services#btl",
-    image: "/images/projects/3d-signages/tasva.png",
+    image: "/images/projects/3d-signages/aativa-salon.jpeg",
     imageAlt:
       "Signage Solutions — 3D illuminated signage and storefront branding",
     revealDirection: "horizontal",
@@ -147,7 +147,7 @@ export const IN_HOUSE_MACHINERY: MachineryCategoryData[] = [
     label: "Cutting & Finishing",
     title: "Signage Solutions",
     specBadge: "5-Axis CNC Gantry & Fiber Laser",
-    image: "/images/projects/3d-signages/swiggy-insta-mart.jpeg",
+    image: "/images/projects/3d-signages/berkowits-1.jpeg",
     imageAlt:
       "Signage Solutions — 3D illuminated signage and storefront branding across retail, hospitality and F&B categories",
   },
@@ -165,7 +165,7 @@ export const IN_HOUSE_MACHINERY: MachineryCategoryData[] = [
     label: "Quality & Dry-Fit Assembly",
     title: "MedPlus — Store Signage’s",
     specBadge: "100% Pre-Site Verification",
-    image: "/images/projects/medplus-installation-pictures/04-project-completed.jpg",
+    image: "/images/projects/medplus-installation-pictures/02-work-in-progress.jpg",
     imageAlt:
       "MedPlus — Store Signage’s: Illuminated 3D storefront signage with bilingual Kannada-English branding for round-the-clock visibility",
   },
@@ -232,7 +232,7 @@ export const ATL_SERVICES: ServiceTileData[] = [
   },
   {
     title: "Unipoles & Large Formats",
-    image: "/images/projects/3d-signages/ramaiah-hospital-1.jpeg",
+    image: "/images/projects/3d-signages/ramaiah-hospital-3.jpeg",
     imageAlt:
       "Signage Solutions — 3D illuminated signage and storefront branding",
     href: "/services#atl",
@@ -246,7 +246,7 @@ export const ATL_SERVICES: ServiceTileData[] = [
   },
   {
     title: "Building Wraps & Facades",
-    image: "/images/projects/dnd/dnd.png",
+    image: "/images/projects/dnd/whatsapp-image-2026-07-07-at-1-30-49-pm.jpeg",
     imageAlt:
       "Outdoor Branding & Large-Format Fabrication — Façade wraps and architectural-scale branding",
     href: "/services#atl",
@@ -260,7 +260,7 @@ export const ATL_SERVICES: ServiceTileData[] = [
   },
   {
     title: "Large-Format Printing",
-    image: "/images/projects/renault/renault-branding-17.jpeg",
+    image: "/images/projects/renault/renault-branding-10.jpeg",
     imageAlt:
       "Renault Duster — Corporate Office Launch: Large-format wall murals, reception branding and workstation graphics",
     href: "/services#atl",
@@ -270,7 +270,7 @@ export const ATL_SERVICES: ServiceTileData[] = [
 export const BTL_SERVICES: ServiceTileData[] = [
   {
     title: "Retail & In-Store Branding",
-    image: "/images/projects/3d-signages/tasva.png",
+    image: "/images/projects/3d-signages/mohith-jewels-diamond.jpeg",
     imageAlt:
       "Signage Solutions — 3D illuminated signage and storefront branding across retail, hospitality and F&B categories",
     href: "/services#btl",
@@ -284,21 +284,21 @@ export const BTL_SERVICES: ServiceTileData[] = [
   },
   {
     title: "Mall Activations & Promotions",
-    image: "/images/projects/car-mela/car-mela-1.jpeg",
+    image: "/images/projects/car-mela/car-mela-12.jpeg",
     imageAlt:
       "Maruti Suzuki — Car Mela: Dealership-led on-ground activation — entrance branding, customer lounges and display zones",
     href: "/services#btl",
   },
   {
     title: "Corporate Events & Conferences",
-    image: "/images/projects/corporate-events/corporate-events-12.jpeg",
+    image: "/images/projects/corporate-events/corporate-events-14.jpeg",
     imageAlt:
-      "Corporate Events & Conferences II — Traditional and contemporary décor elements crafted for award nights and delegate experiences",
+      "Corporate Events & Conferences I — Stage production, LED experiences and executive branding",
     href: "/services#btl",
   },
   {
     title: "Custom Fabrication",
-    image: "/images/projects/euro-grip/eurogrip-stall-1.png",
+    image: "/images/projects/euro-grip/euro-grip-2.png",
     imageAlt:
       "Eurogrip — Tyre Brand Experience: Custom fabricated exhibition and brand experience environments",
     href: "/services#btl",

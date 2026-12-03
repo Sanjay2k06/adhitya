@@ -28,7 +28,7 @@ const WHEEL_ITEMS: WheelWorkCard[] = [
     title: "Renault Duster — Corporate Office Launch",
     description:
       "Large-format wall murals, reception branding and workstation graphics for the Duster relaunch.",
-    image: "/images/projects/renault/renault-branding-1.jpeg",
+    image: "/images/projects/renault/renault-branding-2.jpeg",
     imageAlt:
       "Renault Duster — Corporate Office Launch: Large-format wall murals, reception branding and workstation graphics",
   },
@@ -37,7 +37,7 @@ const WHEEL_ITEMS: WheelWorkCard[] = [
     title: "Signage Solutions",
     description:
       "3D illuminated signage and storefront branding across retail, hospitality and F&B categories.",
-    image: "/images/projects/3d-signages/swiggy-insta-mart.jpeg",
+    image: "/images/projects/3d-signages/jhoomer-29.jpeg",
     imageAlt:
       "Signage Solutions — 3D illuminated signage and storefront branding across retail, hospitality and F&B categories",
   },
@@ -46,7 +46,7 @@ const WHEEL_ITEMS: WheelWorkCard[] = [
     title: "Eurogrip — Tyre Brand Experience",
     description:
       "In-office and in-shop brand environments built for a leading two-wheeler tyre specialist.",
-    image: "/images/projects/euro-grip/eurogrip-stall-1.png",
+    image: "/images/projects/euro-grip/eurogrip-in-shop-2.jpeg",
     imageAlt:
       "Eurogrip — Tyre Brand Experience: In-office and in-shop brand environments built for a leading two-wheeler tyre specialist",
   },
@@ -55,7 +55,7 @@ const WHEEL_ITEMS: WheelWorkCard[] = [
     title: "MedPlus — Store Signage’s",
     description:
       "Illuminated 3D storefront signage with bilingual Kannada-English branding, designed and installed for round-the-clock shopfront visibility.",
-    image: "/images/projects/medplus-installation-pictures/04-project-completed.jpg",
+    image: "/images/projects/medplus-installation-pictures/03-during-the-work.jpg",
     imageAlt:
       "MedPlus — Store Signage’s: Illuminated 3D storefront signage with bilingual Kannada-English branding",
   },
@@ -64,7 +64,7 @@ const WHEEL_ITEMS: WheelWorkCard[] = [
     title: "Corporate Events & Conferences II",
     description:
       "Traditional and contemporary décor elements crafted for award nights and delegate experiences.",
-    image: "/images/projects/corporate-events/corporate-events-12.jpeg",
+    image: "/images/projects/corporate-events/corporate-events-20.jpeg",
     imageAlt:
       "Corporate Events & Conferences II — Traditional and contemporary décor elements crafted for award nights and delegate experiences",
   },
@@ -73,7 +73,7 @@ const WHEEL_ITEMS: WheelWorkCard[] = [
     title: "Signage Solutions",
     description:
       "3D illuminated signage and storefront branding across retail, hospitality and F&B categories.",
-    image: "/images/projects/3d-signages/tasva.png",
+    image: "/images/projects/3d-signages/my-chicken-more.jpeg",
     imageAlt:
       "Signage Solutions — 3D illuminated storefront branding crafted in-house",
   },

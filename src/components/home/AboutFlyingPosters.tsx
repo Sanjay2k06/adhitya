@@ -6,22 +6,22 @@ import { cn } from "@/lib/utils";
 
 const FLYING_POSTERS = [
   {
-    src: "/images/projects/renault/renault-branding-17.jpeg",
+    src: "/images/projects/renault/renault-branding-14.jpeg",
     alt: "Renault Duster — Corporate Office Launch",
     label: "Renault Duster — Corporate Office Launch",
   },
   {
-    src: "/images/projects/real-estate/whatsapp-image-2026-07-07-at-1-44-11-pm-1.jpeg",
+    src: "/images/projects/real-estate/whatsapp-image-2026-07-07-at-1-44-11-pm.jpeg",
     alt: "Outdoor Branding & Large-Format Fabrication",
     label: "Outdoor Branding & Large-Format Fabrication",
   },
   {
-    src: "/images/projects/corporate-events/corporate-events-12.jpeg",
-    alt: "Corporate Events & Conferences II",
-    label: "Corporate Events & Conferences II",
+    src: "/images/projects/corporate-events/corporate-events-19.jpeg",
+    alt: "Corporate Events & Conferences I",
+    label: "Corporate Events & Conferences I",
   },
   {
-    src: "/images/projects/euro-grip/eurogrip-stall-1.png",
+    src: "/images/projects/euro-grip/eurogrip-in-shop-1.png",
     alt: "Eurogrip — Tyre Brand Experience",
     label: "Eurogrip — Tyre Brand Experience",
   },

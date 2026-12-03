@@ -10,42 +10,42 @@ import { cn } from "@/lib/utils";
 const SECTOR_SLIDES = [
   {
     sector: CLIENT_SECTORS[0],
-    image: "/images/projects/renault/renault-branding-17.jpeg",
+    image: "/images/projects/renault/renault-branding-5.jpeg",
     imageAlt: "Renault Duster — Corporate Office Launch",
   },
   {
     sector: CLIENT_SECTORS[1],
-    image: "/images/projects/vehicle-branding/renault-bus-4.jpeg",
+    image: "/images/projects/vehicle-branding/renault-bus-1.jpeg",
     imageAlt: "Fleet & Vehicle Branding",
   },
   {
     sector: CLIENT_SECTORS[2],
-    image: "/images/projects/3d-signages/tasva.png",
-    imageAlt: "Signage Solutions — Tasva Flagship",
+    image: "/images/projects/neelkanth-gold-diamonds/neelkanth-2.jpeg",
+    imageAlt: "Exhibition, Fabrication & Retail Branding — Neelkanth Gold & Diamonds",
   },
   {
     sector: CLIENT_SECTORS[3],
-    image: "/images/projects/real-estate/whatsapp-image-2026-07-07-at-1-44-11-pm-1.jpeg",
+    image: "/images/projects/real-estate/whatsapp-image-2026-07-07-at-1-50-28-pm.jpeg",
     imageAlt: "Outdoor Branding & Large-Format Fabrication",
   },
   {
     sector: CLIENT_SECTORS[4],
-    image: "/images/projects/dnd/dnd.png",
+    image: "/images/projects/dnd/whatsapp-image-2026-07-07-at-1-30-51-pm.jpeg",
     imageAlt: "Outdoor Branding & Large-Format Fabrication — DND",
   },
   {
     sector: CLIENT_SECTORS[5],
-    image: "/images/projects/medplus-installation-pictures/04-project-completed.jpg",
+    image: "/images/projects/medplus-installation-pictures/01-branch-activation.jpg",
     imageAlt: "MedPlus — Store Signage’s",
   },
   {
     sector: CLIENT_SECTORS[6],
-    image: "/images/projects/corporate-events/corporate-events-12.jpeg",
+    image: "/images/projects/corporate-events/corporate-events-21.jpeg",
     imageAlt: "Corporate Events & Conferences II",
   },
   {
     sector: CLIENT_SECTORS[7],
-    image: "/images/projects/car-mela/car-mela-1.jpeg",
+    image: "/images/projects/car-mela/car-mela-10.jpeg",
     imageAlt: "Maruti Suzuki — Car Mela",
   },
 ];

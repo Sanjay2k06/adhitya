@@ -23,42 +23,42 @@ const ATL_ITEMS = [
     title: "Hoardings & Billboards",
     description:
       "Site hoardings, façade wraps and architectural-scale branding for real estate and commercial projects.",
-    image: "/images/projects/real-estate/whatsapp-image-2026-07-07-at-1-44-11-pm-1.jpeg",
+    image: "/images/projects/real-estate/whatsapp-image-2026-07-07-at-1-50-35-pm.jpeg",
     imageAlt: "Outdoor Branding & Large-Format Fabrication",
   },
   {
     title: "Unipoles & Large Formats",
     description:
       "3D illuminated signage and storefront branding across retail, hospitality and F&B categories.",
-    image: "/images/projects/3d-signages/ramaiah-hospital-1.jpeg",
-    imageAlt: "Signage Solutions — Ramaiah Hospital",
+    image: "/images/projects/3d-signages/whatsapp-image-2026-07-07-at-3-08-46-pm-1.jpeg",
+    imageAlt: "Signage Solutions — Exterior Architectural Signage",
   },
   {
     title: "Transit Advertising",
     description:
       "Full vehicle wraps and mobile studio units — brand visibility that travels with the business.",
-    image: "/images/projects/vehicle-branding/renault-bus-4.jpeg",
+    image: "/images/projects/vehicle-branding/renault-bus-2.jpeg",
     imageAlt: "Fleet & Vehicle Branding",
   },
   {
     title: "Building Wraps & Facades",
     description:
       "Site hoardings, façade wraps and architectural-scale branding for real estate and commercial projects.",
-    image: "/images/projects/dnd/dnd.png",
+    image: "/images/projects/dnd/whatsapp-image-2026-07-07-at-1-30-52-pm.jpeg",
     imageAlt: "Outdoor Branding & Large-Format Fabrication",
   },
   {
     title: "Mall & Commercial Branding",
     description:
       "Entrance structures and storefront branding for premium retail environments.",
-    image: "/images/projects/neelkanth-gold-diamonds/neelkanth-1.jpeg",
+    image: "/images/projects/neelkanth-gold-diamonds/neelkanth-4.jpeg",
     imageAlt: "Exhibition, Fabrication & Retail Branding",
   },
   {
     title: "Large-Format Printing",
     description:
       "Large-format wall murals, reception branding and workstation graphics for brand launches.",
-    image: "/images/projects/renault/renault-branding-17.jpeg",
+    image: "/images/projects/renault/renault-branding-6.jpeg",
     imageAlt: "Renault Duster — Corporate Office Launch",
   },
 ];
@@ -68,42 +68,42 @@ const BTL_ITEMS = [
     title: "Retail & In-Store Branding",
     description:
       "3D illuminated signage and storefront branding across retail, hospitality and F&B categories.",
-    image: "/images/projects/3d-signages/tasva.png",
-    imageAlt: "Signage Solutions — Tasva Flagship",
+    image: "/images/projects/3d-signages/whatsapp-image-2026-07-07-at-3-08-55-pm.jpeg",
+    imageAlt: "Signage Solutions — Storefront Branding",
   },
   {
     title: "POS Displays & Standees",
     description:
       "In-office and in-shop brand environments built for a leading two-wheeler tyre specialist.",
-    image: "/images/projects/euro-grip/eurogrip-in-shop.png",
+    image: "/images/projects/glow-sign-boards/eurogrip-gsb-1.jpeg",
     imageAlt: "Eurogrip — Tyre Brand Experience",
   },
   {
     title: "Mall Activations & Promotions",
     description:
       "Dealership-led on-ground activation — entrance branding, customer lounges and display zones.",
-    image: "/images/projects/car-mela/car-mela-1.jpeg",
+    image: "/images/projects/car-mela/car-mela-11.jpeg",
     imageAlt: "Maruti Suzuki — Car Mela",
   },
   {
     title: "Corporate Events & Conferences",
     description:
       "Stage production, LED experiences and traditional or contemporary décor for corporate conferences and award nights.",
-    image: "/images/projects/corporate-events/corporate-events-12.jpeg",
-    imageAlt: "Corporate Events & Conferences II",
+    image: "/images/projects/corporate-events/corporate-events-25.jpeg",
+    imageAlt: "Corporate Events & Conferences I",
   },
   {
     title: "Custom Fabrication",
     description:
-      "In-office and in-shop brand environments built for a leading two-wheeler tyre specialist.",
-    image: "/images/projects/euro-grip/eurogrip-stall-1.png",
-    imageAlt: "Eurogrip — Tyre Brand Experience",
+      "Modular retail counters, custom joinery and illuminated storefront branding fabricated in-house.",
+    image: "/images/projects/subway/subway2.jpeg",
+    imageAlt: "Exhibition, Fabrication & Retail Branding — Subway",
   },
   {
     title: "Promotional Display Materials",
     description:
       "In-office and in-shop brand environments and illuminated dealer signage for retail visibility.",
-    image: "/images/projects/glow-sign-boards/eurogrip-gsb-6.jpeg",
+    image: "/images/projects/glow-sign-boards/eurogrip-gsb-7.jpeg",
     imageAlt: "Eurogrip — Tyre Brand Experience",
   },
 ];
@@ -153,8 +153,8 @@ export default function ServicesPage() {
           </div>
 
           <GsapImageReveal
-            src="/images/projects/dnd/dnd.png"
-            alt="Large-scale architectural brand environment crafted by Aditya Outdoors"
+            src="/images/projects/car-mela/car-mela-1.jpeg"
+            alt="Maruti Suzuki — Car Mela on-ground brand environment crafted by Aditya Outdoors"
             direction="vertical"
             aspectClassName="aspect-[16/9] lg:aspect-[21/9]"
             sizes="(max-width: 768px) 100vw, 92vw"
@@ -260,8 +260,8 @@ export default function ServicesPage() {
       <section className="relative bg-[#FFFAF0] text-[#20201D] overflow-hidden py-24 lg:py-32">
         <div className="absolute inset-0 opacity-12">
           <Image
-            src="/images/projects/3d-signages/tasva.png"
-            alt="Aditya Outdoors architectural illuminated retail execution"
+            src="/images/projects/euro-grip/eurogrip-stall.jpeg"
+            alt="Eurogrip — Tyre Brand Experience exhibition pavilion crafted by Aditya Outdoors"
             fill
             sizes="100vw"
             loading="lazy"

@@ -60,8 +60,8 @@ function CenterParallaxImage() {
         className="relative h-full w-full bg-[#24231F]"
       >
         <Image
-          src="/images/projects/3d-signages/tasva.png"
-          alt="Aditya Outdoors unified print, fabrication, transit, and retail execution"
+          src="/images/projects/dnd/dnd.png"
+          alt="Outdoor Branding & Large-Format Fabrication — Aditya Outdoors architectural execution"
           fill
           sizes="100vw"
           className="object-cover"
