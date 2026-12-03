@@ -9,7 +9,6 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
-  Expand,
   Minus,
   Plus,
 } from "lucide-react";
@@ -27,8 +26,8 @@ gsap.registerPlugin(ScrollTrigger);
 
 const STEP_IMAGES = [
   {
-    src: "/images/projects/medplus-installation-pictures/02-campaign-visibility.jpg",
-    alt: "Discovery site audit and store visibility objective alignment",
+    src: "/images/projects/medplus-installation-pictures/1.jpeg",
+    alt: "Discovery site survey and existing storefront assessment",
   },
   {
     src: "/images/projects/real-estate/whatsapp-image-2026-07-07-at-1-50-35-pm-1.jpeg",
@@ -47,7 +46,7 @@ const STEP_IMAGES = [
     alt: "Disciplined logistics and on-ground illuminated signage mounting",
   },
   {
-    src: "/images/projects/medplus-installation-pictures/1.jpeg",
+    src: "/images/projects/medplus-installation-pictures/02-campaign-visibility.jpg",
     alt: "Quality verification, lighting checks and flagship handover",
   },
 ];
@@ -225,10 +224,10 @@ export function ProcessCircularSplitRoll() {
     >
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-10 lg:px-14 flex-1 flex flex-col justify-center">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* Left: Portfolio & Image Gallery Showcase */}
-          <div className="lg:col-span-6 space-y-4">
-            {/* Main Active Portfolio Frame */}
-            <div className="relative group aspect-[16/11] w-full overflow-hidden border border-[#E8E0D4] bg-[#24231F] shadow-2xl">
+          {/* Left: Enlarged Portfolio & Image Gallery Showcase */}
+          <div className="lg:col-span-7 space-y-5">
+            {/* Main Active Portfolio Frame (Clean borderless large image, no Zoom overlay button) */}
+            <div className="relative group h-[300px] sm:h-[430px] lg:h-[540px] w-full overflow-hidden border border-[#E8E0D4] bg-[#24231F] shadow-2xl">
               <AnimatePresence mode="wait" custom={direction}>
                 <motion.div
                   key={currentImage.src}
@@ -262,44 +261,25 @@ export function ProcessCircularSplitRoll() {
                     src={currentImage.src}
                     alt={currentImage.alt}
                     fill
-                    sizes="(max-width: 1024px) 100vw, 48vw"
+                    sizes="(max-width: 1024px) 100vw, 58vw"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   />
-
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#20201D]/65 via-transparent to-transparent"
-                  />
-
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setZoomScale(1);
-                      setPopupOpen(true);
-                    }}
-                    aria-label="Open full image gallery preview"
-                    className="absolute bottom-4 right-4 z-10 inline-flex items-center gap-1.5 bg-[#D97732] px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#FFFFFF] shadow-lg hover:bg-[#c56726] transition-colors cursor-pointer"
-                  >
-                    <Expand className="h-3.5 w-3.5" />
-                    <span>Zoom</span>
-                  </button>
                 </motion.div>
               </AnimatePresence>
             </div>
 
-            {/* Interactive Portfolio Thumbnail Gallery Strip */}
+            {/* Interactive Portfolio Thumbnail Gallery Strip (Enlarged Thumbnails) */}
             <div className="flex items-center gap-3">
               <button
                 type="button"
                 onClick={() => selectStep(activeIndex - 1)}
                 aria-label="Previous workflow stage"
-                className="inline-flex h-12 w-10 shrink-0 items-center justify-center border border-[#E8E0D4] bg-[#FFFFFF] text-[#20201D] hover:border-[#D97732] hover:text-[#D97732] transition-colors cursor-pointer"
+                className="inline-flex h-16 sm:h-20 w-10 shrink-0 items-center justify-center border border-[#E8E0D4] bg-[#FFFFFF] text-[#20201D] hover:border-[#D97732] hover:text-[#D97732] transition-colors cursor-pointer"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
 
-              <div className="grid grid-cols-6 gap-2 flex-1">
+              <div className="grid grid-cols-6 gap-2.5 flex-1">
                 {STEP_IMAGES.map((img, idx) => {
                   const isActive = idx === activeIndex;
                   const stepMeta = HOW_WE_WORK_STEPS[idx];
@@ -312,17 +292,17 @@ export function ProcessCircularSplitRoll() {
                       whileTap={{ scale: 0.96 }}
                       aria-label={`View gallery image for ${stepMeta?.title ?? "stage"}`}
                       className={cn(
-                        "relative aspect-[4/3] w-full overflow-hidden border bg-[#24231F] transition-all duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#D97732]",
+                        "relative h-16 sm:h-20 w-full overflow-hidden border bg-[#24231F] transition-all duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#D97732]",
                         isActive
                           ? "border-[#D97732] ring-2 ring-[#D97732]/40 scale-[1.03]"
-                          : "border-[#E8E0D4] opacity-70 hover:opacity-100 hover:border-[#D97732]/60"
+                          : "border-[#E8E0D4] opacity-75 hover:opacity-100 hover:border-[#D97732]/60"
                       )}
                     >
                       <Image
                         src={img.src}
                         alt={img.alt}
                         fill
-                        sizes="(max-width: 640px) 16vw, 90px"
+                        sizes="(max-width: 640px) 18vw, 140px"
                         className="object-cover"
                       />
                     </motion.button>
@@ -334,15 +314,15 @@ export function ProcessCircularSplitRoll() {
                 type="button"
                 onClick={() => selectStep(activeIndex + 1)}
                 aria-label="Next workflow stage"
-                className="inline-flex h-12 w-10 shrink-0 items-center justify-center border border-[#E8E0D4] bg-[#FFFFFF] text-[#20201D] hover:border-[#D97732] hover:text-[#D97732] transition-colors cursor-pointer"
+                className="inline-flex h-16 sm:h-20 w-10 shrink-0 items-center justify-center border border-[#E8E0D4] bg-[#FFFFFF] text-[#20201D] hover:border-[#D97732] hover:text-[#D97732] transition-colors cursor-pointer"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
             </div>
           </div>
 
-          {/* Right: Spacious Editorial Step Details */}
-          <div className="lg:col-span-6 space-y-8">
+          {/* Right: Spacious Editorial Step Details (All numbers removed) */}
+          <div className="lg:col-span-5 space-y-8">
             <div className="h-[2px] w-full bg-[#E8E0D4] overflow-hidden">
               <div
                 ref={progressBarRef}
@@ -353,7 +333,7 @@ export function ProcessCircularSplitRoll() {
               />
             </div>
 
-            <div className="overflow-hidden min-h-[300px] sm:min-h-[340px] flex flex-col justify-center">
+            <div className="overflow-hidden min-h-[280px] sm:min-h-[320px] flex flex-col justify-center">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentStep.number}
@@ -363,10 +343,7 @@ export function ProcessCircularSplitRoll() {
                   transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
                   className="space-y-6"
                 >
-                  <div className="space-y-3">
-                    <span className="block font-heading text-3xl sm:text-4xl font-bold text-[#D97732]">
-                      {currentStep.number}
-                    </span>
+                  <div>
                     <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#20201D] leading-tight">
                       {currentStep.title}
                     </h2>
@@ -407,7 +384,7 @@ export function ProcessCircularSplitRoll() {
         <DialogContent className="max-w-4xl p-0 overflow-hidden bg-[#FFFAF0]">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E8E0D4] bg-[#FFFFFF] px-5 py-4 pr-14">
             <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="accent">Stage {currentStep.number} / 06</Badge>
+              <Badge variant="accent">{currentStep.title}</Badge>
               <Badge variant="outline">{currentStep.deliverable}</Badge>
             </div>
 
