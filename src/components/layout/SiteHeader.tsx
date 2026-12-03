@@ -356,13 +356,23 @@ export function SiteHeader() {
                       <Mail className="h-4 w-4 text-[#D97732] shrink-0" />
                       <span>{SITE_INFO.email}</span>
                     </a>
-                    <a
-                      href={`tel:${SITE_INFO.phone.replace(/\s+/g, "")}`}
-                      className="flex items-center gap-3 hover:text-[#D97732] transition-colors"
-                    >
-                      <Phone className="h-4 w-4 text-[#D97732] shrink-0" />
-                      <span>{SITE_INFO.phone}</span>
-                    </a>
+                    <div className="flex items-start gap-3">
+                      <Phone className="h-4 w-4 text-[#D97732] shrink-0 mt-0.5" />
+                      <div className="flex flex-col gap-1">
+                        <a
+                          href={`tel:${SITE_INFO.phone.replace(/\s+/g, "")}`}
+                          className="hover:text-[#D97732] transition-colors"
+                        >
+                          {SITE_INFO.phone}
+                        </a>
+                        <a
+                          href={`tel:${SITE_INFO.secondaryPhone.replace(/\s+/g, "")}`}
+                          className="hover:text-[#D97732] transition-colors"
+                        >
+                          {SITE_INFO.secondaryPhone}
+                        </a>
+                      </div>
+                    </div>
                     <div className="flex items-start gap-3">
                       <MapPin className="h-4 w-4 text-[#D97732] shrink-0 mt-0.5" />
                       <span className="text-xs text-[#FFFFFF]/70 leading-relaxed">

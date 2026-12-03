@@ -60,6 +60,7 @@ export const SITE_INFO = {
   tagline: "Brands. Beyond Spaces.",
   email: "prasadcvs@adityaoutdoors.com",
   phone: "+91 99800 48111",
+  secondaryPhone: "+91 96000 38138",
   hqAddress: "Yeshwanthpur Suburb II Stage, Peenya 1st Stage, Bengaluru",
   plantAddress: "Yeshwanthpur Suburb II Stage, Peenya 1st Stage, Bengaluru",
   hours: "Monday – Saturday, 09:30 – 19:00 IST",

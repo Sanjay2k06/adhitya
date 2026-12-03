@@ -56,6 +56,8 @@ const CONTACT_ITEMS = [
     label: "PHONE",
     value: "+91 99800 48111",
     href: "tel:+919980048111",
+    secondaryValue: "+91 96000 38138",
+    secondaryHref: "tel:+919600038138",
     icon: Phone,
     external: false,
   },
@@ -267,8 +269,7 @@ export function ContactExperienceClient() {
       `Dimensions: ${safeWidth} ft × ${safeHeight} ft (${areaPerPiece.toFixed(
         1
       )} sq.ft./piece)`,
-      `Quantity: ${safeQty} | Sides: ${
-        printSides === "single" ? "Single-sided" : "Double-sided"
+      `Quantity: ${safeQty} | Sides: ${printSides === "single" ? "Single-sided" : "Double-sided"
       }`,
       `Total Printable Area: ${totalArea.toFixed(1)} sq.ft.`,
       `Options: ${selectedOptions.join(", ")}`,
@@ -339,8 +340,7 @@ export function ContactExperienceClient() {
     )}`;
 
     const subject = encodeURIComponent(
-      `Campaign Enquiry: ${cleanService} — ${cleanName}${
-        cleanCompany ? ` (${cleanCompany})` : ""
+      `Campaign Enquiry: ${cleanService} — ${cleanName}${cleanCompany ? ` (${cleanCompany})` : ""
       }`
     );
 
@@ -427,6 +427,38 @@ export function ContactExperienceClient() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {CONTACT_ITEMS.map((item) => {
                   const Icon = item.icon;
+                  if ("secondaryValue" in item && item.secondaryValue) {
+                    return (
+                      <div
+                        key={item.label}
+                        className="flex flex-col justify-between gap-4 border border-[#E8E0D4] bg-[#FFFFFF] p-5 transition-colors duration-300 hover:border-[#D97732]"
+                      >
+                        <div className="flex items-center justify-between">
+                          <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#69665F]">
+                            {item.label}
+                          </span>
+                          <Icon
+                            className="h-4 w-4 text-[#D97732]"
+                            strokeWidth={1.75}
+                          />
+                        </div>
+                        <div className="flex flex-col gap-1">
+                          <a
+                            href={item.href}
+                            className="text-sm font-medium text-[#20201D] hover:text-[#A64B27] transition-colors leading-relaxed"
+                          >
+                            {item.value}
+                          </a>
+                          <a
+                            href={item.secondaryHref}
+                            className="text-sm font-medium text-[#20201D] hover:text-[#A64B27] transition-colors leading-relaxed"
+                          >
+                            {item.secondaryValue}
+                          </a>
+                        </div>
+                      </div>
+                    );
+                  }
                   return (
                     <a
                       key={item.label}
