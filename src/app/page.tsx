@@ -47,8 +47,8 @@ export default function HomePage() {
               <div className="lg:col-span-4 space-y-6">
                 <div className="flex items-start justify-between gap-4">
                   <p className="editorial-lead text-[#69665F]">
-                    Outdoor media, print, fabrication and brand experiences —
-                    brought together under one roof.
+                    Outdoor media, corporate events, in-house printing machinery
+                    and custom fabrication — unified under one roof.
                   </p>
                   <div className="hidden lg:block">
                     <HeroGeometricAccent />
@@ -118,9 +118,10 @@ export default function HomePage() {
 
               <FadeUpReveal delay={0.1}>
                 <p className="editorial-lead text-[#69665F]">
-                  Aditya Outdoors delivers end-to-end outdoor advertising, brand
-                  activations, retail branding, printing and fabrication
-                  solutions.
+                  Aditya Outdoors delivers end-to-end outdoor advertising,
+                  corporate events &amp; conferences, retail branding, and
+                  in-house production powered by CNC, laser, UV, and custom
+                  fabrication machinery.
                 </p>
               </FadeUpReveal>
 
@@ -193,8 +194,9 @@ export default function HomePage() {
               </div>
               <div className="lg:col-span-5 space-y-5">
                 <p className="text-base text-[#69665F] leading-relaxed">
-                  Creative retail environments and brand experiences that
-                  connect businesses with people.
+                  Corporate events &amp; conferences, retail environments, and
+                  in-house fabricated brand experiences that connect businesses
+                  with people.
                 </p>
                 <CtaLink href="/services#btl" variant="outline">
                   Explore BTL Services

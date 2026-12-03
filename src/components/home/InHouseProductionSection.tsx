@@ -133,8 +133,11 @@ export function InHouseProductionSection() {
             </div>
 
             <p className="text-sm sm:text-base text-[#FFFFFF]/75 leading-relaxed">
-              Advanced machinery. Skilled people. Quality production. Complete
-              control from printing to final execution.
+              Equipped with in-house UV flatbed, eco-solvent and solvent
+              printers, CNC routers, laser cutters, lamination lines and custom
+              fabrication machinery—producing 4 lakh+ sq. ft. monthly with total
+              quality control from print to corporate events and pan-India
+              installations.
             </p>
 
             <div className="pt-2">

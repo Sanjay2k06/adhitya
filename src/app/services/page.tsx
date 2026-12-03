@@ -86,9 +86,9 @@ const BTL_ITEMS = [
     imageAlt: "Maruti Suzuki — Car Mela",
   },
   {
-    title: "Exhibition & Event Branding",
+    title: "Corporate Events & Conferences",
     description:
-      "Traditional and contemporary décor elements crafted for award nights and delegate experiences.",
+      "Stage production, LED experiences and traditional or contemporary décor for corporate conferences and award nights.",
     image: "/images/projects/corporate-events/corporate-events-12.jpeg",
     imageAlt: "Corporate Events & Conferences II",
   },
@@ -143,7 +143,7 @@ export default function ServicesPage() {
                 waitForSplash
                 immediate
                 delay={0.16}
-                text="End-to-end branding and advertising solutions that build visibility, create engagement and bring your brand closer to people."
+                text="End-to-end branding, corporate events, in-house printing machinery and custom fabrication solutions built for scale."
                 className="editorial-lead text-[#69665F]"
               />
               <FadeUpReveal immediate delay={0.26}>

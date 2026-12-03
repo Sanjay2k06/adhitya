@@ -290,7 +290,7 @@ export const BTL_SERVICES: ServiceTileData[] = [
     href: "/services#btl",
   },
   {
-    title: "Exhibition & Event Branding",
+    title: "Corporate Events & Conferences",
     image: "/images/projects/corporate-events/corporate-events-12.jpeg",
     imageAlt:
       "Corporate Events & Conferences II — Traditional and contemporary décor elements crafted for award nights and delegate experiences",

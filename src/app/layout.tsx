@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     template: "%s | Aditya Outdoors",
   },
   description:
-    "Mumbai-headquartered creative production company crafting architectural OOH media, experiential pavilions, exhibition architecture, and campus wayfinding across India.",
+    "Bengaluru-headquartered BTL, corporate events, and outdoor advertising agency powered by in-house UV printing, CNC, laser, and custom fabrication machinery across India.",
   icons: {
     icon: "/images/aditya-outdoors-logo.png",
     shortcut: "/images/aditya-outdoors-logo.png",

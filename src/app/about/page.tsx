@@ -53,7 +53,7 @@ export default function AboutPage() {
                 waitForSplash
                 immediate
                 delay={0.18}
-                text="Founded in 2012, Aditya Outdoors brings architectural rigor, structural engineering, and industrial-scale craft together for India’s most demanding brands."
+                text="An integrated BTL, corporate events, branding and in-house production agency — uniting UV, CNC and laser machinery with pan-India execution under one roof."
                 className="editorial-lead text-[#69665F]"
               />
             </div>
@@ -81,27 +81,28 @@ export default function AboutPage() {
               </FadeUpReveal>
               <FadeUpReveal delay={0.18}>
                 <p className="text-base sm:text-lg text-[#69665F] leading-relaxed">
-                  Great spatial ideas routinely degrade when handed across
-                  disconnected vendors. Our founders structured Aditya Outdoors
-                  as a single accountable organization—uniting environmental
-                  designers, structural engineers, master fabricators, and
-                  certified rigging crews.
+                  Great campaigns lose momentum when split across disconnected
+                  vendors. Aditya Outdoors unites creative concepting, dedicated
+                  project management, and our own in-house machinery plant—delivering
+                  large-format printing, CNC &amp; laser fabrication, 3D signage,
+                  corporate events &amp; conferences, and retail rollouts under one
+                  accountable team.
                 </p>
               </FadeUpReveal>
               <FadeUpReveal delay={0.24}>
                 <div className="border-t border-[#E8E0D4] pt-6 space-y-3.5 text-base sm:text-lg font-medium text-[#20201D]">
                   <div className="flex items-center gap-3">
                     <Building2 className="h-5 w-5 text-[#D97732] shrink-0" />
-                    <span>Lower Parel Design Studio + Taloja MIDC Plant</span>
+                    <span>In-House Print, CNC &amp; Fabrication Plant • Bengaluru</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <Shield className="h-5 w-5 text-[#D97732] shrink-0" />
-                    <span>ISO-aligned structural & site safety governance</span>
+                    <span>Corporate Events, Stage Production &amp; Conference Décor</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <Award className="h-5 w-5 text-[#D97732] shrink-0" />
                     <span>
-                      140+ full-time engineers, fabricators & riggers
+                      4 lakh+ sq. ft. monthly capacity &amp; Pan-India execution crews
                     </span>
                   </div>
                 </div>
