@@ -2,134 +2,139 @@
 
 import * as React from "react";
 import Image from "next/image";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { AnimatePresence, motion } from "framer-motion";
+import Link from "next/link";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { HOW_WE_WORK_STEPS } from "@/lib/homepage-data";
 import { GsapTextReveal } from "@/components/motion/GsapReveals";
 import { CtaLink } from "@/components/common/CtaButton";
 
-gsap.registerPlugin(ScrollTrigger);
+interface FloatingWorkTile {
+  src: string;
+  alt: string;
+  scrollStart: number;
+  scrollEnd: number;
+  floatDuration: number;
+  offsetClass: string;
+}
 
-const ADVENTURE_PAIRS = [
+const FLOATING_TILES: FloatingWorkTile[] = [
   {
-    left: {
-      src: "/images/projects/3d-signages/swiggy-insta-mart.jpeg",
-      alt: "Discovery brief alignment and illuminated 3D signage prototyping",
-    },
-    right: {
-      src: "/images/projects/real-estate/whatsapp-image-2026-07-07-at-1-44-11-pm-1.jpeg",
-      alt: "Outdoor advertising sightlines and highway hoarding site audit",
-    },
+    src: "/images/projects/3d-signages/swiggy-insta-mart.jpeg",
+    alt: "Signage Solutions — 3D illuminated signage and storefront branding",
+    scrollStart: 42,
+    scrollEnd: -58,
+    floatDuration: 4.8,
+    offsetClass: "lg:mt-0",
   },
   {
-    left: {
-      src: "/images/projects/dnd/dnd.png",
-      alt: "Strategic building wrap engineering and architectural planning",
-    },
-    right: {
-      src: "/images/projects/corporate-events/corporate-events-12.jpeg",
-      alt: "Spatial concepts and corporate experiential environment design",
-    },
+    src: "/images/projects/real-estate/whatsapp-image-2026-07-07-at-1-44-11-pm-1.jpeg",
+    alt: "Outdoor Branding & Large-Format Fabrication",
+    scrollStart: -28,
+    scrollEnd: 64,
+    floatDuration: 5.6,
+    offsetClass: "lg:mt-14",
   },
   {
-    left: {
-      src: "/images/projects/euro-grip/eurogrip-in-shop.png",
-      alt: "In-store visualization and precision retail merchandising design",
-    },
-    right: {
-      src: "/images/projects/renault/renault-branding-1.jpeg",
-      alt: "Grand-format printing and architectural surface lamination",
-    },
+    src: "/images/projects/dnd/dnd.png",
+    alt: "Outdoor Branding & Large-Format Fabrication — DND Facade",
+    scrollStart: 64,
+    scrollEnd: -72,
+    floatDuration: 5.1,
+    offsetClass: "lg:mt-4",
   },
   {
-    left: {
-      src: "/images/projects/euro-grip/eurogrip-stall-1.png",
-      alt: "In-house fabrication, cutting, and custom pavilion assembly",
-    },
-    right: {
-      src: "/images/projects/3d-signages/ramaiah-hospital-1.jpeg",
-      alt: "On-site structural steel rigging and rooftop letter mounting",
-    },
+    src: "/images/projects/renault/renault-branding-1.jpeg",
+    alt: "Renault Duster — Corporate Office Launch",
+    scrollStart: 36,
+    scrollEnd: -52,
+    floatDuration: 5.9,
+    offsetClass: "lg:mt-2",
   },
   {
-    left: {
-      src: "/images/projects/vehicle-branding/renault-bus-4.jpeg",
-      alt: "Fleet logistics deployment and transit wrap execution",
-    },
-    right: {
-      src: "/images/projects/neelkanth-gold-diamonds/neelkanth-1.jpeg",
-      alt: "Custom flagship entrance installation and finished staging",
-    },
+    src: "/images/projects/3d-signages/ramaiah-hospital-1.jpeg",
+    alt: "Signage Solutions — Ramaiah Hospital Rooftop Signage",
+    scrollStart: -24,
+    scrollEnd: 58,
+    floatDuration: 4.6,
+    offsetClass: "lg:mt-16",
   },
   {
-    left: {
-      src: "/images/projects/medplus-installation-pictures/04-project-completed.jpg",
-      alt: "Completed storefront fascia undergoing post-installation audit",
-    },
-    right: {
-      src: "/images/projects/3d-signages/tasva.png",
-      alt: "Flagship illuminated retail environment after quality handover",
-    },
+    src: "/images/projects/3d-signages/tasva.png",
+    alt: "Signage Solutions — Tasva Flagship",
+    scrollStart: 56,
+    scrollEnd: -68,
+    floatDuration: 5.4,
+    offsetClass: "lg:mt-6",
   },
-] as const;
+];
 
-export function HowWeWorkSection() {
-  const sectionRef = React.useRef<HTMLElement>(null);
-  const progressBarRef = React.useRef<HTMLDivElement>(null);
-  const [activeIndex, setActiveIndex] = React.useState(0);
+function ParallaxFloatingCard({
+  tile,
+  stepNumber,
+  stepTitle,
+}: {
+  tile: FloatingWorkTile;
+  stepNumber: string;
+  stepTitle: string;
+}) {
+  const cardRef = React.useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: cardRef,
+    offset: ["start end", "end start"],
+  });
 
-  const totalSteps = HOW_WE_WORK_STEPS.length;
-
-  // Full-Space Animated Two-Panel ScrollAdventure (Opposite vertical parallax transitions across 6 scroll phases)
-  React.useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-
-    const mm = gsap.matchMedia();
-    const ctx = gsap.context(() => {
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        ScrollTrigger.create({
-          trigger: section,
-          start: "top top",
-          end: "+=2000",
-          pin: true,
-          scrub: 0.7,
-          anticipatePin: 1,
-          pinSpacing: true,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            const next = Math.min(
-              totalSteps - 1,
-              Math.floor(self.progress * totalSteps)
-            );
-            setActiveIndex(next);
-            if (progressBarRef.current) {
-              progressBarRef.current.style.transform = `scaleX(${Math.max(
-                1 / totalSteps,
-                (next + 1) / totalSteps
-              )})`;
-            }
-          },
-        });
-      });
-    }, section);
-
-    return () => {
-      mm.revert();
-      ctx.revert();
-    };
-  }, [totalSteps]);
-
-  const currentPair = ADVENTURE_PAIRS[activeIndex] ?? ADVENTURE_PAIRS[0];
+  const yParallax = useTransform(
+    scrollYProgress,
+    [0, 1],
+    [tile.scrollStart, tile.scrollEnd]
+  );
 
   return (
-    <section
-      ref={sectionRef}
-      className="bg-[#FFFAF0] min-h-[100dvh] flex flex-col justify-center py-14 sm:py-20 lg:py-24 border-b border-[#E8E0D4] overflow-hidden"
-    >
+    <div ref={cardRef} className={tile.offsetClass}>
+      <motion.div
+        style={{ y: yParallax }}
+        className="will-change-transform"
+      >
+        <motion.div
+          animate={{ y: [0, -8, 0] }}
+          transition={{
+            repeat: Infinity,
+            duration: tile.floatDuration,
+            ease: "easeInOut",
+          }}
+        >
+          <Link
+            href="/process"
+            aria-label={`${stepNumber} ${stepTitle}`}
+            className="group relative block aspect-[4/3] w-full overflow-hidden border border-[#E8E0D4] bg-[#24231F] shadow-xl transition-colors duration-300 hover:border-[#D97732]"
+          >
+            <Image
+              src={tile.src}
+              alt={tile.alt}
+              fill
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 48vw, 31vw"
+              className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#20201D]/90 via-[#20201D]/45 to-transparent p-4 sm:p-5">
+              <span className="block text-[11px] font-bold uppercase tracking-[0.18em] text-[#D97732]">
+                {stepNumber}
+              </span>
+              <span className="block font-heading text-base sm:text-lg font-semibold text-[#FFFAF0] mt-0.5">
+                {stepTitle}
+              </span>
+            </div>
+          </Link>
+        </motion.div>
+      </motion.div>
+    </div>
+  );
+}
+
+export function HowWeWorkSection() {
+  return (
+    <section className="bg-[#FFFAF0] py-20 sm:py-24 lg:py-32 border-b border-[#E8E0D4] overflow-hidden">
       <div className="mx-auto w-full max-w-[1380px] px-5 sm:px-10 lg:px-14">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 sm:mb-10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 sm:mb-16 lg:mb-20">
           <div>
             <p className="text-xl sm:text-2xl lg:text-3xl font-bold uppercase tracking-[0.16em] text-[#D97732] mb-2">
               HOW WE WORK
@@ -148,62 +153,19 @@ export function HowWeWorkSection() {
           </CtaLink>
         </div>
 
-        {/* Full-Width Two-Panel Visual ScrollAdventure (Left-side step panel removed; images occupy full canvas) */}
-        <div className="border border-[#E8E0D4] bg-[#24231F] overflow-hidden shadow-lg">
-          {/* Adventure Progress Beam */}
-          <div className="h-[3px] w-full bg-[#E8E0D4] overflow-hidden">
-            <div
-              ref={progressBarRef}
-              className="h-full w-full origin-left bg-[#D97732] transition-transform duration-300"
-              style={{ transform: `scaleX(${1 / totalSteps})` }}
-            />
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2">
-            {/* LEFT COUNTER-SCROLLING PANEL */}
-            <div className="relative h-[260px] sm:h-[380px] lg:h-[520px] overflow-hidden border-b md:border-b-0 md:border-r border-[#FFFFFF]/12">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={`left-${activeIndex}`}
-                  initial={{ y: "-14%", opacity: 0, scale: 1.07 }}
-                  animate={{ y: "0%", opacity: 1, scale: 1 }}
-                  exit={{ y: "14%", opacity: 0 }}
-                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                  className="relative h-full w-full"
-                >
-                  <Image
-                    src={currentPair.left.src}
-                    alt={currentPair.left.alt}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 48vw"
-                    className="object-cover"
-                  />
-                </motion.div>
-              </AnimatePresence>
-            </div>
-
-            {/* RIGHT COUNTER-SCROLLING PANEL */}
-            <div className="relative h-[260px] sm:h-[380px] lg:h-[520px] overflow-hidden">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={`right-${activeIndex}`}
-                  initial={{ y: "14%", opacity: 0, scale: 1.07 }}
-                  animate={{ y: "0%", opacity: 1, scale: 1 }}
-                  exit={{ y: "-14%", opacity: 0 }}
-                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                  className="relative h-full w-full"
-                >
-                  <Image
-                    src={currentPair.right.src}
-                    alt={currentPair.right.alt}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 48vw"
-                    className="object-cover"
-                  />
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </div>
+        {/* Multi-Speed Parallax Floating Visual Grid across Mobile, Tablet & Desktop */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 sm:gap-9 lg:gap-11 pb-8">
+          {HOW_WE_WORK_STEPS.map((step, idx) => {
+            const tile = FLOATING_TILES[idx] ?? FLOATING_TILES[0];
+            return (
+              <ParallaxFloatingCard
+                key={step.number}
+                tile={tile}
+                stepNumber={step.number}
+                stepTitle={step.title}
+              />
+            );
+          })}
         </div>
       </div>
     </section>
