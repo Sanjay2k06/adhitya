@@ -258,10 +258,6 @@ export function ProcessCircularSplitRoll() {
                     />
                   </motion.div>
                 </AnimatePresence>
-
-                <div className="absolute bottom-6 left-1/2 -translate-x-1/2 rounded-full bg-[#24231F]/90 px-4 py-1.5 text-xs font-bold tracking-[0.18em] text-[#D97732]">
-                  {currentStep.number} / 06
-                </div>
               </div>
             </div>
           </div>
