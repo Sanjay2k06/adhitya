@@ -118,26 +118,40 @@ const enquirySchema = z.object({
   name: z
     .string()
     .trim()
-    .min(2, "Please enter your name (at least 2 characters)."),
-  company: z.string().trim().optional(),
-  email: z.string().trim().email("Please enter a valid work email address."),
+    .min(2, "Please enter your name (at least 2 characters).")
+    .max(120, "Name must be 120 characters or fewer."),
+  company: z
+    .string()
+    .trim()
+    .max(120, "Company name must be 120 characters or fewer.")
+    .optional(),
+  email: z
+    .string()
+    .trim()
+    .email("Please enter a valid work email address.")
+    .max(160, "Email address must be 160 characters or fewer."),
   phone: z
     .string()
     .trim()
+    .max(24, "Phone number must be 24 characters or fewer.")
     .optional()
     .refine((val) => {
       const cleaned = (val ?? "").replace(/\s+/g, " ").trim();
       if (!cleaned || cleaned === "+91") return true;
       return /^(\+91[\s-]?)?[6-9]\d{9}$|^[+\d\s()-]{8,18}$/.test(cleaned);
     }, "Please enter a valid phone number (e.g. +91 99800 48111)."),
-  service: z.string().min(1, "Please select what we can help with."),
+  service: z
+    .string()
+    .min(1, "Please select what we can help with.")
+    .max(80, "Invalid service category selection."),
   projectDetails: z
     .string()
     .trim()
     .min(
       15,
       "Please share a few details about your project (at least 15 characters)."
-    ),
+    )
+    .max(2000, "Project details must be 2000 characters or fewer."),
 });
 
 type EnquiryValues = z.infer<typeof enquirySchema>;

@@ -23,27 +23,39 @@ const contactSchema = z.object({
   fullName: z
     .string()
     .trim()
-    .min(2, "Please enter your full name (at least 2 characters)."),
+    .min(2, "Please enter your full name (at least 2 characters).")
+    .max(120, "Full name must be 120 characters or fewer."),
   company: z
     .string()
     .trim()
-    .min(2, "Please enter your company or agency name."),
-  email: z.string().trim().email("Please enter a valid work email address."),
+    .min(2, "Please enter your company or agency name.")
+    .max(120, "Company name must be 120 characters or fewer."),
+  email: z
+    .string()
+    .trim()
+    .email("Please enter a valid work email address.")
+    .max(160, "Email address must be 160 characters or fewer."),
   phone: z
     .string()
     .trim()
     .min(7, "Please enter a valid contact number.")
+    .max(24, "Phone number must be 24 characters or fewer.")
     .regex(/^[+\d\s()-]{7,20}$/, "Phone number contains invalid characters."),
-  service: z.string().min(1, "Please select a primary production discipline."),
-  timeline: z.string().min(1, "Please select your target timeline."),
-  city: z.string().trim().min(2, "Please enter the installation city or venue."),
+  service: z.string().min(1, "Please select a primary production discipline.").max(80),
+  timeline: z.string().min(1, "Please select your target timeline.").max(80),
+  city: z
+    .string()
+    .trim()
+    .min(2, "Please enter the installation city or venue.")
+    .max(120, "City name must be 120 characters or fewer."),
   brief: z
     .string()
     .trim()
     .min(
       20,
       "Please share at least 20 characters describing scope, footprint, or deliverables."
-    ),
+    )
+    .max(2000, "Project brief must be 2000 characters or fewer."),
 });
 
 type ContactFormValues = z.infer<typeof contactSchema>;
