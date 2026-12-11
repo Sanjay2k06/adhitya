@@ -306,72 +306,42 @@ export function HowWeWorkSection() {
               </motion.div>
             </AnimatePresence>
           </div>
-        </div>
 
-        {/* Interactive Gallery Thumbnail Strip & Controls */}
-        <div className="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5 flex-1">
-            {GALLERY_STEPS.map((step, idx) => {
-              const isCurrent = idx === activeIdx;
-              return (
+          <div className="flex items-center justify-between pt-1">
+            <div className="flex items-center gap-1.5">
+              {GALLERY_STEPS.map((step, idx) => (
                 <button
                   key={step.number}
                   type="button"
                   onClick={() => setActiveIdx(idx)}
+                  aria-label={`Select stage ${step.number}`}
                   className={cn(
-                    "group relative flex items-center gap-2.5 border p-2 text-left transition-all duration-300 cursor-pointer",
-                    isCurrent
-                      ? "bg-[#FFFFFF] border-[#D97732] shadow-sm"
-                      : "bg-[#F5EFE3]/60 border-[#E8E0D4] hover:border-[#D97732]/60"
+                    "h-2 transition-all duration-300 cursor-pointer",
+                    idx === activeIdx
+                      ? "w-6 bg-[#D97732]"
+                      : "w-2 bg-[#D9CFC0]"
                   )}
-                >
-                  <div className="relative h-10 w-12 shrink-0 overflow-hidden bg-[#24231F]">
-                    <Image
-                      src={step.src}
-                      alt={step.title}
-                      fill
-                      sizes="64px"
-                      className={cn(
-                        "object-cover transition-transform duration-500",
-                        isCurrent ? "scale-105" : "opacity-80 group-hover:opacity-100"
-                      )}
-                    />
-                  </div>
-                  <div className="min-w-0 hidden sm:block">
-                    <span
-                      className={cn(
-                        "block text-[10px] font-bold uppercase tracking-[0.16em]",
-                        isCurrent ? "text-[#D97732]" : "text-[#69665F]"
-                      )}
-                    >
-                      {step.number}
-                    </span>
-                    <span className="block text-[11px] font-semibold text-[#20201D] truncate">
-                      {step.title}
-                    </span>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="flex items-center justify-end gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => stepGallery(-1)}
-              aria-label="Previous portfolio stage"
-              className="inline-flex h-10 w-10 items-center justify-center border border-[#E8E0D4] bg-[#FFFFFF] text-[#20201D] hover:border-[#D97732] hover:text-[#D97732] transition-colors cursor-pointer"
-            >
-              <ChevronLeft className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => stepGallery(1)}
-              aria-label="Next portfolio stage"
-              className="inline-flex h-10 w-10 items-center justify-center border border-[#E8E0D4] bg-[#FFFFFF] text-[#20201D] hover:border-[#D97732] hover:text-[#D97732] transition-colors cursor-pointer"
-            >
-              <ChevronRight className="h-4 w-4" />
-            </button>
+                />
+              ))}
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => stepGallery(-1)}
+                aria-label="Previous portfolio stage"
+                className="inline-flex h-9 w-9 items-center justify-center border border-[#E8E0D4] bg-[#FFFFFF] text-[#20201D] hover:border-[#D97732] hover:text-[#D97732] transition-colors cursor-pointer"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => stepGallery(1)}
+                aria-label="Next portfolio stage"
+                className="inline-flex h-9 w-9 items-center justify-center border border-[#E8E0D4] bg-[#FFFFFF] text-[#20201D] hover:border-[#D97732] hover:text-[#D97732] transition-colors cursor-pointer"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </div>
           </div>
         </div>
       </div>
