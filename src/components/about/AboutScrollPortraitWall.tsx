@@ -158,6 +158,9 @@ export function AboutScrollPortraitWall() {
                     alt={portrait.alt}
                     fill
                     sizes="(max-width: 768px) 100vw, 30vw"
+                    loading="eager"
+                    decoding="async"
+                    quality={75}
                     className="object-cover"
                   />
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#24231F]/90 via-[#24231F]/40 to-transparent p-5">

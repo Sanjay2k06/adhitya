@@ -78,7 +78,9 @@ export function ParallaxImage({
           fill
           sizes={sizes}
           priority={priority}
-          loading={priority ? "eager" : "lazy"}
+          loading="eager"
+          decoding="async"
+          quality={75}
           className="object-cover"
         />
       </div>

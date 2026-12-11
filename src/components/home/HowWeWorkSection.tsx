@@ -168,11 +168,10 @@ export function HowWeWorkSection() {
                   src={step.src}
                   alt={step.alt}
                   fill
-                  sizes={
-                    isActive
-                      ? "(max-width: 1024px) 60vw, 52vw"
-                      : "(max-width: 1024px) 12vw, 10vw"
-                  }
+                  sizes="(max-width: 1024px) 65vw, 52vw"
+                  loading="eager"
+                  decoding="async"
+                  quality={75}
                   className={cn(
                     "object-cover transition-all duration-700 ease-out",
                     isActive
@@ -279,6 +278,9 @@ export function HowWeWorkSection() {
                   alt={activeStep.alt}
                   fill
                   sizes="100vw"
+                  loading="eager"
+                  decoding="async"
+                  quality={75}
                   className="object-cover"
                 />
                 <div

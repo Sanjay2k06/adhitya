@@ -64,6 +64,9 @@ function CenterParallaxImage() {
           alt="Outdoor Branding & Large-Format Fabrication — Aditya Outdoors architectural execution"
           fill
           sizes="100vw"
+          loading="eager"
+          decoding="async"
+          quality={75}
           className="object-cover"
         />
         <div className="absolute inset-0 bg-[#24231F]/28" />
@@ -101,6 +104,9 @@ function ParallaxFloatingCard({
           alt={alt}
           fill
           sizes="(max-width: 768px) 68vw, 48vw"
+          loading="eager"
+          decoding="async"
+          quality={75}
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
       </Link>

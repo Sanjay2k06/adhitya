@@ -107,7 +107,9 @@ export function AboutFlyingPosters() {
                 alt={poster.alt}
                 fill
                 sizes="(max-width: 1024px) 84vw, 44vw"
-                loading="lazy"
+                loading="eager"
+                decoding="async"
+                quality={75}
                 className="object-cover"
               />
             </button>

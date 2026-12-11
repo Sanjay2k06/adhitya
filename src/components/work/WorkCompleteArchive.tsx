@@ -682,10 +682,11 @@ export function WorkCompleteArchive() {
                     src={item.src}
                     alt={item.headline}
                     fill
-                    priority={idx < 10}
+                    priority={idx < 12}
                     loading="eager"
+                    decoding="async"
                     quality={75}
-                    sizes="(max-width: 640px) 180px, (max-width: 1024px) 260px, 340px"
+                    sizes="(max-width: 640px) 160px, 320px"
                     draggable={false}
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
@@ -756,8 +757,10 @@ export function WorkCompleteArchive() {
                   src={item.src}
                   alt={item.headline}
                   fill
-                  loading="lazy"
-                  sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 20vw"
+                  loading="eager"
+                  decoding="async"
+                  quality={75}
+                  sizes="(max-width: 640px) 160px, 320px"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#20201D]/85 via-[#20201D]/30 to-transparent p-2.5 sm:p-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">

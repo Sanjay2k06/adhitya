@@ -64,7 +64,9 @@ export function ImageReveal({
           fill
           sizes={sizes}
           priority={priority}
-          loading={priority ? "eager" : "lazy"}
+          loading="eager"
+          decoding="async"
+          quality={75}
           className={cn(
             "object-cover",
             hoverZoom &&

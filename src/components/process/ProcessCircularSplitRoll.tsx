@@ -61,7 +61,6 @@ export function ProcessCircularSplitRoll() {
   const lastActivityRef = React.useRef<number>(0);
 
   const [activeIndex, setActiveIndex] = React.useState(0);
-  const [direction, setDirection] = React.useState(1);
   const [popupOpen, setPopupOpen] = React.useState(false);
   const [zoomScale, setZoomScale] = React.useState(1);
 
@@ -96,12 +95,7 @@ export function ProcessCircularSplitRoll() {
               TOTAL_STEPS - 1,
               Math.floor(self.progress * TOTAL_STEPS)
             );
-            setActiveIndex((prev) => {
-              if (idx !== prev) {
-                setDirection(idx > prev ? 1 : -1);
-              }
-              return idx;
-            });
+            setActiveIndex(idx);
             if (progressBarRef.current) {
               progressBarRef.current.style.transform = `scaleX(${Math.max(
                 1 / TOTAL_STEPS,
@@ -162,7 +156,6 @@ export function ProcessCircularSplitRoll() {
             const targetProgress = (next + 0.15) / TOTAL_STEPS;
             const targetY = st.start + targetProgress * (st.end - st.start);
             lastActivityRef.current = Date.now();
-            setDirection(1);
             window.scrollTo({ top: targetY, behavior: "smooth" });
             return next;
           }
@@ -173,7 +166,6 @@ export function ProcessCircularSplitRoll() {
         const inView = rect.top < window.innerHeight * 0.75 && rect.bottom > 120;
         if (inView) {
           lastActivityRef.current = Date.now();
-          setDirection(1);
           setActiveIndex((prev) => (prev + 1) % TOTAL_STEPS);
         }
       }
@@ -193,10 +185,7 @@ export function ProcessCircularSplitRoll() {
 
   const selectStep = React.useCallback((targetIdx: number) => {
     const normalized = ((targetIdx % TOTAL_STEPS) + TOTAL_STEPS) % TOTAL_STEPS;
-    setActiveIndex((prev) => {
-      setDirection(normalized >= prev ? 1 : -1);
-      return normalized;
-    });
+    setActiveIndex(normalized);
     setZoomScale(1);
 
     if (progressBarRef.current) {
@@ -226,46 +215,53 @@ export function ProcessCircularSplitRoll() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left: Enlarged Portfolio & Image Gallery Showcase */}
           <div className="lg:col-span-7 space-y-5">
-            {/* Main Active Portfolio Frame (Clean borderless large image, no Zoom overlay button) */}
-            <div className="relative group h-[300px] sm:h-[430px] lg:h-[540px] w-full overflow-hidden border border-[#E8E0D4] bg-[#24231F] shadow-2xl">
-              <AnimatePresence mode="wait" custom={direction}>
-                <motion.div
-                  key={currentImage.src}
-                  custom={direction}
-                  initial={{
-                    opacity: 0,
-                    x: direction > 0 ? 48 : -48,
-                    scale: 1.05,
-                  }}
-                  animate={{
-                    opacity: 1,
-                    x: 0,
-                    scale: 1,
-                  }}
-                  exit={{
-                    opacity: 0,
-                    x: direction > 0 ? -48 : 48,
-                    scale: 0.97,
-                  }}
-                  transition={{
-                    duration: 0.55,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  onClick={() => {
-                    setZoomScale(1);
-                    setPopupOpen(true);
-                  }}
-                  className="relative h-full w-full cursor-pointer"
-                >
-                  <Image
-                    src={currentImage.src}
-                    alt={currentImage.alt}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 58vw"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                  />
-                </motion.div>
-              </AnimatePresence>
+            {/* Main Active Portfolio Frame (All 6 stage slides pre-warmed cleanly for instant slide transitions) */}
+            <div
+              onClick={() => {
+                setZoomScale(1);
+                setPopupOpen(true);
+              }}
+              className="relative group h-[300px] sm:h-[430px] lg:h-[540px] w-full overflow-hidden border border-[#E8E0D4] bg-[#24231F] shadow-2xl cursor-pointer"
+            >
+              {STEP_IMAGES.map((img, idx) => {
+                const isActive = idx === activeIndex;
+                const xOffset = isActive ? 0 : idx > activeIndex ? 42 : -42;
+                return (
+                  <motion.div
+                    key={img.src}
+                    initial={false}
+                    animate={{
+                      opacity: isActive ? 1 : 0,
+                      x: xOffset,
+                      scale: isActive ? 1 : 0.97,
+                    }}
+                    transition={{
+                      duration: 0.52,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    style={{
+                      zIndex: isActive ? 2 : 1,
+                      pointerEvents: isActive ? "auto" : "none",
+                    }}
+                    className="absolute inset-0 h-full w-full"
+                  >
+                    <Image
+                      src={img.src}
+                      alt={img.alt}
+                      fill
+                      priority={idx === 0}
+                      loading="eager"
+                      decoding="async"
+                      quality={75}
+                      sizes="(max-width: 1024px) 100vw, 58vw"
+                      className={cn(
+                        "object-cover transition-transform duration-700 ease-out",
+                        isActive && "group-hover:scale-[1.03]"
+                      )}
+                    />
+                  </motion.div>
+                );
+              })}
             </div>
 
             {/* Interactive Portfolio Thumbnail Gallery Strip (Enlarged Thumbnails) */}
@@ -302,6 +298,9 @@ export function ProcessCircularSplitRoll() {
                         src={img.src}
                         alt={img.alt}
                         fill
+                        loading="eager"
+                        decoding="async"
+                        quality={75}
                         sizes="(max-width: 640px) 18vw, 140px"
                         className="object-cover"
                       />

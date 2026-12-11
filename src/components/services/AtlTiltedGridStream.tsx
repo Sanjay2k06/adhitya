@@ -119,7 +119,9 @@ export function AtlTiltedGridStream({ items }: { items: AtlServiceItem[] }) {
                 alt={item.imageAlt}
                 fill
                 sizes="340px"
-                loading="lazy"
+                loading="eager"
+                decoding="async"
+                quality={75}
                 className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]"
               />
             </div>

@@ -42,7 +42,9 @@ export function AtlFlexCarousel() {
                   alt={service.imageAlt}
                   fill
                   sizes="(max-width: 1024px) 100vw, 45vw"
-                  loading="lazy"
+                  loading="eager"
+                  decoding="async"
+                  quality={75}
                   className={cn(
                     "object-cover transition-all duration-700 ease-out",
                     isActive
@@ -120,7 +122,9 @@ export function AtlFlexCarousel() {
                   alt={service.imageAlt}
                   fill
                   sizes="100vw"
-                  loading="lazy"
+                  loading="eager"
+                  decoding="async"
+                  quality={75}
                   className={cn(
                     "object-cover transition-all duration-500",
                     isActive ? "grayscale-0 brightness-90" : "grayscale brightness-50"

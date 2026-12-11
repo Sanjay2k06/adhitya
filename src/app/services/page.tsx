@@ -264,7 +264,9 @@ export default function ServicesPage() {
             alt="Eurogrip — Tyre Brand Experience exhibition pavilion crafted by Aditya Outdoors"
             fill
             sizes="100vw"
-            loading="lazy"
+            loading="eager"
+            decoding="async"
+            quality={75}
             className="object-cover"
           />
         </div>
