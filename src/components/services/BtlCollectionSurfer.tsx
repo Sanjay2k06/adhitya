@@ -118,7 +118,7 @@ export function BtlCollectionSurfer({ items }: { items: BtlServiceItem[] }) {
         autoPosRef.current + scrollPosRef.current + manualOffsetRef.current;
 
       const trackWidth = trackRef.current?.clientWidth || 1000;
-      const stepX = Math.min(240, Math.max(110, trackWidth * 0.24));
+      const stepX = Math.min(285, Math.max(125, trackWidth * 0.27));
 
       cardRefs.current.forEach((el, idx) => {
         if (!el) return;
@@ -134,8 +134,8 @@ export function BtlCollectionSurfer({ items }: { items: BtlServiceItem[] }) {
 
         const translateX = offset * stepX;
         const translateY =
-          offset * -16 + (isHovered ? -18 : isFront ? -6 : 0);
-        const translateZ = -absOffset * 145 + (isHovered ? 48 : 0);
+          offset * -18 + (isHovered ? -18 : isFront ? -6 : 0);
+        const translateZ = -absOffset * 155 + (isHovered ? 48 : 0);
         const rotateY = -20 + offset * 4;
         const scale = isHovered
           ? 1.04
@@ -147,8 +147,6 @@ export function BtlCollectionSurfer({ items }: { items: BtlServiceItem[] }) {
           ? `${isFront || isHovered ? 1 : Math.max(0.36, 1 - absOffset * 0.24)}`
           : "0";
         el.style.pointerEvents = visible ? "auto" : "none";
-        el.style.borderColor =
-          isHovered || isFront ? "#D97732" : "#E8E0D4";
       });
 
       rafId = window.requestAnimationFrame(tick);
@@ -195,14 +193,14 @@ export function BtlCollectionSurfer({ items }: { items: BtlServiceItem[] }) {
       }}
       className="relative"
     >
-      {/* Auto-Sliding & Scroll-Driven 3D Perspective Track */}
+      {/* Auto-Sliding & Scroll-Driven 3D Perspective Track (Borderless Stage & Enlarged Cards) */}
       <div
         ref={trackRef}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
-        className="relative h-[340px] sm:h-[420px] lg:h-[460px] w-full overflow-hidden border border-[#E8E0D4] bg-[#FFFAF0]/60 flex items-center justify-center select-none touch-pan-y cursor-grab active:cursor-grabbing"
-        style={{ perspective: "1400px" }}
+        className="relative h-[420px] sm:h-[520px] lg:h-[580px] w-full overflow-hidden flex items-center justify-center select-none touch-pan-y cursor-grab active:cursor-grabbing"
+        style={{ perspective: "1500px" }}
       >
         {items.map((item, idx) => (
           <button
@@ -224,7 +222,7 @@ export function BtlCollectionSurfer({ items }: { items: BtlServiceItem[] }) {
             }}
             aria-label={`View ${item.title}`}
             className={cn(
-              "group absolute w-[78vw] max-w-[420px] bg-[#FFFFFF] border border-[#E8E0D4] shadow-2xl overflow-hidden text-left transition-[border-color] duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#D97732] will-change-transform"
+              "group absolute w-[84vw] sm:w-[70vw] max-w-[540px] bg-[#FFFFFF] border-0 shadow-2xl overflow-hidden text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-[#D97732] will-change-transform"
             )}
           >
             <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#24231F]">
@@ -232,8 +230,10 @@ export function BtlCollectionSurfer({ items }: { items: BtlServiceItem[] }) {
                 src={item.image}
                 alt={item.imageAlt}
                 fill
-                sizes="(max-width: 640px) 78vw, 420px"
+                sizes="(max-width: 640px) 84vw, 540px"
                 loading="eager"
+                decoding="async"
+                quality={75}
                 className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
               />
             </div>
